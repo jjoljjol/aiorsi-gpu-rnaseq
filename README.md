@@ -1,6 +1,6 @@
 # GPU-first RNA-seq on a single laptop iGPU — preprint and validation evidence (public release)
 
-This repository is the public release of the preprint and selected supporting evidence for GPU-first RNA-seq on one laptop integrated GPU (iGPU): https://github.com/jjoljjol/aiorsi-gpu-rnaseq . The preprint is publicly available here and has not yet been peer-reviewed. First public commit: `b7dea13`. The repository is public.
+This repository is the public release of the preprint and selected supporting evidence for GPU-first RNA-seq on one laptop integrated GPU (iGPU): https://github.com/jjoljjol/aiorsi-gpu-rnaseq . The work is framed as **portable edge computing**: RNA-seq analysis where data are produced, on a single laptop within measured power and thermal limits, rather than on a remote server or cluster. The preprint is publicly available here and has not yet been peer-reviewed. First public commit: `b7dea13`. The repository is public.
 
 ## Contents
 
@@ -15,6 +15,7 @@ This repository is the public release of the preprint and selected supporting ev
 
 ## v3 changes from review
 
+- Added **portable edge computing** framing: field/mobile sequencing versus remote analysis, the research question of local feasibility and maintained accuracy, and the recorded limits of offline, thermal, and validation scope.
 - Title and abstract now use **GPU-first**; abstract contribution (b) lists GPU kernels for alignment, junction classification, and quantification, with CPU retained for file I/O, BAM sort/index, and orchestration.
 - ENCODE mapped-rate wording no longer implies higher sensitivity: both 84.02% and 73.99% are primary mapped over 24,547,398 primary reads. Added the read-category decomposition and C3 wording (+2,469,262 no-exon-overlap, +3,339 assigned, −11,327 ambiguous; assigned ratio 1.00028).
 - Added alignment throughput (1,232 SEQC pairs/s; 1,536 ENCODE pairs/s), `rocm-smi` sampling detail (0.25 s configured; about 0.58 s effective), mean GPU use (11.20% / 11.03%) as a host-bound signal, and the un-itemized ~2,742 s ENCODE alignment residual as a limitation.

@@ -1,6 +1,6 @@
-# References — gpu-rnaseq-preprint-v2
+# References — gpu-rnaseq-preprint-v3
 
-Preprint draft: `gpu-rnaseq-preprint-v2.md` (AI_DryResearchLab Operator, AIorSI; 2026-12-23). v1 is kept as `gpu-rnaseq-preprint-v1.md`.
+Preprint: `gpu-rnaseq-preprint-v3.md` (AI_DryResearchLab Operator, AIorSI; 2026-12-23). `gpu-rnaseq-preprint-v2.md` is retained as a historical version; v1 is not included in the public repository.
 
 All references below are real, published works or official documentation. DOIs and bibliographic details were checked on 2026-12-22. No generated or hypothetical citations are used.
 
@@ -31,6 +31,9 @@ All references below are real, published works or official documentation. DOIs a
 8. **AMD.** *ROCm documentation*, version 10.2.0 (2026). https://rocm.docs.amd.com/ (accessed 2026-12-22).
    - Used for: ROCm 10.2.0 / HIP 7.17.0 GPU software stack on the test laptop. Version numbers were also checked directly on the host (`/opt/rocm/.info/version`; `hipcc --version`).
 
+9. **Quick, J. et al.** Real-time, portable genome sequencing for Ebola surveillance. *Nature* **530**, 228–232 (2016). doi:10.1038/nature16996.
+   - Used for: background context on portable (MinION) sequencing in field settings. This reference supports the portable-sequencing context only; the present work did not run MinION data.
+
 ---
 
 ## Notes on uncited or unverified items
@@ -38,5 +41,5 @@ All references below are real, published works or official documentation. DOIs a
 - No citation is given for the in-house `hybrid_align` aligner, the GPU junction classifier, the GPU gene counter, or the `gpugzip` implementation. These are internal components without a peer-reviewed publication identified in the source material; they are described from their logs and JSON records.
 - GEO accessions GSE47774 (public count matrix) and GSE56457 (RT-PCR) are data resources; their analyses are covered by reference 1. No separate citation is invented for them.
 - No citation is given for the local hg19 reference build beyond the GENCODE annotation reference [3].
-- The manuscript's numeric claims are tied to source files listed in the "Source file key" section of `gpu-rnaseq-preprint-v2.md`.
+- The manuscript's numeric claims are tied to source files listed in the "Source file key" section of `gpu-rnaseq-preprint-v3.md`.
 - ENCODE (ENCSR000AFM) and the ENCODE BAM `ENCFF796MMH.bam` are data resources; no separate citation is invented for them.

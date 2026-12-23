@@ -1,0 +1,13 @@
+scenario	sha_match	maxdiff_log2FC	maxdiff_padj	r_log2FC	r_logp	top100_jaccard	top500_jaccard	top1000_jaccard	FDR0.05_jaccard	FDR0.01_jaccard	resid_maxdiff	pass	failed
+repeat	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+sample_perm_seed1	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+sample_perm_seed2	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+sample_perm_seed3	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+sample_perm_seed4	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+sample_perm_seed5	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+row_perm_seed1	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+row_perm_seed2	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+row_perm_seed3	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+chunk_256	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+chunk_1024	True	0	0	1	1	1	1	1	1	1	0	True	NONE
+checkpoint_resume	True	0	0	1	1	1	1	1	1	1	0	True	NONE

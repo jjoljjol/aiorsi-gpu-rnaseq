@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this preprint or evidence, please cite it as below. Code and scripts use the AIorSI Research License 1.0 (LICENSE); preprint and evidence documents/figures use CC BY-NC 4.0 (LICENSE-DOCS)."
+title: "GPU-only RNA-seq on a single laptop iGPU: alignment, junction classification, quantification, and thermal control"
+version: "2.0-draft"
+type: article
+authors:
+  - name: "AI_DryResearchLab Operator"
+    affiliation: "AIorSI"
+license: "LicenseRef-AIorSI-Research-1.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/jjoljjol/aiorsi-gpu-rnaseq"
+abstract: "Preprint draft and selected validation evidence for a paired-end RNA-seq path on one laptop integrated GPU, including ENCODE ENCSR000AFM and SEQC site-support comparisons, exploratory multi-sample DEG reproducibility, thermal records, and reproducibility scripts."
+keywords:
+  - RNA-seq
+  - GPU
+  - iGPU
+  - ROCm
+  - junction classification
+  - quantification
+  - DEG reproducibility
+  - SEQC
+  - ENCODE

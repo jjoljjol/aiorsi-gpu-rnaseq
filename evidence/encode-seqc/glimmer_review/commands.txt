@@ -1,0 +1,17 @@
+# 1) fact sheet (deterministic)
+python3 <DATA_ROOT>/AIOS_DATA/portfolio/scripts/glimmer_review/build_evidence_fact_sheet.py \
+  --evidence-dir <REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223 \
+  --out <DATA_ROOT>/AIOS_DATA/portfolio/evidence/2026-12-23-glimmer-review/facts/evidence_fact_sheet.md
+# 2) Glimmer R1 call (server start/stop via <AIOS_ROOT>/AI_hub/muse-glimmer/serve.sh inside script)
+python3 -u <DATA_ROOT>/AIOS_DATA/portfolio/scripts/glimmer_review/glimmer_review.py --role R1 \
+  --prompt <DATA_ROOT>/AIOS_DATA/portfolio/scripts/glimmer_review/prompts/R1_preprint_number_check.md \
+  --attach <REPO_ROOT>/70-docs/preprint/gpu-rnaseq-preprint-v2.md \
+  --attach <DATA_ROOT>/AIOS_DATA/portfolio/evidence/2026-12-23-glimmer-review/facts/evidence_fact_sheet.md \
+  --out-dir <DATA_ROOT>/AIOS_DATA/portfolio/evidence/2026-12-23-glimmer-review/R1_preprint_number_check \
+  --max-tokens 2048
+# 3) candidate verification
+python3 <DATA_ROOT>/AIOS_DATA/portfolio/scripts/glimmer_review/verify_review_candidates.py \
+  --candidates <DATA_ROOT>/AIOS_DATA/portfolio/evidence/2026-12-23-glimmer-review/R1_preprint_number_check/candidates.json \
+  --preprint <REPO_ROOT>/70-docs/preprint/gpu-rnaseq-preprint-v2.md \
+  --evidence-dir <REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223 \
+  --out-dir <DATA_ROOT>/AIOS_DATA/portfolio/evidence/2026-12-23-glimmer-review/R1_preprint_number_check

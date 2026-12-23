@@ -1,0 +1,1 @@
+{"status": "ok", "output_tsv": "out_cli_resume/deg_results.tsv", "output_tsv_sha256": "db79fae3acb0f8eb094cf5098b4dad7a5ab4453eac548dd540165ec79f3b626d", "n_tested_genes": 13783, "n_converged": 13756, "thresholds": {"FDR_0.05": {"genes": 9436, "up": 4705, "down": 4731}, "FDR_0.01": {"genes": 8496, "up": 4210, "down": 4286}}, "pipeline_wall_s": 7.362}

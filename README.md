@@ -1,0 +1,76 @@
+# GPU-only RNA-seq on a single laptop iGPU — preprint and validation evidence (public staging copy)
+
+This folder is a **public-release staging copy** of the preprint and selected supporting evidence for GPU-only RNA-seq on one laptop integrated GPU (iGPU). It is not yet published and no GitHub repository has been created. The public repository name is confirmed as `jjoljjol/aiorsi-gpu-rnaseq` (the repository will be created in a later step).
+
+## Contents
+
+- `preprint/gpu-rnaseq-preprint-v2.md` — active preprint draft (v2, 2026-12-23). v1 is not included.
+- `preprint/references.md` — reference list.
+- `preprint/figures/mapping-methods.png` — Figure 1 (adapter-handling read orders).
+- `evidence/encode-seqc/` — ENCODE ENCSR000AFM rep1 comparison against the published STAR BAM, SEQC site-level junction support comparison, SEQC recall audit, int64 BAM offset patch records, and number-check records. Included: README, SHA256SUMS, JSON summaries, `commands.txt`, small summary/top-100 TSVs, selected logs and review summaries.
+- `evidence/deg-repro/` — exploratory multi-sample DEG reproducibility run (option 0 public counts) and the `t3fix_20261223/` re-run that fixed the T3 chunking mismatch (12/12 harness checks pass on both datasets). Included: README, `report.json`, `commands.txt`, summaries, repro metrics, thermal logs. Large score tables (`deg_results.tsv`) are excluded.
+- `scripts/` — path-independent public scripts: `deg_bulk_gpu.py` (NB GLM, Cox-Reid dispersion, QL F test, BH, diagnostics, reproducibility harness; SHA-256 `aa9026ad254ec6a80efc889b8dd4c17dfcf7da3be8671a2ef825d97a7236a993`), `run_gpu_duty_thermal.sh` (start gate, duty cycle, 90 °C throttle, 95 °C stop), `rise_guard.py`, `test_rise_guard.py`, `bam_parse_tx_gpu.py`, `build_transcript_model_gpu.py`, `export_h5ad.py`, `compare_isoform_switching.py`, and C++ helper sources (`bam_parse_c3b.cpp`, `bam_parse_tx.cpp`, `bam_scan_boundaries.cpp`). Build binaries are not included.
+- `CITATION.cff`, `.gitignore`, root `SHA256SUMS.txt` (checksums of the staged public copy).
+
+## Exclusions from this staging copy
+
+- `seqc_site_support/junction_classification.tsv` (~13.0 MB) and `seqc_site_support/junctions.tsv` (~5.1 MB): full per-junction coordinate tables were excluded as bulky raw coordinate dumps. The summary JSON and summary TSVs are included.
+- `seqc_recall_audit/recall_audit_missing_top200.tsv`: excluded as specified (recall missing top-200 table). The main recall audit JSON and other summary TSVs are included.
+- Full DEG result tables `gse37704/deg_results.tsv` (~1.9 MB) and `seqc_may_AB/deg_results.tsv` (~4.5 MB): excluded; `deg_summary.json`, `report.json`, and reproducibility metrics are included.
+- Glimmer review internal artifacts (prompt, raw response stream, request/response JSON, server log, output text): excluded; the corrected fact sheet, review decisions, metrics, and verified-candidate TSV are included.
+- Internal design document `design.md` and internal review prompt/response logs: excluded.
+- Original FASTQ/BAM/SAM/RDA files, raw reads, and alignment outputs: excluded. No reads, alignments, or reference indexes are redistributed here.
+- Build artifacts and binaries (`hybrid_align_*`, `gpugzip`, `libhybrid_rs.a`, `bam_parse_*`, `bam_scan_boundaries` executables), `__pycache__`, `*.pyc`, `backup_20261222_*`, `RESEARCH-ASSET-INVENTORY`, local generated JSON configs with absolute paths, and path-dependent scripts: excluded.
+- No file in this folder is larger than 20 MB.
+
+## What was changed in the public copy
+
+Local absolute paths and identity strings were replaced only in this staging copy:
+
+- the external data-disk path prefix -> `<DATA_ROOT>/...`
+- the user home path prefix -> `<HOME>/...`
+- the project tree path prefix -> `<REPO_ROOT>/...`
+- other workspace mount paths -> `<AIOS_ROOT>/...`
+- the workstation hostname -> `workstation`
+- private/tailscale IP addresses -> `<PRIVATE_IP>` placeholders (if present)
+
+The per-folder `SHA256SUMS.txt` files inside `evidence/` are original evidence manifests and may not match the staged copies where path substitution changed the text. Use the root `SHA256SUMS.txt` for the staged files. The source-of-truth hashes for numerical outputs are recorded in the JSON/TXT files and in the preprint's source file key.
+
+## Data sources and reproducibility
+
+Public input data used by the experiments:
+
+- **ENCODE ENCSR000AFM replicate 1** paired-end FASTQ (2×101 bp); comparison reference is the published STAR BAM `ENCFF796MMH.bam`. Reference annotation: hg19 + GENCODE v19.
+- **SEQC/MAQC-III**: UHRR sample A replicate 1, run `SRR897408` (paired-end 2×101 bp); site-level junction support tables are from Bioconductor `seqc` 1.48.0 (ILM 6 sites × samples A–D).
+- **Public DEG count matrices**: GSE37704 (Figshare featureCounts matrix, Trapnell et al. 2013) and SEQC GSE47774 MAY counts (GEO). The DEG run used option 0 (public counts only; no new downloads, no FASTQ, no CPU statistical libraries).
+
+To inspect or reproduce results: use the commands recorded in the `commands.txt` and README files under `evidence/`. They are historical commands with local paths replaced by placeholders. The scripts expect an AMD ROCm GPU and PyTorch (the recorded runs used ROCm 10.2.0, PyTorch 2.15.0, GPU float64 for DEG). Raw inputs and reference indexes are not included and must be obtained from their public sources. The DEG validation is exploratory (n=3 vs 3; SEQC A/B are different RNA mixtures and technical lanes; no LFC shrinkage; SIGKILL/thermal-stop resume was not tested), and option 0 does not test end-to-end GPU alignment/quantification.
+
+## License
+
+- **Code and scripts:** AIorSI Research License 1.0 (see `LICENSE`). Non-commercial research, academic, and educational use is allowed. Commercial use requires prior written consultation with the copyright holder, AIorSI. Keep the copyright and license notices; derivative works stay under the same terms; no warranty (as-is).
+- **Preprint and evidence documents/figures:** CC BY-NC 4.0 (see `LICENSE-DOCS`), https://creativecommons.org/licenses/by-nc/4.0/
+- **Commercial use inquiries:** open an issue at `https://github.com/jjoljjol/aiorsi-gpu-rnaseq` or contact AIorSI through the repository profile.
+
+## Citation
+
+See `CITATION.cff`. Citation metadata is provisional until the public repository and preprint DOI exist. Repository: `https://github.com/jjoljjol/aiorsi-gpu-rnaseq`.
+
+## Pre-release identity and secret scan
+
+`gitleaks` was not installed on the ZBook; no package was installed. I ran a Python regex scan over all text files in this staging copy (the PNG is checked by hash). Pattern list and results:
+
+| Pattern | Result |
+|---|---:|
+| Absolute paths `/run/media`, `/home`, `/mnt` | 0 |
+| Local username as a filesystem path | 0 |
+| Original workstation hostname pattern | 0 |
+| Personal name strings (project lead name variants) | 0 |
+| Tailscale CGNAT range and private IPv4 addresses | 0 |
+| `localhost` or `127.0.0.1` with port | 0 |
+| Known API key/token prefixes (GitHub, OpenAI, AWS, Google) | 0 |
+| Private key block (`-----BEGIN ... PRIVATE KEY-----`) | 0 |
+| Password assignment (`password`/`passwd`/`pwd` = value) | 0 |
+| Secret/token assignment (`secret`/`api_key`/`access_token`/`auth_token` = value) | 0 |
+| Emails | 5 hits, all public GENCODE contact `gencode@sanger.ac.uk` in GENCODE metadata |
+

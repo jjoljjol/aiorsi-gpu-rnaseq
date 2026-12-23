@@ -1,0 +1,82 @@
+{
+  "generated_utc": "2026-12-22T23:49:28+00:00",
+  "evidence_dir": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223",
+  "fact_sheet": "<DATA_ROOT>/AIOS_DATA/portfolio/evidence/2026-12-23-glimmer-review/facts/evidence_fact_sheet_corrected.md",
+  "fact_sheet_sha256": "6fb0647ee27f6b93baf866399a2f9fa9edef6ced53e8b64d50841196c306dc2c",
+  "fact_sheet_bytes": 68072,
+  "sources": [
+    {
+      "relative_path": "README.md",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/README.md",
+      "size_bytes": 33885,
+      "sha256": "08fead9afba8110d32c277ba6716764ed7b9987f315dd9ac9a2796169e4b75d0"
+    },
+    {
+      "relative_path": "report.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/report.json",
+      "size_bytes": 107271,
+      "sha256": "5f7fb2349f9b5a0497a9247a1f14da7200cd7824eb9f08870690505e768201b1"
+    },
+    {
+      "relative_path": "encode/accuracy_encode_results.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/encode/accuracy_encode_results.json",
+      "size_bytes": 33915,
+      "sha256": "e3e985f9542e362b163b0b5680fdbfbdb080d681dc6dc3c45179e18a0bb782b6"
+    },
+    {
+      "relative_path": "encode/isoform_counts_c4d_summary.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/encode/isoform_counts_c4d_summary.json",
+      "size_bytes": 9312,
+      "sha256": "34151ce8d55f643871bf2a483c6e7e161849c587a03dc797b17c20bced193bed"
+    },
+    {
+      "relative_path": "encode/isoform_counts_star_summary.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/encode/isoform_counts_star_summary.json",
+      "size_bytes": 9309,
+      "sha256": "5b3b4d2d3c8fb4f4932c73ed772b8e2f5493d3bde9d1ed82f9c48d30830ba778"
+    },
+    {
+      "relative_path": "encode/gene_counts_c3c_summary.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/encode/gene_counts_c3c_summary.json",
+      "size_bytes": 11108,
+      "sha256": "5f3005f8ea0553ff86c94563ae60a40cd61740fdf2ac077ac4fea53ab4fb8a3d"
+    },
+    {
+      "relative_path": "encode/star_gene_counts_summary.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/encode/star_gene_counts_summary.json",
+      "size_bytes": 10844,
+      "sha256": "7063196c94bc0cf99c4f7bc304852d4ed66daddb0e155d2e75e30e2f10200e8a"
+    },
+    {
+      "relative_path": "encode/sam_validation.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/encode/sam_validation.json",
+      "size_bytes": 2140,
+      "sha256": "c9c18d5bc1a9e944fdd93d9968eb0e34985cc7b6b9be15cfc9f06b3264ec0246"
+    },
+    {
+      "relative_path": "seqc_site_support/seqc_site_support_results.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/seqc_site_support/seqc_site_support_results.json",
+      "size_bytes": 58476,
+      "sha256": "bf3165453697dd7879cbb4ad19473966bff614d5719a283fc1544fe09bdcc2e7"
+    },
+    {
+      "relative_path": "seqc_recall_audit/recall_audit_results.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/seqc_recall_audit/recall_audit_results.json",
+      "size_bytes": 22546,
+      "sha256": "d93548f767f2491970285ba6dc863cae5dfe34b94ed407b4d32970148398750d"
+    },
+    {
+      "relative_path": "seqc_site_support/junction_classification_summary.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/seqc_site_support/junction_classification_summary.json",
+      "size_bytes": 10548,
+      "sha256": "64aad616c5421fe4a9609ff4001844f29cd0bc24a1ad54b8e2cacf5c18aadfff"
+    },
+    {
+      "relative_path": "encode_gene_corr/gene_corr_results.json",
+      "path": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/encode_gene_corr/gene_corr_results.json",
+      "size_bytes": 2709,
+      "sha256": "68610233b52628e15d06b6c570e293dd6f46ddb1699a10bf698a81c1fad52d50"
+    }
+  ],
+  "rule": "verbatim extraction only; no calculation"
+}

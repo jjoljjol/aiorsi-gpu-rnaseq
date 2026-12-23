@@ -1,0 +1,13 @@
+{
+  "stage": "gpugzip_inflate_check",
+  "input": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.bam",
+  "blocks": 90000,
+  "compressed_bytes": 1823448736,
+  "uncompressed_bytes": 5864835033,
+  "fail_blocks": 0,
+  "first_fail_block": -1,
+  "first_fail_status": 0,
+  "gpu_inflate_ms": 2178.028,
+  "wall_s": 5.387,
+  "ok": true
+}

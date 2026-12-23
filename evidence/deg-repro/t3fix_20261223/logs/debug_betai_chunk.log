@@ -1,0 +1,15 @@
+G 13783 df_total 1004.0 prior {'df_residual': 4.0, 'df_prior': 1000.0, 's0_sq': 1.0726502682332566, 'observed_log_var': 0.3342090337068297, 'raw_minus_trigamma': -0.3107250333813602, 'target_below_min': True}
+p_base vs old_betai recompute chunk4096 equal: True
+OLD betai chunk=256: n_diff_vs_4096=3204 max_abs_diff=4.108e-15 bitwise_equal_4096=False
+OLD betai chunk=1024: n_diff_vs_4096=2298 max_abs_diff=2.665e-15 bitwise_equal_4096=False
+OLD betai chunk=4096: n_diff_vs_4096=0 max_abs_diff=0.000e+00 bitwise_equal_4096=True
+OLD betai chunk=13783: n_diff_vs_4096=2187 max_abs_diff=2.442e-15 bitwise_equal_4096=False
+  old betacf loop count chunk=256: front=300 back=108 (batch max convergence)
+  old betacf loop count chunk=1024: front=300 back=132 (batch max convergence)
+  old betacf loop count chunk=4096: front=300 back=169 (batch max convergence)
+  old betacf loop count chunk=13783: front=300 back=169 (batch max convergence)
+NEW elemwise betai chunk=256: bitwise_equal_4096=False max_abs_diff_vs_4096=4.108e-15 n_diff=3204
+NEW elemwise betai chunk=1024: bitwise_equal_4096=False max_abs_diff_vs_4096=2.665e-15 n_diff=2298
+NEW elemwise betai chunk=4096: bitwise_equal_4096=True max_abs_diff_vs_4096=0.000e+00 n_diff=0
+NEW elemwise betai chunk=13783: bitwise_equal_4096=False max_abs_diff_vs_4096=2.442e-15 n_diff=2187
+new elem vs old 4096: n_diff 0 maxdiff 0.0

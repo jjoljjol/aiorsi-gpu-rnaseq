@@ -1,0 +1,17 @@
+# plain BAM cleanup (2026-12-23 07:13 KST, instruction 07:09 KST)
+# Deleted (intermediate uncompressed BAMs created by gpugzip inflate-check):
+#   runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.plain.bam      5,864,835,033 bytes
+#   runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/star_extract/star.plain.bam  6,686,271,926 bytes
+# Total freed: 12,551,106,959 bytes (11.69 GiB)
+# Dependency check before delete:
+#   - 40-evidence MANIFEST.json entries containing "plain.bam": 0
+#   - evidence SHA lists (SHA256SUMS.txt, encode/run_outputs_sha256.txt): no plain.bam entries
+#   - only textual references remain: run scripts (regeneration commands), build_and_test.txt (test command),
+#     report/README notes; no evidence hash depends on the two plain files.
+#   - all final outputs (junctions, gene/isoform counts, comparison JSON) were already produced from them.
+# Kept regeneration sources:
+#   bam/out.sorted.bam      1,823,448,736 B  sha256 5e7a73f0cc8254c430cb41c723244ea19632f0d67d88eef9d803e1c713ab906c
+#   bam/out.sorted.bam.bai  2,893,328 B      sha256 5876be8e288de8b08bacc2d161da4996f2e2360c5b22c03dd550d59f67f109c2
+#   datasets/accuracy_public_20261222/encode_hg19/ENCFF796MMH.bam 2,258,905,466 B sha256 903bf8daaae4263d946a9d911322199144312a4d78c52ccfd9f860a635052de1
+#   gpu_inflate.json / star_inflate.json record blocks=90000/102434, fail_blocks=0, uncompressed sizes.
+# After delete: bam/ contains out.sorted.bam + out.sorted.bam.bai only; plain files absent.

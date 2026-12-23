@@ -1,0 +1,61 @@
+# GPU DEG 재현성 검증 실제 실행 명령 (2026-12-23 KST)
+# 환경: python3 torch 2.15.0 ROCm/HIP 7.17.0, AMD Radeon 8060S, float64
+# CPU 스레드 제한은 thermal runner 내부에서 OMP/OPENBLAS/MKL/NUMEXPR=2, taskset -c 0,1 적용.
+# 다운로드 없음, FASTQ 미사용, PyDESeq2/DESeq2/edgeR/limma 미실행.
+RUN=<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_deg_repro_20261223
+GSE=<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/trapnell_gse37704/gse37704/GSE37704_figshare_featurecounts.csv
+GSE_META=<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/trapnell_gse37704/gse37704/GSE37704_figshare_metadata.csv
+SEQC=<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/seqc_uhrr/gse47774/GSE47774_SEQC_ILM_MAY.txt.gz
+THERM=./analysis/run_gpu_duty_thermal.sh
+
+# 0) 입력 coldata 생성 (I/O만)
+# GSE37704: GSE37704_figshare_metadata.csv (id,condition) -> inputs/coldata_gse37704.csv
+# SEQC MAY: header에서 flowcell BD0E99ACXX의 A L01-L03 / B L01-L03 6컬럼 선택 -> inputs/coldata_seqc_may_AB_3v3.csv
+
+# 1) GSE37704 3 vs 3 (hoxa1_kd vs control_sirna) 재현성 세트 T0-T4
+cd $RUN
+START_MAX_WAIT=2400 $THERM logs/gse37704_suite.log python3 analysis/deg_bulk_gpu.py \
+  --counts $GSE --coldata inputs/coldata_gse37704.csv \
+  --contrast condition:hoxa1_kd:control_sirna --min-total-count 10 \
+  --out-dir out --repro-suite --repro-dir repro/gse37704 --chunk-size 4096 \
+  --perm-sample-seeds 1,2,3,4,5 --perm-row-seeds 1,2,3 \
+  --chunk-sizes 256,1024 --resume-chunks 2
+
+# 2) SEQC GSE47774 MAY A(UHRR) L01-L03 vs B(HBRR) L01-L03 재현성 세트 T0-T4
+START_MAX_WAIT=2400 $THERM logs/seqc_suite.log python3 analysis/deg_bulk_gpu.py \
+  --counts $SEQC --coldata inputs/coldata_seqc_may_AB_3v3.csv \
+  --contrast condition:SEQC_B:SEQC_A --min-total-count 10 \
+  --out-dir out_seqc --repro-suite --repro-dir repro/seqc_may_AB --chunk-size 4096 \
+  --perm-sample-seeds 1,2,3,4,5 --perm-row-seeds 1,2,3 \
+  --chunk-sizes 256,1024 --resume-chunks 2
+
+# 3) T3 전체 청크(19808 / 43919) 추가 비교 (baseline 4096 재계산 포함)
+START_MAX_WAIT=900 $THERM logs/chunk_all_checks.log python3 analysis/chunk_all_checks.py
+
+# 4) T4 별도 프로세스 중단(의도적 청크 경계, RC=75) -> 별도 프로세스 재개(RC=0)
+rm -rf repro/gse37704_cli_ckpt out_cli_stop out_cli_resume
+START_MAX_WAIT=900 $THERM logs/gse37704_cli_stop.log python3 analysis/deg_bulk_gpu.py \
+  --counts $GSE --coldata inputs/coldata_gse37704.csv \
+  --contrast condition:hoxa1_kd:control_sirna --min-total-count 10 \
+  --chunk-size 4096 --checkpoint-dir repro/gse37704_cli_ckpt \
+  --stop-after-chunks 2 --out-dir out_cli_stop
+# RC=75, checkpoint_stopped after 2 chunks (SIGKILL 아님)
+START_MAX_WAIT=900 $THERM logs/gse37704_cli_resume.log python3 analysis/deg_bulk_gpu.py \
+  --counts $GSE --coldata inputs/coldata_gse37704.csv \
+  --contrast condition:hoxa1_kd:control_sirna --min-total-count 10 \
+  --chunk-size 4096 --checkpoint-dir repro/gse37704_cli_ckpt \
+  --resume --out-dir out_cli_resume
+sha256sum out/deg_results.tsv out_cli_resume/deg_results.tsv
+# 둘 다 ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f
+
+# 5) 필터 민감도 (총 count >= 20, 기준 실행만)
+START_MAX_WAIT=900 $THERM logs/sens20.log bash -c '
+python3 analysis/deg_bulk_gpu.py --counts $GSE --coldata inputs/coldata_gse37704.csv \
+  --contrast condition:hoxa1_kd:control_sirna --min-total-count 20 --chunk-size 4096 --out-dir out_sens20_gse &&
+python3 analysis/deg_bulk_gpu.py --counts $SEQC --coldata inputs/coldata_seqc_may_AB_3v3.csv \
+  --contrast condition:SEQC_B:SEQC_A --min-total-count 20 --chunk-size 4096 --out-dir out_sens20_seqc
+'
+
+# 6) 입력/출력 SHA-256 및 evidence/manifest 검증
+cd <REPO_ROOT>
+python3 90-dev-tools/verify_evidence_integrity.py --dir 40-evidence --manifest 40-evidence/MANIFEST.json --reanchor

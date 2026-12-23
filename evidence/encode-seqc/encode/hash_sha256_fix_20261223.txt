@@ -1,0 +1,28 @@
+# Remaining hash metadata fixes (2026-12-23 KST, instruction 07:39 KST)
+# Pure metadata corrections; no count/result value changed. No pipeline re-run.
+# actual BAI: runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.bam.bai
+# actual BAI SHA-256: 5876be8e288de8b08bacc2d161da4996f2e2360c5b22c03dd550d59f67f109c2
+# actual STAR BAM: datasets/accuracy_public_20261222/encode_hg19/ENCFF796MMH.bam
+# actual STAR BAM SHA-256: 903bf8daaae4263d946a9d911322199144312a4d78c52ccfd9f860a635052de1
+
+# quantify/gene_counts_c3c_summary.json
+#   before value: 0a4afdbaa75fdc868b9110162d874ad18a4a9d3190724f2f569701f2b802e56e
+#   after value : 5876be8e288de8b08bacc2d161da4996f2e2360c5b22c03dd550d59f67f109c2
+#   file SHA-256 before: 9782681349d62a0e5f9aa9d1af050a1b1e3f9f27aa95d2f379bee4b27d32d906
+#   file SHA-256 after : 5f3005f8ea0553ff86c94563ae60a40cd61740fdf2ac077ac4fea53ab4fb8a3d
+
+# star_extract/star_gene_counts_summary.json
+#   before value: 47febe4fbabc1d94dc754012acd5758e3e30f8d096fe93b45335d72e4907ce12
+#   after value : 903bf8daaae4263d946a9d911322199144312a4d78c52ccfd9f860a635052de1
+#   file SHA-256 before: a85d005d122efd8ab7c44bd315e15ea0891cdce75b49e1f8751e752624564b22
+#   file SHA-256 after : 7063196c94bc0cf99c4f7bc304852d4ed66daddb0e155d2e75e30e2f10200e8a
+
+# star_extract/isoform_counts_star_summary.json
+#   before value: 47febe4fbabc1d94dc754012ac5758e3e30f8d096fe93b45335d72e4907ce12
+#   after value : 903bf8daaae4263d946a9d911322199144312a4d78c52ccfd9f860a635052de1
+#   file SHA-256 before: 9848f7ef8f9d4ad2dfa88bf4a429ea2ede4c897d0ec2684fffda3ff64deb8bba
+#   file SHA-256 after : 5b3b4d2d3c8fb4f4932c73ed772b8e2f5493d3bde9d1ed82f9c48d30830ba778
+
+# Calculation impact: none. Only inputs.*_sha256 metadata and *_sha256_source notes changed in 3 summary JSON files.
+# Count TSVs, comparison results and all numeric results are unchanged (no pipeline step re-run).
+# Evidence copies of the 3 fixed summaries placed in 40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/encode/.

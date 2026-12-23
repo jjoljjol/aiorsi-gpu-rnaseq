@@ -1,0 +1,6 @@
+ts	Tctl_C	mode
+2026-12-23T09:27:52+0900	52.1	start_gate_ok(wait=0s)
+2026-12-23T09:27:53+0900	64.6	normal
+2026-12-23T09:27:57+0900	70.9	normal
+2026-12-23T09:28:01+0900	55.2	end
+RC=75 MAX_TCTL=70.9 WALL=9s MODE=normal

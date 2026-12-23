@@ -1,0 +1,14 @@
+[suite] baseline
+[suite] repeat: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] sample_perm_seed1: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] sample_perm_seed2: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] sample_perm_seed3: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] sample_perm_seed4: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] sample_perm_seed5: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] row_perm_seed1: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] row_perm_seed2: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] row_perm_seed3: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] chunk_256: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] chunk_1024: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] checkpoint_resume: sha_match=True pass=True maxdiff_lfc=0.0
+[suite] done pass=12/12 wall=394.013s

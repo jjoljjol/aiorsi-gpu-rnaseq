@@ -1,0 +1,5 @@
+== power_profile_pre.txt: balanced
+== power_profile_pre_downstream.txt: balanced
+== power_profile_post_downstream.txt: balanced
+== power_profile_pre_downstream2.txt: balanced
+== power_profile_post_downstream2.txt: balanced

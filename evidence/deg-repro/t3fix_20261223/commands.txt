@@ -1,0 +1,52 @@
+# T3 청크 재현성 수정 실행 명령 (2026-12-23 KST)
+# 새 실행 폴더: <DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_deg_repro_t3fix_20261223
+# 기존 기록 보존: runs/rnaseq_full_gpu_deg_repro_20261223, 40-evidence/RNA-SEQ-GPU-DEG-REPRO-20261223/ (루트 파일 미변경, t3fix_20261223/ 하위에만 새 기록)
+# 다운로드 0, FASTQ 미사용, CPU 통계 라이브러리 미실행.
+
+RUN=<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_deg_repro_t3fix_20261223
+GSE=<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/trapnell_gse37704/gse37704/GSE37704_figshare_featurecounts.csv
+SEQC=<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/seqc_uhrr/gse47774/GSE47774_SEQC_ILM_MAY.txt.gz
+THERM=./analysis/run_gpu_duty_thermal.sh
+
+cd $RUN
+
+# 1) 원인 최소재현: 기존 betai(배치 max 조기종료) vs 원소별 고정(freeze)
+START_MAX_WAIT=900 $THERM logs/debug_betai_chunk.log python3 analysis/debug_betai_chunk.py
+START_MAX_WAIT=900 $THERM logs/debug_betai_freeze.log python3 analysis/debug_betai_freeze.py
+
+# 2) GSE37704 T0-T4 재현성 하네스 (기존 시드·청크 설정 동일)
+START_MAX_WAIT=2400 $THERM logs/gse37704_suite.log python3 analysis/deg_bulk_gpu.py \
+  --counts $GSE --coldata inputs/coldata_gse37704.csv \
+  --contrast condition:hoxa1_kd:control_sirna --min-total-count 10 \
+  --out-dir out --repro-suite --repro-dir repro/gse37704 --chunk-size 4096 \
+  --perm-sample-seeds 1,2,3,4,5 --perm-row-seeds 1,2,3 \
+  --chunk-sizes 256,1024 --resume-chunks 2
+
+# 3) SEQC MAY A vs B T0-T4 재현성 하네스
+START_MAX_WAIT=2400 $THERM logs/seqc_suite.log python3 analysis/deg_bulk_gpu.py \
+  --counts $SEQC --coldata inputs/coldata_seqc_may_AB_3v3.csv \
+  --contrast condition:SEQC_B:SEQC_A --min-total-count 10 \
+  --out-dir out_seqc --repro-suite --repro-dir repro/seqc_may_AB --chunk-size 4096 \
+  --perm-sample-seeds 1,2,3,4,5 --perm-row-seeds 1,2,3 \
+  --chunk-sizes 256,1024 --resume-chunks 2
+
+# 4) T3 전체 청크(19808 / 43919) 추가 비교
+START_MAX_WAIT=900 $THERM logs/chunk_all_checks.log python3 analysis/chunk_all_checks.py
+
+# 5) T4 별도 CLI 프로세스 중단(RC=75) -> 재개(RC=0)
+rm -rf repro/gse37704_cli_ckpt out_cli_stop out_cli_resume
+START_MAX_WAIT=900 $THERM logs/gse37704_cli_stop.log python3 analysis/deg_bulk_gpu.py \
+  --counts $GSE --coldata inputs/coldata_gse37704.csv \
+  --contrast condition:hoxa1_kd:control_sirna --min-total-count 10 \
+  --chunk-size 4096 --checkpoint-dir repro/gse37704_cli_ckpt \
+  --stop-after-chunks 2 --out-dir out_cli_stop
+START_MAX_WAIT=900 $THERM logs/gse37704_cli_resume.log python3 analysis/deg_bulk_gpu.py \
+  --counts $GSE --coldata inputs/coldata_gse37704.csv \
+  --contrast condition:hoxa1_kd:control_sirna --min-total-count 10 \
+  --chunk-size 4096 --checkpoint-dir repro/gse37704_cli_ckpt \
+  --resume --out-dir out_cli_resume
+sha256sum out/deg_results.tsv out_cli_resume/deg_results.tsv
+
+# 6) 증거 등록·검증
+cd <REPO_ROOT>
+python3 90-dev-tools/verify_evidence_integrity.py --dir 40-evidence --manifest 40-evidence/MANIFEST.json --reanchor

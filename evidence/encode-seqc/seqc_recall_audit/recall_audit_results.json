@@ -1,0 +1,827 @@
+{
+  "analysis": "SEQC recall audit: methodology/motif vs support threshold/depth vs real missing",
+  "generated_at": "2026-12-23T07:35:07+0900",
+  "inputs": {
+    "gpu_junctions": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_real_seqc_srr897408_gpugzip_align_bam4_resume/junctions.tsv",
+    "gpu_rows": 156986,
+    "gpu_unique_coords": 156982,
+    "gpu_total_support": 1954431,
+    "reference_rda_dir": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_seqc_site_support_20261223/data/rda",
+    "reference_tarball_sha256": "64f2681f58086e0c4fd12ff7d9f586d2ab4e0d351a5d99be253e983b99809e00",
+    "moesm15_zip_sha256": "4f76770f8d228bae55f646254ec834b6a5d2218591b1985cea6013662889242a",
+    "fasta": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/hg19.fa"
+  },
+  "genome_motif_validation": {
+    "fasta_contigs": 93,
+    "gpu_row_pipeline_donor_acceptor_vs_genome_mismatches": 0,
+    "note": "pipeline donor_acceptor column equals strand-aware hg19 genome 2-mer at intron boundaries for all GPU rows (0 mismatches)"
+  },
+  "gpu_motif_and_support": {
+    "motif_class_counts": {
+      "GT-AG": 155348,
+      "GC-AG": 1253,
+      "AT-AC": 147,
+      "other": 234
+    },
+    "motif_class_fractions": {
+      "GT-AG": 0.9895911633180874,
+      "GC-AG": 0.007981806831356462,
+      "AT-AC": 0.0009364130919468474,
+      "other": 0.0014906167586092674
+    },
+    "canonical_any_fraction": 0.9985093832413907,
+    "non_canonical_fraction": 0.0014906167586092674,
+    "support_counts_ge": {
+      "1": 156982,
+      "2": 120375,
+      "3": 100974,
+      "5": 78273,
+      "10": 47829,
+      "20": 23091,
+      "50": 6255,
+      "100": 2058
+    },
+    "support_quantiles": {
+      "0.25": 2.0,
+      "0.5": 4.0,
+      "0.75": 12.0,
+      "0.9": 27.0,
+      "0.99": 116.0
+    },
+    "filter_audit": [
+      {
+        "n": 156982,
+        "fraction": 1.0,
+        "filter": "all_gpu_calls"
+      },
+      {
+        "n": 155348,
+        "fraction": 0.9895911633180874,
+        "filter": "canonical_GT_AG"
+      },
+      {
+        "n": 1253,
+        "fraction": 0.007981806831356462,
+        "filter": "canonical_GC_AG"
+      },
+      {
+        "n": 147,
+        "fraction": 0.0009364130919468474,
+        "filter": "canonical_AT_AC"
+      },
+      {
+        "n": 156748,
+        "fraction": 0.9985093832413907,
+        "filter": "canonical_any"
+      },
+      {
+        "n": 234,
+        "fraction": 0.0014906167586092674,
+        "filter": "non_canonical"
+      },
+      {
+        "n": 56008,
+        "fraction": 0.35677975818883695,
+        "filter": "support_lt_3"
+      },
+      {
+        "n": 78709,
+        "fraction": 0.5013886942452,
+        "filter": "support_lt_5"
+      },
+      {
+        "n": 109153,
+        "fraction": 0.6953217566345186,
+        "filter": "support_lt_10"
+      },
+      {
+        "n": 47829,
+        "fraction": 0.3046782433654814,
+        "filter": "support_ge_10"
+      },
+      {
+        "n": 234,
+        "fraction": 0.0014906167586092674,
+        "filter": "non_canonical_and_absent_MAY_A"
+      },
+      {
+        "n": 12388,
+        "fraction": 0.07891350600705814,
+        "filter": "canonical_and_absent_MAY_A"
+      },
+      {
+        "n": 12622,
+        "fraction": 0.0804041227656674,
+        "filter": "absent_MAY_A"
+      },
+      {
+        "n": 1634,
+        "fraction": 0.010408836681912576,
+        "filter": "drop_if_GT_AG_only"
+      },
+      {
+        "n": 234,
+        "fraction": 0.0014906167586092674,
+        "filter": "drop_if_canonical_only"
+      },
+      {
+        "n": 56108,
+        "fraction": 0.3574167738976443,
+        "filter": "drop_if_canonical_and_support_ge3"
+      },
+      {
+        "n": 78777,
+        "fraction": 0.501821864927189,
+        "filter": "drop_if_canonical_and_support_ge5"
+      },
+      {
+        "n": 79446,
+        "fraction": 0.5060835000191105,
+        "filter": "drop_if_GT_AG_and_support_ge5"
+      }
+    ],
+    "motif_class_MAY_A_presence": {
+      "GT-AG": {
+        "n": 155348,
+        "in_MAY_A": 144360,
+        "fraction_in_MAY_A": 0.9292684810876226
+      },
+      "GC-AG": {
+        "n": 1253,
+        "in_MAY_A": 0,
+        "fraction_in_MAY_A": 0.0
+      },
+      "AT-AC": {
+        "n": 147,
+        "in_MAY_A": 0,
+        "fraction_in_MAY_A": 0.0
+      },
+      "other": {
+        "n": 234,
+        "in_MAY_A": 0,
+        "fraction_in_MAY_A": 0.0
+      }
+    }
+  },
+  "mayA_reference_motif": {
+    "n_total": 566100,
+    "n_genomic": 565801,
+    "n_non_genomic_ERCC": 299,
+    "canonical_fraction_of_total": 0.9994718247659424,
+    "canonical_fraction_of_genomic": 1.0,
+    "gtag_fraction_of_total": 0.9994718247659424,
+    "motif_class_counts_genomic": {
+      "GT-AG": 565801,
+      "GC-AG": 0,
+      "AT-AC": 0,
+      "other": 0,
+      "NA": 299
+    }
+  },
+  "depth_ratio": {
+    "f_gpu_over_mayA_junction_support": 0.00804928439685466,
+    "gpu_total_support": 1954431,
+    "mayA_total_support": 242808044,
+    "effective_support_min_for_t1": 125
+  },
+  "headline_MAY_A": {
+    "baseline_all_vs_all_t1": {
+      "cohort": "MAY",
+      "ref_filter": "all",
+      "ref_support_threshold": 1,
+      "gpu_filter": "all",
+      "gpu_support_threshold": 1,
+      "n_gpu": 156982,
+      "n_ref": 566100,
+      "matched": 144360,
+      "precision_proxy": 0.9195958772343326,
+      "recall": 0.2550079491255962,
+      "f1": 0.399290813490033
+    },
+    "motif_filtered_t1": {
+      "cohort": "MAY",
+      "ref_filter": "canonical",
+      "ref_support_threshold": 1,
+      "gpu_filter": "canonical",
+      "gpu_support_threshold": 1,
+      "n_gpu": 156748,
+      "n_ref": 565801,
+      "matched": 144360,
+      "precision_proxy": 0.9209686885957078,
+      "recall": 0.25514270918573845,
+      "f1": 0.39958535684085095
+    },
+    "same_threshold_t5": {
+      "cohort": "MAY",
+      "ref_filter": "canonical",
+      "ref_support_threshold": 5,
+      "gpu_filter": "canonical",
+      "gpu_support_threshold": 5,
+      "n_gpu": 78205,
+      "n_ref": 285422,
+      "matched": 76617,
+      "precision_proxy": 0.9796943929416277,
+      "recall": 0.2684341080925787,
+      "f1": 0.42140435116204245
+    },
+    "same_threshold_t10": {
+      "cohort": "MAY",
+      "ref_filter": "canonical",
+      "ref_support_threshold": 10,
+      "gpu_filter": "canonical",
+      "gpu_support_threshold": 10,
+      "n_gpu": 47793,
+      "n_ref": 225218,
+      "matched": 46945,
+      "precision_proxy": 0.9822568158516938,
+      "recall": 0.20844248683497765,
+      "f1": 0.3439055569189519
+    },
+    "gpu_filter_only_t1": {
+      "cohort": "MAY",
+      "ref_filter": "all",
+      "ref_support_threshold": 1,
+      "gpu_filter": "canonical",
+      "gpu_support_threshold": 1,
+      "n_gpu": 156748,
+      "n_ref": 566100,
+      "matched": 144360,
+      "precision_proxy": 0.9209686885957078,
+      "recall": 0.2550079491255962,
+      "f1": 0.3994200717163221
+    },
+    "gtag_only_t1": {
+      "cohort": "MAY",
+      "ref_filter": "GT-AG",
+      "ref_support_threshold": 1,
+      "gpu_filter": "GT-AG",
+      "gpu_support_threshold": 1,
+      "n_gpu": 155348,
+      "n_ref": 565801,
+      "matched": 144360,
+      "precision_proxy": 0.9292684810876226,
+      "recall": 0.25514270918573845,
+      "f1": 0.4003610904265277
+    }
+  },
+  "support_bins_canonical": [
+    {
+      "support_min": 1,
+      "support_max": 1,
+      "n_ref_canonical": 133372,
+      "n_gpu_matched": 714,
+      "observed_recovery": 0.005353447500224935,
+      "expected_random_lane_recovery": 0.008016975652743619,
+      "observed_over_expected": 0.6677639713665396
+    },
+    {
+      "support_min": 2,
+      "support_max": 4,
+      "n_ref_canonical": 147007,
+      "n_gpu_matched": 2249,
+      "observed_recovery": 0.015298591223547178,
+      "expected_random_lane_recovery": 0.020995969666751102,
+      "observed_over_expected": 0.7286441858302831
+    },
+    {
+      "support_min": 5,
+      "support_max": 9,
+      "n_ref_canonical": 60204,
+      "n_gpu_matched": 2639,
+      "observed_recovery": 0.04383429672447013,
+      "expected_random_lane_recovery": 0.05134414519748275,
+      "observed_over_expected": 0.8537350569548325
+    },
+    {
+      "support_min": 10,
+      "support_max": 19,
+      "n_ref_canonical": 39396,
+      "n_gpu_matched": 3763,
+      "observed_recovery": 0.0955173114021728,
+      "expected_random_lane_recovery": 0.10344621651861499,
+      "observed_over_expected": 0.9233523913847985
+    },
+    {
+      "support_min": 20,
+      "support_max": 49,
+      "n_ref_canonical": 34175,
+      "n_gpu_matched": 7029,
+      "observed_recovery": 0.20567666422823702,
+      "expected_random_lane_recovery": 0.2207345485879579,
+      "observed_over_expected": 0.9317828384543951
+    },
+    {
+      "support_min": 50,
+      "support_max": 99,
+      "n_ref_canonical": 20278,
+      "n_gpu_matched": 8451,
+      "observed_recovery": 0.4167570766347766,
+      "expected_random_lane_recovery": 0.4318976255405121,
+      "observed_over_expected": 0.9649441256205396
+    },
+    {
+      "support_min": 100,
+      "support_max": 124,
+      "n_ref_canonical": 6176,
+      "n_gpu_matched": 3432,
+      "observed_recovery": 0.555699481865285,
+      "expected_random_lane_recovery": 0.5915249000626867,
+      "observed_over_expected": 0.939435485820453
+    },
+    {
+      "support_min": 125,
+      "support_max": 249,
+      "n_ref_canonical": 20392,
+      "n_gpu_matched": 14485,
+      "observed_recovery": 0.7103275794429188,
+      "expected_random_lane_recovery": 0.7570203553017276,
+      "observed_over_expected": 0.9383203165782796
+    },
+    {
+      "support_min": 250,
+      "support_max": 499,
+      "n_ref_canonical": 24408,
+      "n_gpu_matched": 21904,
+      "observed_recovery": 0.8974106850213045,
+      "expected_random_lane_recovery": 0.9372864816426759,
+      "observed_over_expected": 0.9574561274462364
+    },
+    {
+      "support_min": 500,
+      "support_max": 999,
+      "n_ref_canonical": 28292,
+      "n_gpu_matched": 27741,
+      "observed_recovery": 0.9805245299024459,
+      "expected_random_lane_recovery": 0.9948132015080481,
+      "observed_over_expected": 0.9856368295234302
+    },
+    {
+      "support_min": 1000,
+      "support_max": 1999,
+      "n_ref_canonical": 25239,
+      "n_gpu_matched": 25136,
+      "observed_recovery": 0.9959190142240184,
+      "expected_random_lane_recovery": 0.999942799941519,
+      "observed_over_expected": 0.995975984108555
+    },
+    {
+      "support_min": 2000,
+      "support_max": 4999,
+      "n_ref_canonical": 18540,
+      "n_gpu_matched": 18499,
+      "observed_recovery": 0.9977885652642934,
+      "expected_random_lane_recovery": 0.9999999907947498,
+      "observed_over_expected": 0.9977885744491869
+    },
+    {
+      "support_min": 5000,
+      "support_max": 1000000000000,
+      "n_ref_canonical": 8322,
+      "n_gpu_matched": 8318,
+      "observed_recovery": 0.9995193463109829,
+      "expected_random_lane_recovery": 1.0,
+      "observed_over_expected": 0.9995193463109829
+    }
+  ],
+  "depth_matched_lower_bound": [
+    {
+      "effective_threshold_t": 1,
+      "may_support_min": 125,
+      "gpu_support_threshold": 1,
+      "n_ref": 125193,
+      "matched": 116083,
+      "recall": 0.9272323532465873,
+      "expected_random_lane_recall": 0.9470118839182032,
+      "observed_over_expected": 0.9791137460812219
+    },
+    {
+      "effective_threshold_t": 1,
+      "may_support_min": 125,
+      "gpu_support_threshold": 3,
+      "n_ref": 125193,
+      "matched": 94829,
+      "recall": 0.7574624779340698,
+      "expected_random_lane_recall": 0.9470118839182032,
+      "observed_over_expected": 0.7998447440808405
+    },
+    {
+      "effective_threshold_t": 1,
+      "may_support_min": 125,
+      "gpu_support_threshold": 5,
+      "n_ref": 125193,
+      "matched": 75844,
+      "recall": 0.6058166191400478,
+      "expected_random_lane_recall": 0.9470118839182032,
+      "observed_over_expected": 0.6397138509323863
+    },
+    {
+      "effective_threshold_t": 1,
+      "may_support_min": 125,
+      "gpu_support_threshold": 10,
+      "n_ref": 125193,
+      "matched": 46724,
+      "recall": 0.37321575487447384,
+      "expected_random_lane_recall": 0.9470118839182032,
+      "observed_over_expected": 0.394098280298571
+    },
+    {
+      "effective_threshold_t": 3,
+      "may_support_min": 373,
+      "gpu_support_threshold": 1,
+      "n_ref": 91184,
+      "matched": 89808,
+      "recall": 0.9849096332689946,
+      "expected_random_lane_recall": 0.9946055819087498,
+      "observed_over_expected": 0.9902514636795545
+    },
+    {
+      "effective_threshold_t": 3,
+      "may_support_min": 373,
+      "gpu_support_threshold": 3,
+      "n_ref": 91184,
+      "matched": 83201,
+      "recall": 0.912451745920337,
+      "expected_random_lane_recall": 0.9946055819087498,
+      "observed_over_expected": 0.9174005882505191
+    },
+    {
+      "effective_threshold_t": 3,
+      "may_support_min": 373,
+      "gpu_support_threshold": 5,
+      "n_ref": 91184,
+      "matched": 72145,
+      "recall": 0.7912024039305141,
+      "expected_random_lane_recall": 0.9946055819087498,
+      "observed_over_expected": 0.7954936291551027
+    },
+    {
+      "effective_threshold_t": 3,
+      "may_support_min": 373,
+      "gpu_support_threshold": 10,
+      "n_ref": 91184,
+      "matched": 46494,
+      "recall": 0.5098920863309353,
+      "expected_random_lane_recall": 0.9946055819087498,
+      "observed_over_expected": 0.5126575756315386
+    },
+    {
+      "effective_threshold_t": 5,
+      "may_support_min": 622,
+      "gpu_support_threshold": 1,
+      "n_ref": 71644,
+      "matched": 71215,
+      "recall": 0.9940120596281614,
+      "expected_random_lane_recall": 0.9993423141264551,
+      "observed_over_expected": 0.9946662375614976
+    },
+    {
+      "effective_threshold_t": 5,
+      "may_support_min": 622,
+      "gpu_support_threshold": 3,
+      "n_ref": 71644,
+      "matched": 69214,
+      "recall": 0.9660822957958797,
+      "expected_random_lane_recall": 0.9993423141264551,
+      "observed_over_expected": 0.966718092629102
+    },
+    {
+      "effective_threshold_t": 5,
+      "may_support_min": 622,
+      "gpu_support_threshold": 5,
+      "n_ref": 71644,
+      "matched": 64245,
+      "recall": 0.8967254759644911,
+      "expected_random_lane_recall": 0.9993423141264551,
+      "observed_over_expected": 0.8973156277769911
+    },
+    {
+      "effective_threshold_t": 5,
+      "may_support_min": 622,
+      "gpu_support_threshold": 10,
+      "n_ref": 71644,
+      "matched": 45729,
+      "recall": 0.6382809446708726,
+      "expected_random_lane_recall": 0.9993423141264551,
+      "observed_over_expected": 0.6387010093021095
+    },
+    {
+      "effective_threshold_t": 10,
+      "may_support_min": 1243,
+      "gpu_support_threshold": 1,
+      "n_ref": 43400,
+      "matched": 43302,
+      "recall": 0.997741935483871,
+      "expected_random_lane_recall": 0.9999963791671025,
+      "observed_over_expected": 0.9977455481537751
+    },
+    {
+      "effective_threshold_t": 10,
+      "may_support_min": 1243,
+      "gpu_support_threshold": 3,
+      "n_ref": 43400,
+      "matched": 43063,
+      "recall": 0.9922350230414747,
+      "expected_random_lane_recall": 0.9999963791671025,
+      "observed_over_expected": 0.9922386157716969
+    },
+    {
+      "effective_threshold_t": 10,
+      "may_support_min": 1243,
+      "gpu_support_threshold": 5,
+      "n_ref": 43400,
+      "matched": 42491,
+      "recall": 0.9790552995391705,
+      "expected_random_lane_recall": 0.9999963791671025,
+      "observed_over_expected": 0.9790588445476434
+    },
+    {
+      "effective_threshold_t": 10,
+      "may_support_min": 1243,
+      "gpu_support_threshold": 10,
+      "n_ref": 43400,
+      "matched": 38070,
+      "recall": 0.8771889400921659,
+      "expected_random_lane_recall": 0.9999963791671025,
+      "observed_over_expected": 0.8771921162582379
+    }
+  ],
+  "decomposition_unmatched_MAY_A": {
+    "smin_50": {
+      "M1_non_genomic_ERCC": {
+        "n": 299,
+        "fraction_of_unmatched": 0.0007089676103760611,
+        "fraction_of_reference": 0.000528175234057587
+      },
+      "M2_non_canonical_motif": {
+        "n": 0,
+        "fraction_of_unmatched": 0.0,
+        "fraction_of_reference": 0.0
+      },
+      "S_low_support_below_depth_match": {
+        "n": 397760,
+        "fraction_of_unmatched": 0.9431403234220136,
+        "fraction_of_reference": 0.7026320438085144
+      },
+      "M3_boundary_shift_1to2bp": {
+        "n": 42,
+        "fraction_of_unmatched": 9.958742353108551e-05,
+        "fraction_of_reference": 7.419183889772125e-05
+      },
+      "R_high_support_no_shift": {
+        "n": 23639,
+        "fraction_of_unmatched": 0.05605112154407929,
+        "fraction_of_reference": 0.04175763999293411
+      },
+      "_matched_by_GPU_any": {
+        "n": 144360,
+        "fraction_of_reference": 0.2550079491255962
+      },
+      "_unmatched_total": {
+        "n": 421740,
+        "fraction_of_reference": 0.7449920508744038
+      },
+      "_support_min_used": 50
+    },
+    "smin_125": {
+      "M1_non_genomic_ERCC": {
+        "n": 299,
+        "fraction_of_unmatched": 0.0007089676103760611,
+        "fraction_of_reference": 0.000528175234057587
+      },
+      "M2_non_canonical_motif": {
+        "n": 0,
+        "fraction_of_unmatched": 0.0,
+        "fraction_of_reference": 0.0
+      },
+      "S_low_support_below_depth_match": {
+        "n": 412331,
+        "fraction_of_unmatched": 0.9776900459999052,
+        "fraction_of_reference": 0.7283713124889596
+      },
+      "M3_boundary_shift_1to2bp": {
+        "n": 20,
+        "fraction_of_unmatched": 4.742258263385024e-05,
+        "fraction_of_reference": 3.532944709415297e-05
+      },
+      "R_high_support_no_shift": {
+        "n": 9090,
+        "fraction_of_unmatched": 0.021553563807084935,
+        "fraction_of_reference": 0.016057233704292528
+      },
+      "_matched_by_GPU_any": {
+        "n": 144360,
+        "fraction_of_reference": 0.2550079491255962
+      },
+      "_unmatched_total": {
+        "n": 421740,
+        "fraction_of_reference": 0.7449920508744038
+      },
+      "_support_min_used": 125
+    },
+    "smin_250": {
+      "M1_non_genomic_ERCC": {
+        "n": 299,
+        "fraction_of_unmatched": 0.0007089676103760611,
+        "fraction_of_reference": 0.000528175234057587
+      },
+      "M2_non_canonical_motif": {
+        "n": 0,
+        "fraction_of_unmatched": 0.0,
+        "fraction_of_reference": 0.0
+      },
+      "S_low_support_below_depth_match": {
+        "n": 418238,
+        "fraction_of_unmatched": 0.9916963057808128,
+        "fraction_of_reference": 0.7388058646882176
+      },
+      "M3_boundary_shift_1to2bp": {
+        "n": 13,
+        "fraction_of_unmatched": 3.082467871200266e-05,
+        "fraction_of_reference": 2.2964140611199434e-05
+      },
+      "R_high_support_no_shift": {
+        "n": 3190,
+        "fraction_of_unmatched": 0.007563901930099113,
+        "fraction_of_reference": 0.0056350468115174
+      },
+      "_matched_by_GPU_any": {
+        "n": 144360,
+        "fraction_of_reference": 0.2550079491255962
+      },
+      "_unmatched_total": {
+        "n": 421740,
+        "fraction_of_reference": 0.7449920508744038
+      },
+      "_support_min_used": 250
+    }
+  },
+  "high_support_missing_summary": {
+    "n": 9090,
+    "median_support_mayA": 203.0,
+    "support_ge_1000": 146,
+    "detected_other_tables_ge2_of_24": 9090,
+    "top_chroms": [
+      [
+        "chr1",
+        895
+      ],
+      [
+        "chr2",
+        625
+      ],
+      [
+        "chr12",
+        488
+      ],
+      [
+        "chr3",
+        487
+      ],
+      [
+        "chr17",
+        468
+      ],
+      [
+        "chr19",
+        468
+      ],
+      [
+        "chr11",
+        466
+      ],
+      [
+        "chr4",
+        448
+      ],
+      [
+        "chr7",
+        448
+      ],
+      [
+        "chr6",
+        439
+      ]
+    ],
+    "samples_ge_12_of_24_tables": 9084,
+    "detection_count_hist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 2,
+      "10": 1,
+      "11": 1,
+      "12": 2,
+      "13": 0,
+      "14": 2,
+      "15": 1,
+      "16": 1,
+      "17": 6,
+      "18": 141,
+      "19": 92,
+      "20": 65,
+      "21": 73,
+      "22": 81,
+      "23": 137,
+      "24": 8483
+    },
+    "depth_detectable_unmatched_n": 9110,
+    "shift_within_10bp_any_n": 277,
+    "shift_within_10bp_outside_2bp_n": 257,
+    "wide_shift_top_offsets": [
+      [
+        "ds=0,de=-3",
+        29
+      ],
+      [
+        "ds=0,de=-4",
+        27
+      ],
+      [
+        "ds=0,de=3",
+        26
+      ],
+      [
+        "ds=3,de=0",
+        21
+      ],
+      [
+        "ds=4,de=0",
+        15
+      ],
+      [
+        "ds=4,de=4",
+        15
+      ],
+      [
+        "ds=-4,de=0",
+        12
+      ],
+      [
+        "ds=-3,de=0",
+        12
+      ],
+      [
+        "ds=0,de=2",
+        7
+      ],
+      [
+        "ds=0,de=4",
+        7
+      ]
+    ]
+  },
+  "shift_scan_unmatched_canonical": {
+    "ds=-2,de=-2": 5,
+    "ds=-2,de=-1": 0,
+    "ds=-2,de=0": 68,
+    "ds=-2,de=1": 1,
+    "ds=-2,de=2": 0,
+    "ds=-1,de=-2": 0,
+    "ds=-1,de=-1": 1,
+    "ds=-1,de=0": 2,
+    "ds=-1,de=1": 0,
+    "ds=-1,de=2": 0,
+    "ds=0,de=-2": 159,
+    "ds=0,de=-1": 1,
+    "ds=0,de=1": 1,
+    "ds=0,de=2": 43,
+    "ds=1,de=-2": 0,
+    "ds=1,de=-1": 0,
+    "ds=1,de=0": 1,
+    "ds=1,de=1": 4,
+    "ds=1,de=2": 0,
+    "ds=2,de=-2": 5,
+    "ds=2,de=-1": 0,
+    "ds=2,de=0": 155,
+    "ds=2,de=1": 0,
+    "ds=2,de=2": 3
+  },
+  "low_vs_high_support_recovery": {
+    "low_support_ref_canonical_n": 440608,
+    "low_support_matched": 28277,
+    "low_support_observed_recovery": 0.06417722783063404,
+    "low_support_expected_random_recovery": 0.07098637719806615,
+    "high_support_ref_canonical_n": 125193,
+    "high_support_matched": 116083,
+    "high_support_observed_recovery": 0.9272323532465873,
+    "high_support_expected_random_recovery": 0.9470118839182032
+  },
+  "excess_missing_vs_random_lane_model": {
+    "low_support_expected_missing": 409330.8343155145,
+    "low_support_observed_missing": 412331,
+    "low_support_excess_missing": 3000.165684485517,
+    "high_support_expected_missing": 6633.741216628382,
+    "high_support_observed_missing": 9110,
+    "high_support_excess_missing": 2476.258783371618,
+    "total_excess_missing": 5476.424467857135,
+    "total_excess_fraction_of_MAY_A": 0.009673952425114176,
+    "note": "random-lane thinning model: each MAY_A junction read retained in lane L01 with prob f=gpu_total_support/mayA_total_support; expected detection 1-exp(-f*S)"
+  },
+  "wall_s": 199.9
+}

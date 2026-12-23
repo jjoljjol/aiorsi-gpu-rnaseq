@@ -1,0 +1,2 @@
+gse37704 all_chunk 19808 sha_match True pass True failed [] maxdiff {'baseMean': 0.0, 'lfc': 0.0, 'se': 0.0, 'stat': 0.0, 'pvalue': 0.0, 'padj': 0.0, 'ql_post': 0.0, 'max_cooks': 0.0}
+seqc_may_AB all_chunk 43919 sha_match True pass True failed [] maxdiff {'baseMean': 0.0, 'lfc': 0.0, 'se': 0.0, 'stat': 0.0, 'pvalue': 0.0, 'padj': 0.0, 'ql_post': 0.0, 'max_cooks': 0.0}

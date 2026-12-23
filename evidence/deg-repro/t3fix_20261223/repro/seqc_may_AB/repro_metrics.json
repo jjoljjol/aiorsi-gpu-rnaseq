@@ -1,0 +1,1938 @@
+{
+  "suite": true,
+  "baseline": {
+    "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+    "n_input_genes": 43919,
+    "n_tested_genes": 34999,
+    "n_converged": 33381,
+    "n_convergence_failed": 1618,
+    "n_nonfinite_flagged": 0,
+    "thresholds": {
+      "FDR_0.05": {
+        "genes": 28611,
+        "up": 14730,
+        "down": 13881
+      },
+      "FDR_0.01": {
+        "genes": 26755,
+        "up": 13824,
+        "down": 12931
+      }
+    },
+    "norm_info": {
+      "method": "median-of-ratios",
+      "n_all_positive_genes": 30068
+    },
+    "eb_info": {
+      "prior_var_tau2": 4.0,
+      "sampling_var_logdisp": 0.5,
+      "shrink_weight": 0.8888888888888888,
+      "mean_logdisp_resid": -3.8173548606040644
+    },
+    "prior_params": {
+      "df_residual": 4.0,
+      "df_prior": 1000.0,
+      "s0_sq": 1.1495517218066593,
+      "observed_log_var": 0.3441616999705696,
+      "raw_minus_trigamma": -0.3007723671176203,
+      "target_below_min": true
+    },
+    "residual_summary": {
+      "ql_dispersion_quantiles": {
+        "0.0": 1.1449787878444895,
+        "0.05": 1.1460973629179823,
+        "0.25": 1.1479644372567335,
+        "0.5": 1.1490214841229787,
+        "0.75": 1.1497356455547054,
+        "0.95": 1.1515781500344926,
+        "1.0": 1.1650039389108553
+      },
+      "deviance_residual_quantiles": {
+        "0.0": -3.849974907430995,
+        "0.05": -1.3761477184289612,
+        "0.25": -0.6426256948026661,
+        "0.5": -1.4187475828040885e-06,
+        "0.75": 0.5761127427045756,
+        "0.95": 1.2447693529558368,
+        "1.0": 3.373021669844485
+      },
+      "max_cooks_quantiles": {
+        "0.0": 0.0013933156864019325,
+        "0.05": 0.18704622427830694,
+        "0.25": 0.47128409576693486,
+        "0.5": 0.6154675039299538,
+        "0.75": 0.8225420297437307,
+        "0.95": 1.2267597426771257,
+        "1.0": 3.9999995560934303
+      },
+      "max_cooks_gt1_genes": 4143,
+      "max_cooks_gt4_genes": 0,
+      "log2FC_quantiles": {
+        "0.0": -89.46910109047575,
+        "0.05": -4.25722349973119,
+        "0.25": -1.0331056699654937,
+        "0.5": 0.02226315869909298,
+        "0.75": 1.3897722922212181,
+        "0.95": 6.155187069624729,
+        "1.0": 248.25356414962255
+      },
+      "pvalue_quantiles": {
+        "0.0": 0.0,
+        "0.05": 3.2817768719152056e-257,
+        "0.25": 5.562563022489856e-49,
+        "0.5": 1.3553734676324965e-11,
+        "0.75": 0.004332547311000464,
+        "0.95": 0.5895771389662574,
+        "1.0": 0.9998480478897577
+      }
+    },
+    "runtime": {
+      "pipeline_wall_s": 8.436,
+      "peak_vram_bytes": 36163584
+    },
+    "config": {
+      "min_total_count": 10.0,
+      "contrast": "condition:SEQC_B:SEQC_A",
+      "chunk_size": 4096,
+      "max_iter": 60,
+      "tol": 1e-08,
+      "trend_bins": 20,
+      "alpha_prior_floor": 1e-08,
+      "alpha_prior_ceil": 10.0,
+      "dispersion_grid_n": 64
+    },
+    "sample_ids": [
+      "SEQC_ILM_MAY_A_1_L01_ATCACG_BD0E99ACXX",
+      "SEQC_ILM_MAY_A_1_L02_ATCACG_BD0E99ACXX",
+      "SEQC_ILM_MAY_A_1_L03_ATCACG_BD0E99ACXX",
+      "SEQC_ILM_MAY_B_1_L01_CGATGT_BD0E99ACXX",
+      "SEQC_ILM_MAY_B_1_L02_CGATGT_BD0E99ACXX",
+      "SEQC_ILM_MAY_B_1_L03_CGATGT_BD0E99ACXX"
+    ],
+    "conditions": [
+      "SEQC_A",
+      "SEQC_A",
+      "SEQC_A",
+      "SEQC_B",
+      "SEQC_B",
+      "SEQC_B"
+    ],
+    "input": {
+      "counts": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/seqc_uhrr/gse47774/GSE47774_SEQC_ILM_MAY.txt.gz",
+      "coldata": "inputs/coldata_seqc_may_AB_3v3.csv",
+      "counts_sha256": "fa5edf667c3e935d76a6dd4ffd14abcce13d7c7d47ead364bb0a096a9ddb9b27",
+      "coldata_sha256": "757b79289f86b6b47bc32914c06838cf5841040b961f60ba0b8c2abdbdc408e1"
+    }
+  },
+  "all_scenarios_pass": true,
+  "scenarios_passed": 12,
+  "scenarios_total": 12,
+  "scenarios": [
+    {
+      "name": "repeat",
+      "description": "independent reload + rerun on identical input",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 4.471,
+        "peak_vram_bytes": 40399872
+      }
+    },
+    {
+      "name": "sample_perm_seed1",
+      "description": "sample/column permutation seed=1 (loader canonicalizes by sample id)",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 4.646,
+        "peak_vram_bytes": 44636160
+      }
+    },
+    {
+      "name": "sample_perm_seed2",
+      "description": "sample/column permutation seed=2 (loader canonicalizes by sample id)",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 7.55,
+        "peak_vram_bytes": 48872448
+      }
+    },
+    {
+      "name": "sample_perm_seed3",
+      "description": "sample/column permutation seed=3 (loader canonicalizes by sample id)",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 4.57,
+        "peak_vram_bytes": 48872448
+      }
+    },
+    {
+      "name": "sample_perm_seed4",
+      "description": "sample/column permutation seed=4 (loader canonicalizes by sample id)",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 4.746,
+        "peak_vram_bytes": 48872448
+      }
+    },
+    {
+      "name": "sample_perm_seed5",
+      "description": "sample/column permutation seed=5 (loader canonicalizes by sample id)",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 4.554,
+        "peak_vram_bytes": 48872448
+      }
+    },
+    {
+      "name": "row_perm_seed1",
+      "description": "gene row permutation seed=1 (loader canonicalizes by gene_id)",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 4.532,
+        "peak_vram_bytes": 48872448
+      }
+    },
+    {
+      "name": "row_perm_seed2",
+      "description": "gene row permutation seed=2 (loader canonicalizes by gene_id)",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 7.55,
+        "peak_vram_bytes": 48872448
+      }
+    },
+    {
+      "name": "row_perm_seed3",
+      "description": "gene row permutation seed=3 (loader canonicalizes by gene_id)",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 4.578,
+        "peak_vram_bytes": 48872448
+      }
+    },
+    {
+      "name": "chunk_256",
+      "description": "gene chunk size 256",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 72.56,
+        "peak_vram_bytes": 48104448
+      }
+    },
+    {
+      "name": "chunk_1024",
+      "description": "gene chunk size 1024",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 20.803,
+        "peak_vram_bytes": 48000000
+      }
+    },
+    {
+      "name": "checkpoint_resume",
+      "description": "intentional chunk-boundary stop after 2 chunks (exit-style partial) then --resume; not SIGKILL",
+      "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+      "sha256_matches_baseline": true,
+      "metrics": {
+        "compared": true,
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "exact_tensor_equal": {
+          "baseMean": true,
+          "lfc": true,
+          "se": true,
+          "stat": true,
+          "pvalue": true,
+          "padj": true,
+          "ql_post": true,
+          "max_cooks": true
+        },
+        "all_tensors_exact": true,
+        "all_max_abs_zero": true,
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      "evaluation": {
+        "pass": true,
+        "failed_criteria": []
+      },
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.2817768719152056e-257,
+          "0.25": 5.562563022489856e-49,
+          "0.5": 1.3553734676324965e-11,
+          "0.75": 0.004332547311000464,
+          "0.95": 0.5895771389662574,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 4.141,
+        "peak_vram_bytes": 49613824
+      },
+      "checkpoint_stop_info": {
+        "status": "checkpoint_stopped",
+        "stopped_after_chunks": 2,
+        "checkpoint_dir": "repro/seqc_may_AB/checkpoint_resume_ckpt"
+      }
+    }
+  ],
+  "suite_wall_s": 394.013
+}

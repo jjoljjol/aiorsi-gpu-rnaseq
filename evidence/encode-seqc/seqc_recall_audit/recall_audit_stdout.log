@@ -1,0 +1,24 @@
+[fasta] contigs 93
+[gpu] rows 156986
+[gpu] pipeline donor_acceptor vs genome strand-aware motif mismatches: 0
+[gpu] unique coords 156982 total support 1954431 canonical 156748 GT-AG 155348 non-canonical 234
+[rda] parsed 24 tables; MAY_A matches prior parsed cache
+[cooldown] after_rda_parse: sleep 4.0s
+[mayA] n 566100 genomic 565801 ERCC/non-genomic 299 canonical 565801 GT-AG 565801
+[siteA] AGR n 630537 canonical 630209
+[siteA] BGI n 540654 canonical 540393
+[siteA] CNL n 522487 canonical 522218
+[siteA] COH n 535458 canonical 535188
+[siteA] NVS n 593306 canonical 592986
+[cooldown] after_site_motifs: sleep 4.0s
+[cooldown] after_grid: sleep 4.0s
+[moesm15] streaming
+[moesm15] rows 3577812 in hg19 fasta 3565341
+[cooldown] after_moesm15_parse: sleep 4.0s
+[moesm15] Subread n_ref_hg19 2078816 canonical 2078816
+[moesm15] r-make n_ref_hg19 3374269 canonical 3372466
+[moesm15] Magic n_ref_hg19 2138847 canonical 2131511
+[moesm15] AceView n_ref_hg19 343037 canonical 342252
+[cooldown] after_moesm15_scoring: sleep 4.0s
+[depth] f = gpu_total_support/mayA_total_support = 0.00804928439685466 ( 1954431 / 242808044 )
+[cooldown] after_shift_scan: sleep 4.0s

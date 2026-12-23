@@ -1,0 +1,235 @@
+{
+  "stage": "gene_count_bam_gpu_c3c",
+  "generated_at": "2026-12-23T02:59:52+0900",
+  "sample_name": "encode_ENCSR000AFM_rep1_ENCBS081RNA",
+  "role": "GPU BGZF inflate (stage1 gpugzip) + GPU flag QC/exon-overlap/read->gene count/strandedness evidence; CPU: Rust helper bam_parse_rs single-thread BAM field/CIGAR scan (2-core affinity), JSON/TSV I/O, orchestration; run under temporary power-saver CPU cap (3.0GHz)",
+  "cpu_affinity_cores_requested": 2,
+  "cpu_affinity_actual": [
+    0,
+    1
+  ],
+  "bam_parse": {
+    "helper": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/pipeline_snapshot/bam_parse_rs",
+    "helper_sha256": "1952813b221a990185e01f7d8453e6e11c52c392ba61961537d3aeb392c8a08c",
+    "helper_stdout": "{\"n_records\": 24547398, \"n_eligible\": 20623674, \"n_blocks\": 26393382, \"n_refs\": 93, \"unknown_chrom\": 0, \"parse_ms\": 571.170}",
+    "helper_parse_ms": 571.17,
+    "parse_wall_s": 2.637,
+    "note": "Rust helper bam_parse_rs scans variable-length BAM record boundaries and extracts CIGAR blocks on CPU; GPU handles flag QC, exon overlap, CIGAR-block gene attribution and counts"
+  },
+  "inputs": {
+    "bam": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.bam",
+    "bam_size_bytes": 1823448736,
+    "bam_sha256": "5e7a73f0cc8254c430cb41c723244ea19632f0d67d88eef9d803e1c713ab906c",
+    "bam_sha256_source": "actual SHA-256 of bam/out.sorted.bam recomputed 2026-12-23 KST (corrects prior manifest value 47febe4fbabc1d94dc754012acd5758e3e30f8d096fe93b45335d72e4907ce12)",
+    "bai": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.bam.bai",
+    "bai_size_bytes": 2893328,
+    "bai_sha256": "5876be8e288de8b08bacc2d161da4996f2e2360c5b22c03dd550d59f67f109c2",
+    "bai_sha256_source": "actual SHA-256 of bam/out.sorted.bam.bai recomputed 2026-12-23 KST (corrects prior manifest value 0a4afdbaa75fdc868b9110162d874ad18a4a9d3190724f2f569701f2b802e56e)",
+    "plain_bam_for_parse": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.plain.bam",
+    "plain_bam_size_bytes": 5864835033,
+    "plain_bam_note": "GPU gpugzip inflate-check --emit (stage c3b_bam_inflate); temp file deleted after C3b count",
+    "gpu_inflate": {
+      "stage": "gpugzip_inflate_check",
+      "input": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.bam",
+      "blocks": 90000,
+      "compressed_bytes": 1823448736,
+      "uncompressed_bytes": 5864835033,
+      "fail_blocks": 0,
+      "first_fail_block": -1,
+      "first_fail_status": 0,
+      "gpu_inflate_ms": 2178.028,
+      "wall_s": 5.387,
+      "ok": true
+    },
+    "gencode_gtf": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gencode.v19.annotation.gtf",
+    "gencode_version": "19 (Ensembl 74)",
+    "gencode_gtf_sha256": "946d6e09937fb3b4e9d4af65dff9557621e749794d93b47afd9d7a4a8354985d",
+    "gencode_gtf_sha256_source": "reference/hg19/SHA256SUMS",
+    "gencode_gtf_header": {
+      "description": "evidence-based annotation of the human genome (GRCh37), version 19 (Ensembl 74)",
+      "provider": "GENCODE",
+      "contact": "gencode@sanger.ac.uk",
+      "format": "gtf",
+      "date": "2013-12-05"
+    },
+    "coordinate_system": "GRCh37/hg19 (header GRCh37; no liftover)",
+    "gene_model": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gene_model.bin",
+    "gene_model_sha256": "13aa32262f5e5640b519676e9e0d59cdc20c662bfb47e128d67d531634750dbb",
+    "gene_model_genes": 57820,
+    "gene_model_intervals": 324422,
+    "bam_refs": 93,
+    "bam_ref_order_matches_gene_model": true,
+    "bam_header_HD": [
+      "@HD\tVN:1.6\tSO:coordinate"
+    ]
+  },
+  "count_parameters": {
+    "annotation": "GENCODE v19 gene model, merged exon intervals per gene",
+    "gene_universe": 57820,
+    "count_unit": "read (eligible primary mapped mate; paired-end BAM; not fragment-collapsed)",
+    "paired_end": true,
+    "strandedness": "unstranded (s=0 equivalent; both strands counted)",
+    "secondary": "excluded (not counted; QC only)",
+    "supplementary": "excluded (not counted; QC only)",
+    "duplicate": "excluded (FLAG 0x400; 0 records in this BAM)",
+    "qc_fail": "excluded (FLAG 0x200; 0 records in this BAM)",
+    "unmapped": "excluded",
+    "multigene_overlap": "excluded as ambiguous (featureCounts-like unique-gene assignment)",
+    "mapq_filter": "none (MAPQ >= 0)",
+    "length_rule": "sum of merged exon interval lengths (union exons, bp)",
+    "lookback_intervals": 128,
+    "gpu_chunk_blocks": 262144
+  },
+  "qc": {
+    "alignment_flag_qc": {
+      "total_records": 24547398,
+      "primary_records": 24547398,
+      "primary_mapped": 20623674,
+      "primary_unmapped": 3923724,
+      "mapped_rate_of_primary": 0.840157,
+      "secondary_records": 0,
+      "supplementary_records": 0,
+      "duplicate_records": 0,
+      "qc_fail_records": 0,
+      "paired_primary_mapped": 20623674,
+      "read1_primary_mapped": 10386974,
+      "read2_primary_mapped": 10236700,
+      "properly_paired_primary_mapped": 17915892,
+      "properly_paired_rate_of_primary_mapped": 0.868705,
+      "eligible_primary_mapped_after_exclusions": 20623674
+    },
+    "assignment": {
+      "count_unit": "read (each eligible primary mapped mate counted once; paired-end BAM)",
+      "primary_mapped_reads": 20623674,
+      "eligible_mapped_reads_after_exclusions": 20623674,
+      "aligned_blocks": 26393382,
+      "reads_with_gene_overlap": 12287667,
+      "reads_assigned_unique_gene": 11913309,
+      "reads_ambiguous_multi_gene_excluded": 374358,
+      "reads_unassigned_no_exon_overlap": 8336007,
+      "unknown_chrom_primary_mapped": 0,
+      "detected_genes": 22695,
+      "total_assigned_reads": 11913309,
+      "gene_universe": 57820,
+      "assigned_fraction_of_total_reads": 0.485319,
+      "assigned_fraction_of_primary_mapped": 0.577652,
+      "rule": "primary mapped reads; secondary/supplementary/duplicate/QC-fail excluded; merged gene exon intervals (GENCODE v19 gene_model.bin); read assigned only if it overlaps exactly one gene; multi-gene reads excluded as ambiguous; MAPQ not filtered; read-level count"
+    },
+    "unassigned_reasons": {
+      "total_reads": 24547398,
+      "unmapped_reads": 3923724,
+      "unmapped_fraction_of_total": 0.159843,
+      "excluded_secondary_supplementary": 0,
+      "excluded_duplicate_qcfail": 0,
+      "assigned_unique_gene": 11913309,
+      "ambiguous_multi_gene": 374358,
+      "no_exon_overlap": 8336007,
+      "unknown_chrom": 0,
+      "check_sum_assigned_multi_no_overlap_equals_eligible": true
+    },
+    "strandedness_check": {
+      "method": "For uniquely assigned reads, compare read1 alignment strand (FLAG 0x10) with gene strand (+/-); unstranded expectation ~0.50 same/0.50 opposite; forward stranded ~1.00, reverse stranded ~0.00",
+      "read1_assigned_with_gene_strand": 6002156,
+      "read1_same_as_gene_strand": 35139,
+      "read1_opposite_to_gene_strand": 5967017,
+      "read1_same_fraction": 0.005854,
+      "read2_assigned_with_gene_strand": 5911153,
+      "read2_same_as_gene_strand": 5869973,
+      "read2_same_fraction": 0.993034,
+      "inferred": "stranded_or_other",
+      "option_used": "unstranded (s=0 equivalent; both strands counted)"
+    },
+    "gene_count_distribution": {
+      "gene_universe": 57820,
+      "detected_genes_count_gt0": 22695,
+      "zero_count_genes": 35125,
+      "bins": [
+        "0",
+        "1",
+        "2-4",
+        "5-9",
+        "10-99",
+        "100+"
+      ],
+      "gene_counts_by_bin": [
+        35125,
+        1416,
+        2439,
+        1689,
+        7508,
+        9643
+      ],
+      "gene_fractions_by_bin": [
+        0.607489,
+        0.02449,
+        0.042183,
+        0.029211,
+        0.129851,
+        0.166776
+      ],
+      "mean_count_all_genes": 206.0413,
+      "mean_count_detected_genes": 524.931,
+      "median_count_detected_genes": 64.0,
+      "max_gene_count": 781937,
+      "total_count_sum": 11913309
+    },
+    "mitochondrial": {
+      "definition": "assigned reads to chrM genes or gene_name starting MT-",
+      "gene_count_in_universe": 37,
+      "genes_with_count_gt0": 30,
+      "assigned_reads": 13702,
+      "fraction_of_assigned_reads": 0.00115,
+      "fraction_of_total_reads": 0.000558,
+      "primary_mapped_records_on_chrM": 14397,
+      "fraction_of_primary_mapped_on_chrM": 0.000698
+    },
+    "ribosomal": {
+      "definition": "assigned reads to genes with gene_name starting RPL or RPS",
+      "gene_count_in_universe": 929,
+      "genes_with_count_gt0": 370,
+      "assigned_reads": 186806,
+      "fraction_of_assigned_reads": 0.01568,
+      "fraction_of_total_reads": 0.00761
+    }
+  },
+  "outputs": {
+    "gene_counts_tsv": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/quantify/gene_counts_c3c.tsv",
+    "gene_counts_tsv_size_bytes": 1996878,
+    "gene_counts_tsv_sha256": "b8c0ec41e31ba08b21b437bc354fca2004f2b08cfe7d3f4ff597f6d083331274",
+    "gene_counts_tsv_sha256_method": "GPU gpugzip verify --algo sha256",
+    "columns": [
+      "gene_id",
+      "gene_name",
+      "count",
+      "length"
+    ],
+    "rows": 57820,
+    "row_order": "gene_model.bin order (GENCODE v19 GTF order)",
+    "count_bridge": "not produced in C3 (not requested)"
+  },
+  "gpu": {
+    "device": "cuda:0",
+    "gpu_name": "AMD Radeon 8060S Graphics",
+    "total_vram_gb": 85.899,
+    "torch_version": "2.15.0",
+    "hip_version": "7.17.0",
+    "cuda_available": true,
+    "device_count": 1,
+    "peak_vram_gb": 2.5765,
+    "gpu_ms": 3896.318,
+    "gpu_s": 3.8963,
+    "wall_s": 7.833,
+    "gpu_inflate_ms": 2178.028,
+    "gpu_inflate_wall_s": 5.387
+  },
+  "limitations": [
+    "single sample (no DEG/residual analysis requested or possible yet)",
+    "read-level count (each mate counted separately); not fragment-collapsed; featureCounts -p --countReadPairs would count pairs/fragments, so counts are expected to be ~2x fragment-level for concordant pairs",
+    "unstranded option used; strandedness is inferred from assigned read1 orientation vs gene strand (near 0.5 = unstranded), not from library kit metadata",
+    "gene assignment uses GPU searchsorted with finite lookback window (128 exon intervals), inherited/expanded from pipeline gene_count_gpu.py lookback 32",
+    "BAM BGZF inflate ran on GPU via gpugzip; variable-length BAM record-boundary scan and CIGAR block extraction ran on CPU via Rust helper bam_parse_rs (single thread, 2-core affinity limit, temporary power-saver CPU max 3.0GHz). Full GPU-side BAM record/CIGAR parsing was not implemented; GPU computes flag QC, exon overlap, CIGAR-block gene attribution and counts",
+    "BAM/BAI SHA-256 values are from the earlier bam4 manifest verification, not recomputed in C3 to avoid a long single-chain GPU hash",
+    "GENCODE GTF SHA-256 is from SHA256SUMS, not recomputed in C3; existing gene_model.bin cache was used",
+    "no external junction catalog comparison (deferred by instruction)"
+  ]
+}

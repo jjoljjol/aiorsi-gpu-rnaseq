@@ -1,0 +1,149 @@
+{
+  "name": "chunk_all",
+  "description": "chunk_size=43919 (all input rows); baseline chunk_size=4096",
+  "chunk_size": 43919,
+  "baseline_tsv_sha256_recomputed": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+  "baseline_tsv_sha256_matches_suite": true,
+  "output_sha256": "17d4664231353a43b1f7d2de4f7d9a984a3aa326695c601c825d5564dc5ce310",
+  "sha256_matches_baseline": true,
+  "metrics": {
+    "compared": true,
+    "max_abs_diff": {
+      "baseMean": 0.0,
+      "lfc": 0.0,
+      "se": 0.0,
+      "stat": 0.0,
+      "pvalue": 0.0,
+      "padj": 0.0,
+      "ql_post": 0.0,
+      "max_cooks": 0.0
+    },
+    "exact_tensor_equal": {
+      "baseMean": true,
+      "lfc": true,
+      "se": true,
+      "stat": true,
+      "pvalue": true,
+      "padj": true,
+      "ql_post": true,
+      "max_cooks": true
+    },
+    "all_tensors_exact": true,
+    "all_max_abs_zero": true,
+    "pearson_log2FC": 1.0,
+    "spearman_log2FC": 1.0,
+    "pearson_neglog10p": 1.0,
+    "spearman_neglog10p": 1.0,
+    "pearson_padj": 1.0,
+    "spearman_padj": 1.0,
+    "topN_padj": {
+      "100": {
+        "overlap_fraction": 1.0,
+        "jaccard": 1.0,
+        "intersection": 100,
+        "n": 100
+      },
+      "500": {
+        "overlap_fraction": 1.0,
+        "jaccard": 1.0,
+        "intersection": 500,
+        "n": 500
+      },
+      "1000": {
+        "overlap_fraction": 1.0,
+        "jaccard": 1.0,
+        "intersection": 1000,
+        "n": 1000
+      }
+    },
+    "significant_sets": {
+      "0.05": {
+        "base_n": 28611,
+        "other_n": 28611,
+        "intersection": 28611,
+        "jaccard": 1.0,
+        "direction_match": 28611
+      },
+      "0.01": {
+        "base_n": 26755,
+        "other_n": 26755,
+        "intersection": 26755,
+        "jaccard": 1.0,
+        "direction_match": 26755
+      }
+    },
+    "residual_summary_max_abs_diff": {
+      "ql_dispersion_quantiles": 0.0,
+      "deviance_residual_quantiles": 0.0,
+      "max_cooks_quantiles": 0.0,
+      "max_cooks_gt1_genes_absdiff": 0
+    }
+  },
+  "evaluation": {
+    "pass": true,
+    "failed_criteria": []
+  },
+  "residual_summary": {
+    "ql_dispersion_quantiles": {
+      "0.0": 1.1449787878444895,
+      "0.05": 1.1460973629179823,
+      "0.25": 1.1479644372567335,
+      "0.5": 1.1490214841229787,
+      "0.75": 1.1497356455547054,
+      "0.95": 1.1515781500344926,
+      "1.0": 1.1650039389108553
+    },
+    "deviance_residual_quantiles": {
+      "0.0": -3.849974907430995,
+      "0.05": -1.3761477184289612,
+      "0.25": -0.6426256948026661,
+      "0.5": -1.4187475828040885e-06,
+      "0.75": 0.5761127427045756,
+      "0.95": 1.2447693529558368,
+      "1.0": 3.373021669844485
+    },
+    "max_cooks_quantiles": {
+      "0.0": 0.0013933156864019325,
+      "0.05": 0.18704622427830694,
+      "0.25": 0.47128409576693486,
+      "0.5": 0.6154675039299538,
+      "0.75": 0.8225420297437307,
+      "0.95": 1.2267597426771257,
+      "1.0": 3.9999995560934303
+    },
+    "max_cooks_gt1_genes": 4143,
+    "max_cooks_gt4_genes": 0,
+    "log2FC_quantiles": {
+      "0.0": -89.46910109047575,
+      "0.05": -4.25722349973119,
+      "0.25": -1.0331056699654937,
+      "0.5": 0.02226315869909298,
+      "0.75": 1.3897722922212181,
+      "0.95": 6.155187069624729,
+      "1.0": 248.25356414962255
+    },
+    "pvalue_quantiles": {
+      "0.0": 0.0,
+      "0.05": 3.2817768719152056e-257,
+      "0.25": 5.562563022489856e-49,
+      "0.5": 1.3553734676324965e-11,
+      "0.75": 0.004332547311000464,
+      "0.95": 0.5895771389662574,
+      "1.0": 0.9998480478897577
+    }
+  },
+  "thresholds": {
+    "FDR_0.05": {
+      "genes": 28611,
+      "up": 14730,
+      "down": 13881
+    },
+    "FDR_0.01": {
+      "genes": 26755,
+      "up": 13824,
+      "down": 12931
+    }
+  },
+  "n_converged": 33381,
+  "n_convergence_failed": 1618
+}

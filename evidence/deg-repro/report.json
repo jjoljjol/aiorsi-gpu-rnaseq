@@ -1,0 +1,2632 @@
+{
+  "schema": "ai-drylab.rnaseq_gpu_deg_repro.v1",
+  "date_kst": "2026-12-23",
+  "status": "completed_with_strict_criteria_failures",
+  "scope": "Option 0 only (local GSE37704 + SEQC GSE47774 counts; 0 downloads). Exploratory/technical reproducibility only.",
+  "rules": {
+    "gpu_first": "All statistical computation on torch ROCm GPU float64; CPU only file I/O, string mapping, JSON/TSV, orchestration.",
+    "cpu_stats_libraries_run": [],
+    "downloads": 0,
+    "fastq_used": false,
+    "git_commit": "not done (per instruction)",
+    "git_push": "not done"
+  },
+  "run_dir": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_deg_repro_20261223",
+  "evidence_dir": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-DEG-REPRO-20261223",
+  "module": {
+    "path": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_deg_repro_20261223/analysis/deg_bulk_gpu.py",
+    "source_path": "<DATA_ROOT>/AIOS_DATA/portfolio/scripts/rnaseq_full_gpu/deg_bulk_gpu.py",
+    "sha256": "8c7d1c586de800b9acf8c9334b6bd6b5bb9873baa851f78722b7d78236e81301",
+    "thermal_runner_sha256": "a28f92fac98496541811046796d0f3b157825ed3706eb5fc28c196819eb72967",
+    "device": "AMD Radeon 8060S Graphics (ROCm/HIP, torch 2.15.0, float64)",
+    "stages": "median-of-ratios size factors; NB GLM IRLS; Cox-Reid APL 64-point dispersion grid (1e-8..10); 20-bin median trend + log-normal EB shrink; quasi-likelihood squeezeVar moderation; F(1,df_res+df_prior) QL F test via betai; BH; deviance residuals + Cook distance; reproducibility harness",
+    "filters": {
+      "min_total_count_primary": 10,
+      "min_total_count_sensitivity": 20
+    }
+  },
+  "inputs": {
+    "gse37704": {
+      "counts_source": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/trapnell_gse37704/gse37704/GSE37704_figshare_featurecounts.csv",
+      "counts_source_sha256": "31bc93772a101550b55e598bf2e75655be25714e8d5e8f2f8abb07093676eb22",
+      "coldata": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_deg_repro_20261223/inputs/coldata_gse37704.csv",
+      "coldata_sha256": "5e34569af358a036c92547d39efd74b4ad7f73666a18ceb180e054f6c4873197",
+      "contrast": "condition:hoxa1_kd:control_sirna",
+      "samples": "3 control_sirna (SRR493366-368) vs 3 hoxa1_kd (SRR493369-371); biological replicates, n=3 vs 3 exploratory"
+    },
+    "seqc_may_AB": {
+      "counts_source": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/seqc_uhrr/gse47774/GSE47774_SEQC_ILM_MAY.txt.gz",
+      "counts_source_sha256": "fa5edf667c3e935d76a6dd4ffd14abcce13d7c7d47ead364bb0a096a9ddb9b27",
+      "coldata": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_deg_repro_20261223/inputs/coldata_seqc_may_AB_3v3.csv",
+      "coldata_sha256": "757b79289f86b6b47bc32914c06838cf5841040b961f60ba0b8c2abdbdc408e1",
+      "contrast": "condition:SEQC_B:SEQC_A",
+      "samples": "MAY site, flowcell BD0E99ACXX, SEQC A(UHRR) L01-L03 vs B(HBRR) L01-L03; lane=technical replicate, A vs B are different RNA mixtures; transcript-level IDs; exploratory only"
+    }
+  },
+  "gse37704": {
+    "baseline": {
+      "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+      "n_input_genes": 19808,
+      "n_tested_genes": 13783,
+      "n_converged": 13756,
+      "n_convergence_failed": 27,
+      "n_nonfinite_flagged": 0,
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 9436,
+          "up": 4705,
+          "down": 4731
+        },
+        "FDR_0.01": {
+          "genes": 8496,
+          "up": 4210,
+          "down": 4286
+        }
+      },
+      "norm_info": {
+        "method": "median-of-ratios",
+        "n_all_positive_genes": 13265
+      },
+      "eb_info": {
+        "prior_var_tau2": 4.0,
+        "sampling_var_logdisp": 0.5,
+        "shrink_weight": 0.8888888888888888,
+        "mean_logdisp_resid": -1.1058008368561167
+      },
+      "prior_params": {
+        "df_residual": 4.0,
+        "df_prior": 1000.0,
+        "s0_sq": 1.0726502682332566,
+        "observed_log_var": 0.3342090337068297,
+        "raw_minus_trigamma": -0.3107250333813602,
+        "target_below_min": true
+      },
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.068433104389797,
+          "0.05": 1.069348084610006,
+          "0.25": 1.0711522028291054,
+          "0.5": 1.0722607377233864,
+          "0.75": 1.0728595181773917,
+          "0.95": 1.0744125070089012,
+          "1.0": 1.0827247642173685
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.242644632856112,
+          "0.05": -1.3230542851062843,
+          "0.25": -0.5950196727387361,
+          "0.5": -0.008000544511061206,
+          "0.75": 0.5676257390586763,
+          "0.95": 1.2534456790486093,
+          "1.0": 2.4338514175039996
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.007666260498260806,
+          "0.05": 0.16192409198736743,
+          "0.25": 0.44753815887721204,
+          "0.5": 0.6251044632955537,
+          "0.75": 0.8187195279663517,
+          "0.95": 1.1333844434450437,
+          "1.0": 3.224983535977953
+        },
+        "max_cooks_gt1_genes": 1355,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -86.85771295477025,
+          "0.05": -1.5683096328741641,
+          "0.25": -0.4225088801090149,
+          "0.5": 0.006356069785039873,
+          "0.75": 0.41668844953623296,
+          "0.95": 1.4255967728057857,
+          "1.0": 90.25891699793623
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 5.814660126127093e-78,
+          "0.25": 3.4554319739435916e-17,
+          "0.5": 6.452099355119955e-05,
+          "0.75": 0.10815405084007657,
+          "0.95": 0.7712206516179463,
+          "1.0": 0.9999848595226523
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 7.638,
+        "peak_vram_bytes": 14668288
+      },
+      "config": {
+        "min_total_count": 10.0,
+        "contrast": "condition:hoxa1_kd:control_sirna",
+        "chunk_size": 4096,
+        "max_iter": 60,
+        "tol": 1e-08,
+        "trend_bins": 20,
+        "alpha_prior_floor": 1e-08,
+        "alpha_prior_ceil": 10.0,
+        "dispersion_grid_n": 64
+      },
+      "sample_ids": [
+        "SRR493366",
+        "SRR493367",
+        "SRR493368",
+        "SRR493369",
+        "SRR493370",
+        "SRR493371"
+      ],
+      "conditions": [
+        "control_sirna",
+        "control_sirna",
+        "control_sirna",
+        "hoxa1_kd",
+        "hoxa1_kd",
+        "hoxa1_kd"
+      ],
+      "input": {
+        "counts": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/trapnell_gse37704/gse37704/GSE37704_figshare_featurecounts.csv",
+        "coldata": "inputs/coldata_gse37704.csv",
+        "counts_sha256": "31bc93772a101550b55e598bf2e75655be25714e8d5e8f2f8abb07093676eb22",
+        "coldata_sha256": "5e34569af358a036c92547d39efd74b4ad7f73666a18ceb180e054f6c4873197"
+      }
+    },
+    "baseline_tsv_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+    "baseline_summary_sha256": "50d34688418dc088c1f36e684f20fdd789862143dc95f8e171a036dea95fe604",
+    "suite_wall_s": 148.424,
+    "scenarios_passed": 10,
+    "scenarios_total": 12,
+    "all_scenarios_pass": false,
+    "scenarios": [
+      {
+        "name": "repeat",
+        "description": "independent reload + rerun on identical input",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed1",
+        "description": "sample/column permutation seed=1 (loader canonicalizes by sample id)",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed2",
+        "description": "sample/column permutation seed=2 (loader canonicalizes by sample id)",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed3",
+        "description": "sample/column permutation seed=3 (loader canonicalizes by sample id)",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed4",
+        "description": "sample/column permutation seed=4 (loader canonicalizes by sample id)",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed5",
+        "description": "sample/column permutation seed=5 (loader canonicalizes by sample id)",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "row_perm_seed1",
+        "description": "gene row permutation seed=1 (loader canonicalizes by gene_id)",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "row_perm_seed2",
+        "description": "gene row permutation seed=2 (loader canonicalizes by gene_id)",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "row_perm_seed3",
+        "description": "gene row permutation seed=3 (loader canonicalizes by gene_id)",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "chunk_256",
+        "description": "gene chunk size 256",
+        "output_sha256": "6a808798318776c35ae3e6147e38d898a9c3e75ad0366406fa11b327a194cc43",
+        "sha256_matches_baseline": false,
+        "evaluation": {
+          "pass": false,
+          "failed_criteria": [
+            "tsv_sha256_mismatch",
+            "max_abs_diff_nonzero",
+            "tensor_not_bitwise_equal",
+            "spearman_neglog10p_not_1"
+          ]
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 4.107825191113079e-15,
+          "padj": 5.495603971894525e-15,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 0.9999999999977085,
+        "pearson_padj": 0.9999999999999999,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "chunk_1024",
+        "description": "gene chunk size 1024",
+        "output_sha256": "26286e4753b1b48fd75406c5284f2ed0c168641d5082ac6c628bd4a02cd5dfba",
+        "sha256_matches_baseline": false,
+        "evaluation": {
+          "pass": false,
+          "failed_criteria": [
+            "tsv_sha256_mismatch",
+            "max_abs_diff_nonzero",
+            "tensor_not_bitwise_equal",
+            "spearman_neglog10p_not_1"
+          ]
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 2.6645352591003757e-15,
+          "padj": 3.524958103184872e-15,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 0.9999999999965627,
+        "pearson_padj": 1.0000000000000002,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "checkpoint_resume",
+        "description": "intentional chunk-boundary stop after 2 chunks (exit-style partial) then --resume; not SIGKILL",
+        "output_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 9436,
+            "up": 4705,
+            "down": 4731
+          },
+          "FDR_0.01": {
+            "genes": 8496,
+            "up": 4210,
+            "down": 4286
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 9436,
+            "other_n": 9436,
+            "intersection": 9436,
+            "jaccard": 1.0,
+            "direction_match": 9436
+          },
+          "0.01": {
+            "base_n": 8496,
+            "other_n": 8496,
+            "intersection": 8496,
+            "jaccard": 1.0,
+            "direction_match": 8496
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      }
+    ],
+    "chunk_all": {
+      "chunk_size": 19808,
+      "description": "chunk_size=19808 (all input rows); baseline chunk_size=4096",
+      "output_sha256": "67f0fcca9b34faff3a64616813dab23cc9dc43db62af46b1eab61f465e0f73c9",
+      "sha256_matches_baseline": false,
+      "evaluation": {
+        "pass": false,
+        "failed_criteria": [
+          "tsv_sha256_mismatch",
+          "max_abs_diff_nonzero",
+          "tensor_not_bitwise_equal"
+        ]
+      },
+      "max_abs_diff": {
+        "baseMean": 0.0,
+        "lfc": 0.0,
+        "se": 0.0,
+        "stat": 0.0,
+        "pvalue": 2.4424906541753444e-15,
+        "padj": 3.219646771412954e-15,
+        "ql_post": 0.0,
+        "max_cooks": 0.0
+      },
+      "pearson_neglog10p": 1.0,
+      "spearman_neglog10p": 1.0,
+      "residual_summary_max_abs_diff": {
+        "ql_dispersion_quantiles": 0.0,
+        "deviance_residual_quantiles": 0.0,
+        "max_cooks_quantiles": 0.0,
+        "max_cooks_gt1_genes_absdiff": 0
+      },
+      "topN_padj": {
+        "100": {
+          "overlap_fraction": 1.0,
+          "jaccard": 1.0,
+          "intersection": 100,
+          "n": 100
+        },
+        "500": {
+          "overlap_fraction": 1.0,
+          "jaccard": 1.0,
+          "intersection": 500,
+          "n": 500
+        },
+        "1000": {
+          "overlap_fraction": 1.0,
+          "jaccard": 1.0,
+          "intersection": 1000,
+          "n": 1000
+        }
+      },
+      "significant_sets": {
+        "0.05": {
+          "base_n": 9436,
+          "other_n": 9436,
+          "intersection": 9436,
+          "jaccard": 1.0,
+          "direction_match": 9436
+        },
+        "0.01": {
+          "base_n": 8496,
+          "other_n": 8496,
+          "intersection": 8496,
+          "jaccard": 1.0,
+          "direction_match": 8496
+        }
+      }
+    },
+    "external_cli_stop_resume": {
+      "stop_rc": 75,
+      "resume_rc": 0,
+      "resume_tsv_sha256": "ba3b7e915243c1aa53638719b68e5db31262ccba8dbd464130315e9ac325087f",
+      "matches_baseline": true,
+      "note": "separate process: --stop-after-chunks 2 exits 75 after writing checkpoint; separate --resume process completes; not SIGKILL"
+    },
+    "sensitivity_min_total_20": {
+      "n_tested_genes": 13164,
+      "n_converged": 13152,
+      "n_convergence_failed": 12,
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 9343,
+          "up": 4659,
+          "down": 4684
+        },
+        "FDR_0.01": {
+          "genes": 8469,
+          "up": 4196,
+          "down": 4273
+        }
+      },
+      "tsv_sha256": "62fa6c7019c540c23502dd6e2428db179ad7335a605297bd6426fc23e0ea5952"
+    },
+    "thermal": {
+      "max_c": 72.0,
+      "min_c": 50.0,
+      "avg_c": 56.429,
+      "n_samples": 38,
+      "modes": {
+        "start_gate_ok": 1,
+        "normal": 36,
+        "end": 1
+      },
+      "rc_line": null,
+      "first": [
+        "2026-12-23T08:51:41+0900",
+        "50.0",
+        "start_gate_ok(wait=0s)"
+      ],
+      "last": [
+        "2026-12-23T08:54:15+0900",
+        "54.0",
+        "end"
+      ]
+    }
+  },
+  "seqc_may_AB": {
+    "baseline": {
+      "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+      "n_input_genes": 43919,
+      "n_tested_genes": 34999,
+      "n_converged": 33381,
+      "n_convergence_failed": 1618,
+      "n_nonfinite_flagged": 0,
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 28611,
+          "up": 14730,
+          "down": 13881
+        },
+        "FDR_0.01": {
+          "genes": 26755,
+          "up": 13824,
+          "down": 12931
+        }
+      },
+      "norm_info": {
+        "method": "median-of-ratios",
+        "n_all_positive_genes": 30068
+      },
+      "eb_info": {
+        "prior_var_tau2": 4.0,
+        "sampling_var_logdisp": 0.5,
+        "shrink_weight": 0.8888888888888888,
+        "mean_logdisp_resid": -3.8173548606040644
+      },
+      "prior_params": {
+        "df_residual": 4.0,
+        "df_prior": 1000.0,
+        "s0_sq": 1.1495517218066593,
+        "observed_log_var": 0.3441616999705696,
+        "raw_minus_trigamma": -0.3007723671176203,
+        "target_below_min": true
+      },
+      "residual_summary": {
+        "ql_dispersion_quantiles": {
+          "0.0": 1.1449787878444895,
+          "0.05": 1.1460973629179823,
+          "0.25": 1.1479644372567335,
+          "0.5": 1.1490214841229787,
+          "0.75": 1.1497356455547054,
+          "0.95": 1.1515781500344926,
+          "1.0": 1.1650039389108553
+        },
+        "deviance_residual_quantiles": {
+          "0.0": -3.849974907430995,
+          "0.05": -1.3761477184289612,
+          "0.25": -0.6426256948026661,
+          "0.5": -1.4187475828040885e-06,
+          "0.75": 0.5761127427045756,
+          "0.95": 1.2447693529558368,
+          "1.0": 3.373021669844485
+        },
+        "max_cooks_quantiles": {
+          "0.0": 0.0013933156864019325,
+          "0.05": 0.18704622427830694,
+          "0.25": 0.47128409576693486,
+          "0.5": 0.6154675039299538,
+          "0.75": 0.8225420297437307,
+          "0.95": 1.2267597426771257,
+          "1.0": 3.9999995560934303
+        },
+        "max_cooks_gt1_genes": 4143,
+        "max_cooks_gt4_genes": 0,
+        "log2FC_quantiles": {
+          "0.0": -89.46910109047575,
+          "0.05": -4.25722349973119,
+          "0.25": -1.0331056699654937,
+          "0.5": 0.02226315869909298,
+          "0.75": 1.3897722922212181,
+          "0.95": 6.155187069624729,
+          "1.0": 248.25356414962255
+        },
+        "pvalue_quantiles": {
+          "0.0": 0.0,
+          "0.05": 3.281776871915175e-257,
+          "0.25": 5.562563022489817e-49,
+          "0.5": 1.3553734676324931e-11,
+          "0.75": 0.004332547311000398,
+          "0.95": 0.5895771389662614,
+          "1.0": 0.9998480478897577
+        }
+      },
+      "runtime": {
+        "pipeline_wall_s": 8.263,
+        "peak_vram_bytes": 36163584
+      },
+      "config": {
+        "min_total_count": 10.0,
+        "contrast": "condition:SEQC_B:SEQC_A",
+        "chunk_size": 4096,
+        "max_iter": 60,
+        "tol": 1e-08,
+        "trend_bins": 20,
+        "alpha_prior_floor": 1e-08,
+        "alpha_prior_ceil": 10.0,
+        "dispersion_grid_n": 64
+      },
+      "sample_ids": [
+        "SEQC_ILM_MAY_A_1_L01_ATCACG_BD0E99ACXX",
+        "SEQC_ILM_MAY_A_1_L02_ATCACG_BD0E99ACXX",
+        "SEQC_ILM_MAY_A_1_L03_ATCACG_BD0E99ACXX",
+        "SEQC_ILM_MAY_B_1_L01_CGATGT_BD0E99ACXX",
+        "SEQC_ILM_MAY_B_1_L02_CGATGT_BD0E99ACXX",
+        "SEQC_ILM_MAY_B_1_L03_CGATGT_BD0E99ACXX"
+      ],
+      "conditions": [
+        "SEQC_A",
+        "SEQC_A",
+        "SEQC_A",
+        "SEQC_B",
+        "SEQC_B",
+        "SEQC_B"
+      ],
+      "input": {
+        "counts": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/seqc_uhrr/gse47774/GSE47774_SEQC_ILM_MAY.txt.gz",
+        "coldata": "inputs/coldata_seqc_may_AB_3v3.csv",
+        "counts_sha256": "fa5edf667c3e935d76a6dd4ffd14abcce13d7c7d47ead364bb0a096a9ddb9b27",
+        "coldata_sha256": "757b79289f86b6b47bc32914c06838cf5841040b961f60ba0b8c2abdbdc408e1"
+      }
+    },
+    "baseline_tsv_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+    "baseline_summary_sha256": "59f5e168318f154f647b89fa6abacf10b82c0c673b4cca4ddef806e8a1ec1948",
+    "suite_wall_s": 375.265,
+    "scenarios_passed": 10,
+    "scenarios_total": 12,
+    "all_scenarios_pass": false,
+    "scenarios": [
+      {
+        "name": "repeat",
+        "description": "independent reload + rerun on identical input",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed1",
+        "description": "sample/column permutation seed=1 (loader canonicalizes by sample id)",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed2",
+        "description": "sample/column permutation seed=2 (loader canonicalizes by sample id)",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed3",
+        "description": "sample/column permutation seed=3 (loader canonicalizes by sample id)",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed4",
+        "description": "sample/column permutation seed=4 (loader canonicalizes by sample id)",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "sample_perm_seed5",
+        "description": "sample/column permutation seed=5 (loader canonicalizes by sample id)",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "row_perm_seed1",
+        "description": "gene row permutation seed=1 (loader canonicalizes by gene_id)",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "row_perm_seed2",
+        "description": "gene row permutation seed=2 (loader canonicalizes by gene_id)",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "row_perm_seed3",
+        "description": "gene row permutation seed=3 (loader canonicalizes by gene_id)",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "chunk_256",
+        "description": "gene chunk size 256",
+        "output_sha256": "8c8ecb96ce42e1a62b45e4a1d239ed4bd2d259e9b452731ab30910c0c78b1d3b",
+        "sha256_matches_baseline": false,
+        "evaluation": {
+          "pass": false,
+          "failed_criteria": [
+            "tsv_sha256_mismatch",
+            "max_abs_diff_nonzero",
+            "tensor_not_bitwise_equal",
+            "spearman_neglog10p_not_1"
+          ]
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 5.329070518200751e-15,
+          "padj": 6.189493362285248e-15,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 0.9999999999950314,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "chunk_1024",
+        "description": "gene chunk size 1024",
+        "output_sha256": "d58773b4057c21a24024ef7bd53be0ee2dcb2a7c3ff808dd22694ae935cfede6",
+        "sha256_matches_baseline": false,
+        "evaluation": {
+          "pass": false,
+          "failed_criteria": [
+            "tsv_sha256_mismatch",
+            "max_abs_diff_nonzero",
+            "tensor_not_bitwise_equal",
+            "spearman_neglog10p_not_1"
+          ]
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 1.7763568394002505e-15,
+          "padj": 2.0539125955565396e-15,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 0.999999999996081,
+        "pearson_padj": 0.9999999999999999,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      },
+      {
+        "name": "checkpoint_resume",
+        "description": "intentional chunk-boundary stop after 2 chunks (exit-style partial) then --resume; not SIGKILL",
+        "output_sha256": "a6bf5b7b96601e920ae461edc863ebd2e8cbc81d5fdbb42930cf3f827421012f",
+        "sha256_matches_baseline": true,
+        "evaluation": {
+          "pass": true,
+          "failed_criteria": []
+        },
+        "thresholds": {
+          "FDR_0.05": {
+            "genes": 28611,
+            "up": 14730,
+            "down": 13881
+          },
+          "FDR_0.01": {
+            "genes": 26755,
+            "up": 13824,
+            "down": 12931
+          }
+        },
+        "max_abs_diff": {
+          "baseMean": 0.0,
+          "lfc": 0.0,
+          "se": 0.0,
+          "stat": 0.0,
+          "pvalue": 0.0,
+          "padj": 0.0,
+          "ql_post": 0.0,
+          "max_cooks": 0.0
+        },
+        "pearson_log2FC": 1.0,
+        "spearman_log2FC": 1.0,
+        "pearson_neglog10p": 1.0,
+        "spearman_neglog10p": 1.0,
+        "pearson_padj": 1.0,
+        "spearman_padj": 1.0,
+        "topN_padj": {
+          "100": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 100,
+            "n": 100
+          },
+          "500": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 500,
+            "n": 500
+          },
+          "1000": {
+            "overlap_fraction": 1.0,
+            "jaccard": 1.0,
+            "intersection": 1000,
+            "n": 1000
+          }
+        },
+        "significant_sets": {
+          "0.05": {
+            "base_n": 28611,
+            "other_n": 28611,
+            "intersection": 28611,
+            "jaccard": 1.0,
+            "direction_match": 28611
+          },
+          "0.01": {
+            "base_n": 26755,
+            "other_n": 26755,
+            "intersection": 26755,
+            "jaccard": 1.0,
+            "direction_match": 26755
+          }
+        },
+        "residual_summary_max_abs_diff": {
+          "ql_dispersion_quantiles": 0.0,
+          "deviance_residual_quantiles": 0.0,
+          "max_cooks_quantiles": 0.0,
+          "max_cooks_gt1_genes_absdiff": 0
+        }
+      }
+    ],
+    "chunk_all": {
+      "chunk_size": 43919,
+      "description": "chunk_size=43919 (all input rows); baseline chunk_size=4096",
+      "output_sha256": "ff17ab418a8c0fef2042d4a2ce1fd846397746db40b376146f93a4e39efa16fa",
+      "sha256_matches_baseline": false,
+      "evaluation": {
+        "pass": false,
+        "failed_criteria": [
+          "tsv_sha256_mismatch",
+          "max_abs_diff_nonzero",
+          "tensor_not_bitwise_equal",
+          "spearman_neglog10p_not_1"
+        ]
+      },
+      "max_abs_diff": {
+        "baseMean": 0.0,
+        "lfc": 0.0,
+        "se": 0.0,
+        "stat": 0.0,
+        "pvalue": 1.2212453270876722e-15,
+        "padj": 1.4155343563970746e-15,
+        "ql_post": 0.0,
+        "max_cooks": 0.0
+      },
+      "pearson_neglog10p": 1.0,
+      "spearman_neglog10p": 0.9999999999978306,
+      "residual_summary_max_abs_diff": {
+        "ql_dispersion_quantiles": 0.0,
+        "deviance_residual_quantiles": 0.0,
+        "max_cooks_quantiles": 0.0,
+        "max_cooks_gt1_genes_absdiff": 0
+      },
+      "topN_padj": {
+        "100": {
+          "overlap_fraction": 1.0,
+          "jaccard": 1.0,
+          "intersection": 100,
+          "n": 100
+        },
+        "500": {
+          "overlap_fraction": 1.0,
+          "jaccard": 1.0,
+          "intersection": 500,
+          "n": 500
+        },
+        "1000": {
+          "overlap_fraction": 1.0,
+          "jaccard": 1.0,
+          "intersection": 1000,
+          "n": 1000
+        }
+      },
+      "significant_sets": {
+        "0.05": {
+          "base_n": 28611,
+          "other_n": 28611,
+          "intersection": 28611,
+          "jaccard": 1.0,
+          "direction_match": 28611
+        },
+        "0.01": {
+          "base_n": 26755,
+          "other_n": 26755,
+          "intersection": 26755,
+          "jaccard": 1.0,
+          "direction_match": 26755
+        }
+      }
+    },
+    "sensitivity_min_total_20": {
+      "n_tested_genes": 33514,
+      "n_converged": 32363,
+      "n_convergence_failed": 1151,
+      "thresholds": {
+        "FDR_0.05": {
+          "genes": 27893,
+          "up": 14380,
+          "down": 13513
+        },
+        "FDR_0.01": {
+          "genes": 26220,
+          "up": 13557,
+          "down": 12663
+        }
+      },
+      "tsv_sha256": "8e4189276b04878b76509cb14dad4abaea163d9597bd0a06b9fde4c1e73c1dbe"
+    },
+    "thermal": {
+      "max_c": 92.8,
+      "min_c": 52.1,
+      "avg_c": 66.324,
+      "n_samples": 90,
+      "modes": {
+        "start_gate_ok": 1,
+        "normal": 86,
+        "throttle>90C": 1,
+        "cool>=85C": 1,
+        "end": 1
+      },
+      "rc_line": null,
+      "first": [
+        "2026-12-23T08:54:28+0900",
+        "52.1",
+        "start_gate_ok(wait=0s)"
+      ],
+      "last": [
+        "2026-12-23T09:00:45+0900",
+        "55.8",
+        "end"
+      ]
+    }
+  },
+  "strict_criteria_assessment": {
+    "T0_repeat": "PASS (hash identical, max diff 0, correlations 1.0, topN/significant Jaccard 1.0, residual summary diff 0) for both datasets",
+    "T1_sample_permutation_5seeds": "PASS for both datasets (loader canonicalizes by sample id)",
+    "T2_gene_row_permutation_3seeds": "PASS for both datasets (loader canonicalizes by gene_id)",
+    "T3_chunk_split_256_1024_all": "FAIL strict hash/max-diff/bitwise criteria for both datasets. max|delta p| 1.22e-15..5.33e-15, max|delta padj| 1.42e-15..6.19e-15; log2FC/SE/stat/ql_dispersion/max_Cooks identical (diff 0); topN Jaccard 1.0, significant set Jaccard 1.0, residual summary diff 0; Spearman of -log10(p) 0.9999999999950..1.0. Cause: chunk-batch-size dependent GPU reduction rounding (tiny ULP differences in p/padj). Not adjusted or tolerated; recorded as failure.",
+    "T4_checkpoint_resume": "PASS: suite in-process intentional stop after 2 chunks + resume; plus separate CLI process stop (RC=75) then resume (RC=0), output SHA identical. Actual SIGKILL/95C interrupt was NOT tested.",
+    "overall": "10/12 suite scenarios pass per dataset; all 3 chunk splits (256/1024/all) fail strict criteria. Therefore strict design criteria are NOT fully met."
+  },
+  "limitations": [
+    "Option 0 counts only; not end-to-end GPU alignment/quantification evidence.",
+    "SEQC MAY A vs B uses different RNA mixtures (UHRR vs HBRR) with 3 lanes each; lanes are technical replicates; no biological generalization.",
+    "n=3 vs 3 exploratory; LFC shrinkage not applied; 27/13783 (GSE37704) and 1618/34999 (SEQC) complete separation/IRLS non-convergences flagged, not filtered.",
+    "No Welch t sensitivity, no independent filtering, no df-prior uncertainty bootstrap, no power curve; complete-separation genes produce extreme boundary LFC estimates and are flagged (converged=0, flag bit 2), not removed.",
+    "T4 stop was deliberate chunk-boundary exit (RC=75), not SIGKILL or thermal 95C kill; no resume after external kill tested.",
+    "Thermal run took 154 s / 377 s wall (duty 1.2 s on / 3.0 s off); SEQC suite had one >90C throttle event (92.8C) with cooling and no hard stop."
+  ],
+  "thermal_all": {
+    "gse37704_suite": {
+      "max_c": 72.0,
+      "min_c": 50.0,
+      "avg_c": 56.429,
+      "n_samples": 38,
+      "modes": {
+        "start_gate_ok": 1,
+        "normal": 36,
+        "end": 1
+      },
+      "rc_line": null,
+      "first": [
+        "2026-12-23T08:51:41+0900",
+        "50.0",
+        "start_gate_ok(wait=0s)"
+      ],
+      "last": [
+        "2026-12-23T08:54:15+0900",
+        "54.0",
+        "end"
+      ]
+    },
+    "seqc_suite": {
+      "max_c": 92.8,
+      "min_c": 52.1,
+      "avg_c": 66.324,
+      "n_samples": 90,
+      "modes": {
+        "start_gate_ok": 1,
+        "normal": 86,
+        "throttle>90C": 1,
+        "cool>=85C": 1,
+        "end": 1
+      },
+      "rc_line": null,
+      "first": [
+        "2026-12-23T08:54:28+0900",
+        "52.1",
+        "start_gate_ok(wait=0s)"
+      ],
+      "last": [
+        "2026-12-23T09:00:45+0900",
+        "55.8",
+        "end"
+      ]
+    },
+    "gse37704_cli_stop": {
+      "max_c": 71.1,
+      "min_c": 49.6,
+      "avg_c": 59.075,
+      "n_samples": 4,
+      "modes": {
+        "start_gate_ok": 1,
+        "normal": 2,
+        "end": 1
+      },
+      "rc_line": null,
+      "first": [
+        "2026-12-23T09:01:30+0900",
+        "49.6",
+        "start_gate_ok(wait=0s)"
+      ],
+      "last": [
+        "2026-12-23T09:01:40+0900",
+        "53.2",
+        "end"
+      ]
+    },
+    "gse37704_cli_resume": {
+      "max_c": 75.0,
+      "min_c": 53.2,
+      "avg_c": 62.717,
+      "n_samples": 6,
+      "modes": {
+        "start_gate_ok": 1,
+        "normal": 4,
+        "end": 1
+      },
+      "rc_line": null,
+      "first": [
+        "2026-12-23T09:01:40+0900",
+        "53.2",
+        "start_gate_ok(wait=0s)"
+      ],
+      "last": [
+        "2026-12-23T09:01:57+0900",
+        "57.2",
+        "end"
+      ]
+    },
+    "chunk_all_checks": {
+      "max_c": 79.5,
+      "min_c": 51.1,
+      "avg_c": 59.724,
+      "n_samples": 17,
+      "modes": {
+        "start_gate_ok": 1,
+        "normal": 15,
+        "end": 1
+      },
+      "rc_line": null,
+      "first": [
+        "2026-12-23T09:02:09+0900",
+        "51.1",
+        "start_gate_ok(wait=0s)"
+      ],
+      "last": [
+        "2026-12-23T09:03:14+0900",
+        "53.6",
+        "end"
+      ]
+    },
+    "sens20": {
+      "max_c": 72.5,
+      "min_c": 49.8,
+      "avg_c": 59.28,
+      "n_samples": 10,
+      "modes": {
+        "start_gate_ok": 1,
+        "normal": 8,
+        "end": 1
+      },
+      "rc_line": null,
+      "first": [
+        "2026-12-23T09:03:42+0900",
+        "49.8",
+        "start_gate_ok(wait=0s)"
+      ],
+      "last": [
+        "2026-12-23T09:04:18+0900",
+        "51.0",
+        "end"
+      ]
+    }
+  }
+}

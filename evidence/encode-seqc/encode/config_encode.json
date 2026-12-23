@@ -1,0 +1,78 @@
+{
+  "sample_name": "encode_ENCSR000AFM_rep1_ENCBS081RNA",
+  "measurement_db": null,
+  "outdir": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222",
+  "gzip": {
+    "backend": "bgzf_gpu",
+    "bgz_dir": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bgz",
+    "note": "one-time recode gzip->BGZF for ENCODE ENCSR000AFM rep1; runtime inflate/CRC/SHA on GPU via gpu_io/gpugzip"
+  },
+  "inputs": {
+    "r1": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/encode_hg19/ENCFF001SBH.fastq.gz",
+    "r2": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/encode_hg19/ENCFF001SBI.fastq.gz",
+    "r1_bgz": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bgz/ENCFF001SBH.fastq.bgz",
+    "r2_bgz": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bgz/ENCFF001SBI.fastq.bgz",
+    "fasta": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/hg19.fa",
+    "gtf": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gencode.v19.annotation.gtf",
+    "index": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/hybrid_index/hybrid_k15_w10.idx",
+    "junc_cache": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/hybrid_index/junctions.bin",
+    "exon_cache": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/hybrid_index/exons.bin",
+    "gene_model": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gene_model.bin"
+  },
+  "tools": {
+    "python": "python3",
+    "venv_python": "<REPO_ROOT>/.venv/bin/python",
+    "hybrid_align": "<DATA_ROOT>/AIOS_DATA/portfolio/scripts/rnaseq_full_gpu/mmap_align/hybrid_align_mmap_gpugzip",
+    "gpugzip": "<DATA_ROOT>/AIOS_DATA/portfolio/scripts/rnaseq_full_gpu/gpu_io/gpugzip",
+    "env": {
+      "HSA_OVERRIDE_GFX_VERSION": "11.5.0",
+      "HIP_VISIBLE_DEVICES": "0"
+    },
+    "run_guarded": "<DATA_ROOT>/AIOS_DATA/portfolio/scripts/run-guarded.sh",
+    "bridge_py": "<HOME>/rippu-drylab/06_perturbseq_gpu/h5ad_io_bridge.py",
+    "stage1_py": "<HOME>/rippu-drylab/06_perturbseq_gpu/perturbseq_stage1_gpu.py"
+  },
+  "qc": {
+    "chunk_reads": 50000
+  },
+  "align": {
+    "seed_mode": "gpu",
+    "passes": 2,
+    "go_capture": true,
+    "max_cands": 6,
+    "max_chain_cands": 10,
+    "splice_window": 5,
+    "max_split_plans": 4,
+    "stream": true,
+    "chunk_reads": 50000,
+    "max_read_len": 101,
+    "thermal_limit_c": 85,
+    "thermal_abort_c": 95,
+    "thermal_sleep_s": 10,
+    "cooldown_before_c": 64,
+    "guard_interval_s": 0.25
+  },
+  "thermal": {
+    "warn_c": 85,
+    "crit_c": 95,
+    "resume_c": 80,
+    "interval": 0.25,
+    "start_max_c": 65,
+    "start_timeout_s": 120,
+    "guard_start_timeout_s": 120,
+    "rise_window_s": 10,
+    "rise_max_c": 0,
+    "rise_abort_c": 15,
+    "rise_abort_window_s": 10,
+    "rise_abort_min_c": 78,
+    "rise_resume_c": 74,
+    "rise_min_cool_s": 3
+  },
+  "stage1_smoke_config": "",
+  "npu_junction_score": false,
+  "npu_note": "NOT used; optional int8 slot default off (approved 2026-12-22)",
+  "count": {
+    "cooldown_before_c": 70,
+    "guard_interval_s": 0.25
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "role": "R1",
+  "advisory_only": true,
+  "status": "ok",
+  "started_at_kst": "2026-12-23T08:41:21+09:00",
+  "request_start_kst": "2026-12-23T08:41:30+09:00",
+  "request_end_kst": "2026-12-23T08:46:32+09:00",
+  "wall_s": 302.051,
+  "ttft_s": 200.687,
+  "completion_tokens": 2048,
+  "prompt_tokens": 54802,
+  "client_decode_tok_s": 20.205,
+  "client_wall_tok_s": 6.78,
+  "server_timings": {
+    "cache_n": 0,
+    "prompt_n": 54802,
+    "prompt_ms": 200299.066,
+    "prompt_per_token_ms": 3.654959052589321,
+    "prompt_per_second": 273.60087640149055,
+    "predicted_n": 2048,
+    "predicted_ms": 101601.744,
+    "predicted_per_token_ms": 49.63446213971666,
+    "predicted_per_second": 20.147291959870294,
+    "draft_n": 4958,
+    "draft_n_accepted": 1337
+  },
+  "finish_reason": "length",
+  "stopped_due_to_heat": false,
+  "throttle_events": 0,
+  "guard": {
+    "start_gate_c": 65.0,
+    "slow_c": 90.0,
+    "stop_c": 95.0,
+    "start_tctl_c": 52.875
+  },
+  "tctl_peak_c": 71.375,
+  "edge_peak_c": 70.0,
+  "vram_peak_gb": 5.44,
+  "gpu_use_peak_pct": 100.0,
+  "gpu_use_avg_pct": 99.98,
+  "thermal_sample_count": 81,
+  "response_sha256": "47b34fc4acc5dcc3273a9725791cc66ff40d28a57b9d2dfab834e8da6910ae7a",
+  "raw_sse_sha256": "643795268f3a3f0c76af6d2c0facec8d09ca8461a06bca3df5f4ac73ef807405",
+  "output_bytes": 6326,
+  "reasoning_chars": 1557,
+  "error": null,
+  "model": {
+    "name": "muse-glimmer",
+    "server": "llama.cpp HIP gfx1150 via serve.sh",
+    "main_gguf": "<AIOS_ROOT>/AI_hub/muse-glimmer/models/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "main_gguf_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+    "draft_gguf": "<AIOS_ROOT>/AI_hub/muse-glimmer/models/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "draft_gguf_sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
+    "mmproj_gguf": "<AIOS_ROOT>/AI_hub/muse-glimmer/models/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+    "mmproj_gguf_sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827"
+  },
+  "server": {
+    "startup": {
+      "started": true,
+      "started_at_kst": "2026-12-23T08:41:21+09:00",
+      "pid": 2972908,
+      "health_ok_at_kst": "2026-12-23T08:41:29+09:00"
+    },
+    "stop": {
+      "stopped": true,
+      "signal": "SIGTERM_PG",
+      "waited_s": 4.02,
+      "returncode": 1
+    },
+    "stop_done_kst": "2026-12-23T08:46:37+09:00",
+    "server_log": "<DATA_ROOT>/AIOS_DATA/portfolio/evidence/2026-12-23-glimmer-review/R1_preprint_number_check/server.log"
+  },
+  "gpu_check": {
+    "gpu_offload_lines": [
+      "0.04.458.815 W resolve_fused_ops: layer 0 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)",
+      "0.05.371.062 W resolve_fused_ops: layer 0 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)"
+    ],
+    "has_rocm": true,
+    "has_gpu_device_assign": true,
+    "has_offload": true,
+    "server_log": "<DATA_ROOT>/AIOS_DATA/portfolio/evidence/2026-12-23-glimmer-review/R1_preprint_number_check/server.log",
+    "server_log_cuda_or_cpu_fallback_hint": false
+  }
+}

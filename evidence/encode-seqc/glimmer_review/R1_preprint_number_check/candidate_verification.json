@@ -1,0 +1,183 @@
+{
+  "advisory_only": true,
+  "note": "Automatic text-presence check only. Final adoption requires human reading of original files.",
+  "preprint": "<REPO_ROOT>/70-docs/preprint/gpu-rnaseq-preprint-v2.md",
+  "evidence_dir": "<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223",
+  "candidates_total": 7,
+  "status_counts": {
+    "rejected": 1,
+    "confirmed_mismatch_text": 1,
+    "unverified": 5
+  },
+  "rows": [
+    {
+      "idx": 1,
+      "status": "rejected",
+      "candidate": {
+        "issue_type": "record_missing",
+        "severity": "high",
+        "preprint_location": "Supplementary note §1 / ENCODE gene log2 Pearson at counts ≥50; Abstract, Results ENCODE gene counts, Table 2",
+        "preprint_quote": "The ENCODE gene log2 Pearson at counts ≥50 in both (n = 11,280; 0.973922342300, Spearman 0.975522949916; log2(count + 1), pseudocount +1) was recomputed on GPU",
+        "preprint_value": "0.973922342300 (n=11,280); rounded 0.9739",
+        "evidence_value": "0.973922342300 (n=11,280); 4-digit rounding = 0.9739; prior record file not found",
+        "evidence_path": "evidence_fact_sheet.md §9 / README.md §9; encode_gene_corr/gene_corr_results.json",
+        "rationale": "초안 본문·표에는 0.9739/0.973922342300가 있으나, 제공 기록의 §9 설명에 따르면 이전 원본 출처 기록은 발견되지 않았고 현재 값은 GPU 재계산으로 추가된 것이다. 초안 각주·보충주석이 갱신된 증거와 일치하는지, 이전 출처 미확인 상태로 남아 있는지 확인이 필요하다.",
+        "uncertainty": "초안 v2 현재본은 재계산값을 반영하고 있으나, fact sheet의 Known item 설명은 초안에 0.9739가 없다고 기술하고 있어 버전·행 위치 불일치가 가능하다."
+      },
+      "quote_found": true,
+      "values_in_preprint": {
+        "0.973922342300 (n=11,280); rounded 0.9739": false,
+        "0.973922342300 (n=11,280); 4-digit rounding = 0.9739; prior record file not found": false
+      },
+      "values_in_evidence": {
+        "0.973922342300 (n=11,280); rounded 0.9739": false,
+        "0.973922342300 (n=11,280); 4-digit rounding = 0.9739; prior record file not found": false
+      },
+      "note": "0.9739 was found in evidence corpus."
+    },
+    {
+      "idx": 2,
+      "status": "confirmed_mismatch_text",
+      "candidate": {
+        "issue_type": "value_mismatch",
+        "severity": "high",
+        "preprint_location": "Results Junction classification (SEQC); Table 2 SEQC annotated junctions",
+        "preprint_quote": "Of 156,986 junctions, 141,834 (90.35%) matched an annotated GENCODE v19 intron",
+        "preprint_value": "141,834",
+        "evidence_value": "141,830",
+        "evidence_path": "seqc_site_support_results.json gpu_class_vs_site_support annotated n_gpu_junctions; README §2.5",
+        "rationale": "초안의 annotated junction 수가 제공 기록의 site-support 분류 표 값과 4개 다르며, 이는 양 strand 중복 좌표 처리 차이일 수 있다.",
+        "uncertainty": "초안 값은 strand 포함 행 기준, 기록 값은 좌표 기준일 수 있으나 제공 기록만으로 단정할 수 없다."
+      },
+      "quote_found": true,
+      "values_in_preprint": {
+        "141,834": true,
+        "141,830": false
+      },
+      "values_in_evidence": {
+        "141,834": false,
+        "141,830": true
+      },
+      "note": "preprint value and evidence value both present in respective texts and differ."
+    },
+    {
+      "idx": 3,
+      "status": "unverified",
+      "candidate": {
+        "issue_type": "internal_inconsistency",
+        "severity": "medium",
+        "preprint_location": "Methods Gene-level quantification / Table 1 Quantification vs Results ENCODE strandedness",
+        "preprint_quote": "Quantification | Read-level; unstranded (SEQC) / reverse-stranded (ENCODE)",
+        "preprint_value": "ENCODE reverse-stranded",
+        "evidence_value": "\"inferred\": \"stranded_or_other\", \"option_used\": \"unstranded (s=0 equivalent; both strands counted)\"",
+        "evidence_path": "encode/gene_counts_c3c_summary.json strandedness_check",
+        "rationale": "초안은 ENCODE 정량을 reverse-stranded로 표기하지만, 제공 기록의 실제 option_used는 unstranded(s=0)이다. strandedness 지표와 실제 카운팅 옵션 혼동이 의심된다.",
+        "uncertainty": "초안이 reverse-stranded를 라이브러리 특성으로만 언급한 것인지, 카운팅 옵션으로 주장한 것인지 문맥상 불분명하다."
+      },
+      "quote_found": true,
+      "values_in_preprint": {
+        "ENCODE reverse-stranded": false,
+        "\"inferred\": \"stranded_or_other\", \"option_used\": \"unstranded (s=0 equivalent; both strands counted)\"": false
+      },
+      "values_in_evidence": {
+        "ENCODE reverse-stranded": false,
+        "\"inferred\": \"stranded_or_other\", \"option_used\": \"unstranded (s=0 equivalent; both strands counted)\"": true
+      },
+      "note": "values not both found in preprint."
+    },
+    {
+      "idx": 4,
+      "status": "unverified",
+      "candidate": {
+        "issue_type": "value_mismatch",
+        "severity": "medium",
+        "preprint_location": "Results ENCODE Junctions, support ≥1 class fractions",
+        "preprint_quote": "the GPU three-class split was annotated 101,987 (85.91%), known-but-unannotated 5,809 (4.9%), and unannotated 10,917 (9.2%)",
+        "preprint_value": "5,809 (4.9%); 10,917 (9.2%)",
+        "evidence_value": "known_but_unannotated fraction 0.0489331412734915; unannotated fraction 0.0919612847792575",
+        "evidence_path": "encode/accuracy_encode_results.json junction_class_counts_all gpu fractions",
+        "rationale": "초안의 백분율 반올림(4.9%, 9.2%)은 제공 기록의 정확한 분수와 다르며, README §1.2에는 백분율이 known-unannotated에 명시되지 않았다.",
+        "uncertainty": "반올림 수준의 차이일 수 있으며, 초안이 1소수점 반올림을 의도했는지 확인이 필요하다."
+      },
+      "quote_found": true,
+      "values_in_preprint": {
+        "5,809 (4.9%); 10,917 (9.2%)": false,
+        "known_but_unannotated fraction 0.0489331412734915; unannotated fraction 0.0919612847792575": false
+      },
+      "values_in_evidence": {
+        "5,809 (4.9%); 10,917 (9.2%)": false,
+        "known_but_unannotated fraction 0.0489331412734915; unannotated fraction 0.0919612847792575": false
+      },
+      "note": "preprint_value not found verbatim in preprint; needs human reading."
+    },
+    {
+      "idx": 5,
+      "status": "unverified",
+      "candidate": {
+        "issue_type": "record_missing",
+        "severity": "medium",
+        "preprint_location": "Abstract / Results SEQC alignment peak temperature",
+        "preprint_quote": "A thermal guard held the final SEQC alignment at 84.4 °C peak Tctl with zero pauses.",
+        "preprint_value": "84.4 °C",
+        "evidence_value": null,
+        "evidence_path": null,
+        "rationale": "제공된 fact sheet(ENCODE/SEQC site-support·recall·gene_corr 중심)에는 SEQC alignment 최종 peak Tctl 84.4 °C 값을 담는 원본 파일이 포함되어 있지 않다.",
+        "uncertainty": "초안의 K5/K3 출처 파일은 제공 기록에 포함되지 않아, 제공 기록에서 발견하지 못함으로만 남긴다."
+      },
+      "quote_found": true,
+      "values_in_preprint": {
+        "84.4 °C": true
+      },
+      "values_in_evidence": {
+        "84.4 °C": false
+      },
+      "note": "no concrete evidence_value to test."
+    },
+    {
+      "idx": 6,
+      "status": "unverified",
+      "candidate": {
+        "issue_type": "record_missing",
+        "severity": "medium",
+        "preprint_location": "Results SEQC gene quantification / Table 2",
+        "preprint_quote": "Detected genes (count > 0) were 26,291 of 57,820; total assigned count was 6,716,133",
+        "preprint_value": "26,291 / 57,820; 6,716,133",
+        "evidence_value": null,
+        "evidence_path": null,
+        "rationale": "제공 기록에는 SEQC gene_counts_summary.json의 해당 값들이 포함되어 있지 않아 대조할 수 없다.",
+        "uncertainty": "초안 K10 출처가 존재할 수 있으나 제공 기록에서 발견하지 못함으로만 판단한다."
+      },
+      "quote_found": true,
+      "values_in_preprint": {
+        "26,291 / 57,820; 6,716,133": false
+      },
+      "values_in_evidence": {
+        "26,291 / 57,820; 6,716,133": false
+      },
+      "note": "no concrete evidence_value to test."
+    },
+    {
+      "idx": 7,
+      "status": "unverified",
+      "candidate": {
+        "issue_type": "record_missing",
+        "severity": "medium",
+        "preprint_location": "Results Concordance with public SEQC references",
+        "preprint_quote": "On log2 raw counts, Pearson correlation was 0.949 across all shared symbols (n = 20,718)",
+        "preprint_value": "0.949 (n=20,718)",
+        "evidence_value": null,
+        "evidence_path": null,
+        "rationale": "제공된 fact sheet에는 public_truth_comparison.json의 GSE47774 상관값이 포함되어 있지 않다.",
+        "uncertainty": "초안 K21 출처 파일이 제공되지 않아 검증 범위를 초과한다."
+      },
+      "quote_found": true,
+      "values_in_preprint": {
+        "0.949 (n=20,718)": true
+      },
+      "values_in_evidence": {
+        "0.949 (n=20,718)": false
+      },
+      "note": "no concrete evidence_value to test."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+--- <REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/int64_patch/bam_scan_boundaries.cpp.old	2026-12-22 23:07:31.032114313 +0900
++++ <REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/int64_patch/bam_scan_boundaries.cpp.new	2026-12-23 06:52:55.314372593 +0900
+@@ -1,6 +1,6 @@
+ // bam_scan_boundaries.cpp - minimal serial part for GPU BAM parsing.
+ // Scans only BAM header and variable record boundaries (block_size), writes
+-// int32 record start offsets (rec_off = offset of first field after block_size)
++// int64 record start offsets (rec_off = offset of first field after block_size)
+ // and header/meta text. All field extraction / flag QC / CIGAR work is on GPU.
+ #include <cstdio>
+ #include <cstdint>
+@@ -33,7 +33,6 @@
+     struct stat st;
+     if (fstat(fd, &st) != 0) { perror("fstat"); close(fd); return 2; }
+     size_t size = (size_t)st.st_size;
+-    if (size > 0x7fffffffULL) { fprintf(stderr, "plain BAM larger than int32 offsets\n"); close(fd); return 2; }
+     const uint8_t* mm = (const uint8_t*)mmap(nullptr, size, PROT_READ, MAP_PRIVATE, fd, 0);
+     if (mm == MAP_FAILED) { perror("mmap"); close(fd); return 2; }
+     auto t0 = std::chrono::steady_clock::now();
+@@ -58,7 +57,7 @@
+         int32_t l_ref = rd32(off); off += 4;
+         refs.push_back({name, l_ref});
+     }
+-    std::vector<int32_t> offsets;
++    std::vector<int64_t> offsets;
+     offsets.reserve(9000000);
+     while (off + 4 <= size) {
+         int32_t block_size = rd32(off);
+@@ -67,23 +66,23 @@
+             fprintf(stderr, "bad block size %d at %zu\n", block_size, off);
+             munmap((void*)mm, size); close(fd); return 3;
+         }
+-        offsets.push_back((int32_t)rec_off);
++        offsets.push_back((int64_t)rec_off);
+         off = rec_off + (size_t)block_size;
+     }
+     auto t1 = std::chrono::steady_clock::now();
+     double scan_ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+     FILE* of = fopen(off_out.c_str(), "wb");
+     if (!of) { perror("offsets"); return 2; }
+-    if (!offsets.empty() && fwrite(offsets.data(), 4, offsets.size(), of) != offsets.size()) { fprintf(stderr, "short offsets write\n"); return 2; }
++    if (!offsets.empty() && fwrite(offsets.data(), 8, offsets.size(), of) != offsets.size()) { fprintf(stderr, "short offsets write\n"); return 2; }
+     fclose(of);
+     FILE* mf = fopen(meta_out.c_str(), "wb");
+     if (!mf) { perror("meta"); return 2; }
+-    fprintf(mf, "%llu %d %d %.3f\n", (unsigned long long)offsets.size(), n_ref, (int)size, scan_ms);
++    fprintf(mf, "%llu %d %lld %.3f\n", (unsigned long long)offsets.size(), n_ref, (long long)size, scan_ms);
+     for (const auto& r : refs) fprintf(mf, "%s\t%d\n", r.name.c_str(), r.len);
+     fwrite(header_text.data(), 1, header_text.size(), mf);
+     fclose(mf);
+     munmap((void*)mm, size); close(fd);
+-    printf("{\"n_records\": %llu, \"n_ref\": %d, \"bam_size\": %d, \"scan_ms\": %.3f}\n",
+-           (unsigned long long)offsets.size(), n_ref, (int)size, scan_ms);
++    printf("{\"n_records\": %llu, \"n_ref\": %d, \"bam_size\": %lld, \"scan_ms\": %.3f}\n",
++           (unsigned long long)offsets.size(), n_ref, (long long)size, scan_ms);
+     return 0;
+ }
+--- <REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/int64_patch/bam_parse_tx_gpu.py.old	2026-12-22 23:09:41.937114249 +0900
++++ <REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/int64_patch/bam_parse_tx_gpu.py.new	2026-12-23 06:52:43.165197894 +0900
+@@ -47,7 +47,11 @@
+             name, lr = mf.readline().decode("utf-8", errors="replace").rstrip("\n").rsplit("\t", 1)
+             refs.append((name, int(lr)))
+         header_text = mf.read().decode("utf-8", errors="replace")
+-    offsets_np = np.fromfile(offsets_file, dtype="<i4")
++    _osz = offsets_file.stat().st_size
++    if _osz == 8 * n_records:
++        offsets_np = np.fromfile(offsets_file, dtype="<i8")
++    else:
++        offsets_np = np.fromfile(offsets_file, dtype="<i4")
+     try:
+         offsets_file.unlink(); meta_file.unlink()
+     except OSError:

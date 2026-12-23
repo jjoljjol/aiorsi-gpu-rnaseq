@@ -1,0 +1,4 @@
+all	n=57820	pearson_log2=0.952790781440	spearman=0.926110286161
+>=10	n=15355	pearson_log2=0.968395435617	spearman=0.969402048806
+>=50	n=11280	pearson_log2=0.973922342300	spearman=0.975522949916
+checks {'tolerance': 1e-09, 'all_shared_delta_vs_previous': {'n_equal': True, 'pearson_delta': 1.5545342790801442e-12, 'spearman_delta': 0.0}, 'both_ge10_delta_vs_previous': {'n_equal': True, 'pearson_delta': -1.3433698597964394e-14, 'spearman_delta': 2.220446049250313e-16}, 'all_shared_match_within_tolerance': True, 'both_ge10_match_within_tolerance': True, 'note': 'GPU float64 summation order differs at ~1e-12 from the earlier CPU/NumPy record; n is identical.'} device AMD Radeon 8060S Graphics peak_vram 5836288 wall_s 3.879

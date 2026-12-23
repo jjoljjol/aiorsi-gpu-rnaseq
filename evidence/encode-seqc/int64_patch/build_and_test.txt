@@ -1,0 +1,18 @@
+# int64 BAM offset patch applied to scripts/rnaseq_full_gpu/ (2026-12-23 KST)
+# 1) backup originals
+mkdir -p scripts/rnaseq_full_gpu/backup_20261223_before_int64_offsets
+cp -p scripts/rnaseq_full_gpu/{bam_scan_boundaries.cpp,bam_scan_boundaries,bam_parse_tx_gpu.py} scripts/rnaseq_full_gpu/backup_20261223_before_int64_offsets/
+# 2) replace source files with the patched versions validated in the ENCODE run
+cp runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/analysis/bam_scan_boundaries64.cpp scripts/rnaseq_full_gpu/bam_scan_boundaries.cpp
+cp runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/pipeline_snapshot/bam_parse_tx_gpu.py scripts/rnaseq_full_gpu/bam_parse_tx_gpu.py
+# 3) also fix bam_size JSON field in stdout from %d to %lld (int64 size)
+# 4) compile
+g++ -O3 -std=c++17 -o scripts/rnaseq_full_gpu/bam_scan_boundaries scripts/rnaseq_full_gpu/bam_scan_boundaries.cpp
+# 5) test on >2GiB plain BAM (2 cores)
+taskset -c 0,1 scripts/rnaseq_full_gpu/bam_scan_boundaries \
+  --bam runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.plain.bam \
+  --offsets /tmp/b64test/off.bin --meta /tmp/b64test/meta.txt
+# stdout: {"n_records": 24547398, "n_ref": 93, "bam_size": 5864835033, "scan_ms": 1401.613}
+# meta line: 24547398 93 5864835033 1401.613
+# offsets bytes = 196379184 = 8 * 24547398 (int64, <i8); last offset 5864834806 < 5864835033
+# n_records 24547398 equals SAM validation record count (analysis/sam_validation.json)

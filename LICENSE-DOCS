@@ -1,0 +1,12 @@
+License for preprint and evidence documents and figures
+
+Copyright (c) 2026 AIorSI.
+
+The files under preprint/ and evidence/ in this repository, including documents, text, tables, JSON summaries, logs, and figures (for example preprint/figures/mapping-methods.png), are licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+
+License link: https://creativecommons.org/licenses/by-nc/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Under CC BY-NC 4.0, you may share and adapt these materials for non-commercial purposes with appropriate attribution. Commercial use requires prior written consultation with the copyright holder, AIorSI, through an issue at https://github.com/jjoljjol/aiorsi-gpu-rnaseq or the contact listed in the repository profile.
+
+Source code and scripts are covered by the AIorSI Research License 1.0 in the LICENSE file, not by this document license.

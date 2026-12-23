@@ -1,0 +1,19 @@
+# bam_sha256 metadata fix (2026-12-23 07:15 KST, instruction 07:09 KST)
+# actual BAM: runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.bam
+# actual SHA-256 (recomputed 2026-12-23 KST): 5e7a73f0cc8254c430cb41c723244ea19632f0d67d88eef9d803e1c713ab906c
+# 1) quantify/gene_counts_c3c_summary.json
+#    inputs.bam_sha256 before: 47febe4fbabc1d94dc754012acd5758e3e30f8d096fe93b45335d72e4907ce12
+#    inputs.bam_sha256 after : 5e7a73f0cc8254c430cb41c723244ea19632f0d67d88eef9d803e1c713ab906c
+#    file SHA-256 before: 032e5c57ae38e5e752f9b980d234654c3a3af82021453e786f34c1d42c1956b9
+#    file SHA-256 after : 9782681349d62a0e5f9aa9d1af050a1b1e3f9f27aa95d2f379bee4b27d32d906
+#    inputs.bam_sha256_source rewritten to note the correction (old manifest value kept in text)
+# 2) isoform/isoform_counts_c4d_summary.json
+#    inputs.bam_sha256 before: 47febe4fbabc1d94dc754012ac5758e3e30f8d096fe93b45335d72e4907ce12 (63 hex chars, malformed)
+#    inputs.bam_sha256 after : 5e7a73f0cc8254c430cb41c723244ea19632f0d67d88eef9d803e1c713ab906c
+#    file SHA-256 before: 7687451c7511b140b0e17b09f49c070f995d9dd1e7470abb0a8cc5f6675e547b
+#    file SHA-256 after : 34151ce8d55f643871bf2a483c6e7e161849c587a03dc797b17c20bced193bed
+#    inputs.bam_sha256_source rewritten to note the correction (malformed old value kept in text)
+# Corrected copies of both summary files are stored beside this file in encode/.
+# Still stale/incorrect (NOT changed in this task, reported):
+#   - c3c inputs.bai_sha256 = 0a4afdba... vs actual out.sorted.bam.bai SHA-256 5876be8e288de8b08bacc2d161da4996f2e2360c5b22c03dd550d59f67f109c2
+#   - star_extract/star_gene_counts_summary.json and isoform_counts_star_summary.json inputs.bam_sha256 = 47febe4f... vs actual ENCFF796MMH.bam SHA-256 903bf8daaae4263d946a9d911322199144312a4d78c52ccfd9f860a635052de1

@@ -1,0 +1,303 @@
+{
+  "stage": "junction_classify_c2_local_annotation_gpu",
+  "generated_at": "2026-12-22T20:55:54+0900",
+  "role": "GPU sort/hash/exact match/gene containment; CPU only file I/O, GTF header read and TSV/JSON serialization",
+  "annotation": {
+    "gencode_gtf": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gencode.v19.annotation.gtf",
+    "gencode_gtf_gz": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gencode.v19.annotation.gtf.gz",
+    "gencode_version": "19 (Ensembl 74)",
+    "genome_build_header": "evidence-based annotation of the human genome (GRCh37), version 19 (Ensembl 74)",
+    "gtf_header": {
+      "description": "evidence-based annotation of the human genome (GRCh37), version 19 (Ensembl 74)",
+      "provider": "GENCODE",
+      "contact": "gencode@sanger.ac.uk",
+      "format": "gtf",
+      "date": "2013-12-05"
+    },
+    "gencode_gtf_sha256": "946d6e09937fb3b4e9d4af65dff9557621e749794d93b47afd9d7a4a8354985d",
+    "gencode_gtf_gz_sha256": "9909e8123a40eca090c3f8e501633f7cc65cd6c4adb83b95009745eca3564d70",
+    "gencode_gtf_sha256_source": "reference/hg19/SHA256SUMS; independently checked with sha256sum on 2026-12-22 (not re-hashed in GPU stage)",
+    "coordinate_system": "GRCh37/hg19 (header GRCh37; no liftover performed)",
+    "hg19_confirmed": true,
+    "junctions_bin": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/hybrid_index/junctions.bin",
+    "junctions_bin_sha256": "5b6172f612bd41f1bac08631f0a46f6874d274a5268cba72d6740090952c4ad6",
+    "n_annotated_introns": 344651,
+    "gene_model_bin": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gene_model.bin",
+    "gene_model_bin_sha256": "13aa32262f5e5640b519676e9e0d59cdc20c662bfb47e128d67d531634750dbb",
+    "n_genes": 57820,
+    "n_intervals": 324422,
+    "n_chroms": 93,
+    "gene_model_chrom_order_matches_sam": true,
+    "cache_note": "junctions.bin and gene_model.bin were built from the same GENCODE v19 GTF (gtf_cache_builder / gtf_gene_model_builder)."
+  },
+  "classification_rule": {
+    "annotated": "exact (chr,start,end,strand) match to GENCODE v19 exon-boundary intron in junctions.bin",
+    "known_but_unannotated": "not annotated and [start,end] fully contained in a same-strand GENCODE gene span (gene start <= start and end <= gene end)",
+    "unannotated": "not annotated and no same-strand gene span contains [start,end]",
+    "gene_assignment": "one representative containing same-strand gene per row (largest gene end among genes with gene_start <= intron_start; deterministic tie order); unannotated rows have empty gene_id/gene_name",
+    "external_catalog": "not used in this turn (local GENCODE annotation only)"
+  },
+  "inputs": {
+    "junctions": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_real_seqc_srr897408_gpugzip_align_bam4_resume/junctions.tsv",
+    "junctions_sha256": "5246c8f80c25bb98af250adac00a330a6f45bfb6f251387e080445d0b52404f0",
+    "expected_junctions_sha256": "5246c8f80c25bb98af250adac00a330a6f45bfb6f251387e080445d0b52404f0",
+    "junctions_sha256_matches_expected": true,
+    "n_junctions": 156986,
+    "unique_junction_ids": 156986,
+    "header": [
+      "chrom",
+      "intron_start",
+      "intron_end",
+      "strand",
+      "support",
+      "donor_acceptor"
+    ]
+  },
+  "class_counts": {
+    "annotated": 141834,
+    "known_but_unannotated": 8659,
+    "unannotated": 6493
+  },
+  "class_fractions": {
+    "annotated": 0.903482,
+    "known_but_unannotated": 0.055158,
+    "unannotated": 0.04136
+  },
+  "class_support_sum": {
+    "annotated": 1925922,
+    "known_but_unannotated": 14138,
+    "unannotated": 14371
+  },
+  "total_support": 1954431,
+  "support_bins": [
+    "1",
+    "2-4",
+    "5-9",
+    "10+"
+  ],
+  "support_distribution": {
+    "by_class": {
+      "annotated": {
+        "counts": [
+          24973,
+          39115,
+          30104,
+          47642
+        ],
+        "fractions_within_class": [
+          0.176072,
+          0.27578,
+          0.212248,
+          0.3359
+        ],
+        "support_sum": 1925922
+      },
+      "known_but_unannotated": {
+        "counts": [
+          6373,
+          1953,
+          228,
+          105
+        ],
+        "fractions_within_class": [
+          0.735997,
+          0.225546,
+          0.026331,
+          0.012126
+        ],
+        "support_sum": 14138
+      },
+      "unannotated": {
+        "counts": [
+          5262,
+          1034,
+          114,
+          83
+        ],
+        "fractions_within_class": [
+          0.810411,
+          0.159248,
+          0.017557,
+          0.012783
+        ],
+        "support_sum": 14371
+      }
+    },
+    "total": {
+      "counts": [
+        36608,
+        42102,
+        30446,
+        47830
+      ],
+      "fractions": [
+        0.233193,
+        0.26819,
+        0.193941,
+        0.304677
+      ]
+    }
+  },
+  "dual_strand_coordinates": {
+    "n_coordinate_groups": 4,
+    "n_rows": 8,
+    "groups": [
+      {
+        "chr": "chr6",
+        "start": 13616754,
+        "end": 13618001,
+        "variants": [
+          {
+            "junction_id": "chr6:13616754-13618001:+",
+            "strand": "+",
+            "support": 19,
+            "class": "annotated",
+            "gene_id": "ENSG00000225921.2",
+            "gene_name": "NOL7"
+          },
+          {
+            "junction_id": "chr6:13616754-13618001:-",
+            "strand": "-",
+            "support": 20,
+            "class": "annotated",
+            "gene_id": "ENSG00000268059.1",
+            "gene_name": "AL441883.1"
+          }
+        ]
+      },
+      {
+        "chr": "chr6",
+        "start": 13618034,
+        "end": 13618289,
+        "variants": [
+          {
+            "junction_id": "chr6:13618034-13618289:+",
+            "strand": "+",
+            "support": 17,
+            "class": "annotated",
+            "gene_id": "ENSG00000225921.2",
+            "gene_name": "NOL7"
+          },
+          {
+            "junction_id": "chr6:13618034-13618289:-",
+            "strand": "-",
+            "support": 37,
+            "class": "annotated",
+            "gene_id": "ENSG00000268059.1",
+            "gene_name": "AL441883.1"
+          }
+        ]
+      },
+      {
+        "chr": "chr9",
+        "start": 2639982,
+        "end": 2641376,
+        "variants": [
+          {
+            "junction_id": "chr9:2639982-2641376:+",
+            "strand": "+",
+            "support": 1,
+            "class": "annotated",
+            "gene_id": "ENSG00000147852.11",
+            "gene_name": "VLDLR"
+          },
+          {
+            "junction_id": "chr9:2639982-2641376:-",
+            "strand": "-",
+            "support": 10,
+            "class": "annotated",
+            "gene_id": "ENSG00000236404.4",
+            "gene_name": "RP11-125B21.2"
+          }
+        ]
+      },
+      {
+        "chr": "chr11",
+        "start": 117691088,
+        "end": 117691380,
+        "variants": [
+          {
+            "junction_id": "chr11:117691088-117691380:+",
+            "strand": "+",
+            "support": 5,
+            "class": "annotated",
+            "gene_id": "ENSG00000254844.3",
+            "gene_name": "RP11-728F11.3"
+          },
+          {
+            "junction_id": "chr11:117691088-117691380:-",
+            "strand": "-",
+            "support": 7,
+            "class": "annotated",
+            "gene_id": "ENSG00000255245.3",
+            "gene_name": "FXYD6-FXYD2"
+          }
+        ]
+      }
+    ]
+  },
+  "sensitivity": {
+    "opposite_strand_only_gene_overlap_but_unannotated": 1605,
+    "any_gene_span_overlap_rows": 152098,
+    "annotated_rows_without_same_strand_gene_span": 0
+  },
+  "gpu": {
+    "device": "cuda:0",
+    "gpu_name": "AMD Radeon 8060S Graphics",
+    "total_vram_gb": 85.899,
+    "torch_version": "2.15.0",
+    "hip_version": "7.17.0",
+    "cuda_available": true,
+    "device_count": 1,
+    "peak_vram_gb": 0.0378,
+    "gpu_ms": 802.223,
+    "gpu_s": 0.8022,
+    "wall_s": 4.362,
+    "sort_coordinate_order_ok": true,
+    "sort_strand_order_ok": true,
+    "sort_rule": "SAM @SQ chromosome order, start asc, end asc, strand '+' before '-'",
+    "gpu_junction_fingerprint_mod": 2147483647,
+    "gpu_junction_fingerprint_sum_mod": 171927782,
+    "fingerprint_note": "GPU 31-bit polynomial hash of (chrom,start,end,strand); file SHA-256 is via GPU gpugzip"
+  },
+  "outputs": {
+    "tsv": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_real_seqc_srr897408_gpugzip_align_bam4_resume/junction_classification.tsv",
+    "tsv_size_bytes": 13951565,
+    "tsv_sha256": "b3a1336d23402ee2d7e26f2f6c1c35d9a9f24ce1448cab3140fb4937edbb5cdf",
+    "tsv_sha256_method": "GPU gpugzip verify --algo sha256"
+  },
+  "limitations": [
+    "local GENCODE annotation only; no external junction catalog/measurement DB in this turn",
+    "known-but-unannotated uses gene SPAN containment (not transcript-level or promoter/UTR logic); same-strand only",
+    "gene_id/gene_name is one representative containing gene per row; overlapping same-strand genes are not all listed",
+    "annotated/gene matching uses the existing GENCODE v19 junctions.bin/gene_model.bin caches; GTF SHA is from SHA256SUMS and was not re-hashed on GPU",
+    "support is the aligner's existing junctions.tsv support; classification does not re-evaluate read evidence or motifs",
+    "original junctions.tsv, out.sam, out.repaired.sam, out.sorted.bam/.bai were not modified"
+  ],
+  "script": {
+    "path": "<DATA_ROOT>/AIOS_DATA/portfolio/scripts/rnaseq_full_gpu/junction_classify_c2_gpu.py",
+    "sha256": "5c93b261e952cc22665b396dfc14ddfdbe4a0b946e447949ec168fc176c04182"
+  },
+  "thermal": {
+    "guard": "existing run-guarded.sh -> hw-monitor.sh/hw-summary.sh (no new monitor)",
+    "policy": {
+      "warn_pause_c": 85,
+      "resume_below_c": 80,
+      "crit_kill_c": 95,
+      "start_max_c": 65,
+      "interval_s": 1
+    },
+    "peak_tctl_c": 80.8,
+    "peak_edge_c": 53.0,
+    "peak_gpu_power_w": 52.2,
+    "peak_gpu_vram_used_gb": 4.93,
+    "samples": 5,
+    "pause_count": 0,
+    "abort_triggered": false,
+    "guard_exit": 0,
+    "guard_wall_s": 7.0,
+    "hw_csv": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_real_seqc_srr897408_gpugzip_align_bam4_resume/junction_classification_hw.csv",
+    "hw_summary": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_real_seqc_srr897408_gpugzip_align_bam4_resume/junction_classification_hw.summary.txt",
+    "guard_log": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_real_seqc_srr897408_gpugzip_align_bam4_resume/junction_classification_guard_run.log"
+  }
+}

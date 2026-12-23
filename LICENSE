@@ -1,0 +1,23 @@
+AIorSI Research License 1.0
+
+Copyright (c) 2026 AIorSI. All rights reserved.
+
+This license applies to the source code and scripts in this repository, including the files under scripts/ and any other executable code, unless a file states otherwise.
+
+1. Grant for non-commercial use
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation, to use, reproduce, modify, merge, publish, distribute, and sublicense the software for non-commercial research, academic, and educational purposes only.
+
+2. Commercial use
+Any commercial use is not permitted under this license. Commercial use includes use by a for-profit organization, use in a commercial product or service, or use for direct commercial advantage. Commercial use requires prior written consultation and a separate written agreement with the copyright holder, AIorSI.
+
+3. Copyright notice
+The above copyright notice and this license notice must be included in all copies or substantial portions of the software and in all derivative works.
+
+4. Derivative works
+Derivative works based on this software must be distributed under the same terms as this license. You may not relicense derivatives under more permissive terms.
+
+5. No warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+6. Contact
+For commercial licensing, contact the copyright holder, AIorSI, through an issue at https://github.com/jjoljjol/aiorsi-gpu-rnaseq or the contact listed in the repository profile.

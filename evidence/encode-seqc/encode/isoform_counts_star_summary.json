@@ -1,0 +1,209 @@
+{
+  "stage": "transcript_count_bam_gpu_c4",
+  "generated_at": "2026-12-23T03:05:42+0900",
+  "sample_name": "encode_STAR_ENCFF796MMH",
+  "role": "GPU BAM field/CIGAR/intron parsing + GPU transcript compatibility search + sparse EM; CPU only minimal BAM boundary scan helper, JSON/TSV I/O and orchestration; run under temporary power-saver + 3.0GHz CPU cap",
+  "cpu_affinity_requested": 2,
+  "cpu_affinity_actual": [
+    0,
+    1
+  ],
+  "device": {
+    "device": "cuda:0",
+    "gpu_name": "AMD Radeon 8060S Graphics",
+    "total_vram_gb": 85.899,
+    "torch_version": "2.15.0",
+    "hip_version": "7.17.0",
+    "cuda_available": true,
+    "device_count": 1
+  },
+  "inputs": {
+    "bam": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/encode_hg19/ENCFF796MMH.bam",
+    "bam_size_bytes": 2258905466,
+    "bam_sha256": "903bf8daaae4263d946a9d911322199144312a4d78c52ccfd9f860a635052de1",
+    "bam_sha256_source": "actual SHA-256 of ENCFF796MMH.bam recomputed 2026-12-23 KST (corrects malformed prior value 47febe4fbabc1d94dc754012ac5758e3e30f8d096fe93b45335d72e4907ce12)",
+    "plain_bam_for_parse": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/star_extract/star.plain.bam",
+    "plain_bam_size_bytes": 6686271926,
+    "gpu_inflate": {
+      "stage": "gpugzip_inflate_check",
+      "input": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/encode_hg19/ENCFF796MMH.bam",
+      "blocks": 102434,
+      "compressed_bytes": 2258905466,
+      "uncompressed_bytes": 6686271926,
+      "fail_blocks": 0,
+      "first_fail_block": -1,
+      "first_fail_status": 0,
+      "gpu_inflate_ms": 2735.769,
+      "wall_s": 4.123,
+      "ok": true
+    },
+    "gene_model": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gene_model.bin",
+    "gene_model_sha256": "13aa32262f5e5640b519676e9e0d59cdc20c662bfb47e128d67d531634750dbb",
+    "transcript_model": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/transcript_model_gpu.bin",
+    "transcript_model_sha256": "3cde2f414b0ea26dd2f88ac64d53cf2678bfbbc0e64e076722157c45074ec415",
+    "gencode_gtf": "<DATA_ROOT>/AIOS_DATA/portfolio/reference/hg19/gencode.v19.annotation.gtf",
+    "gencode_gtf_header": {
+      "description": "evidence-based annotation of the human genome (GRCh37), version 19 (Ensembl 74)",
+      "provider": "GENCODE",
+      "contact": "gencode@sanger.ac.uk",
+      "format": "gtf",
+      "date": "2013-12-05"
+    },
+    "bam_parse_helper": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/analysis/bam_scan_boundaries64",
+    "bam_parse_helper_sha256": "c603abe0af4cb521792c274df4cac76dec16393c4b3b517e46281bb21ae35f33",
+    "bam_parse_helper_scope": "CPU boundary scan only (variable record lengths); field extraction, flag QC, CIGAR N-intron/block extraction are GPU kernels",
+    "bam_parse_helper_stdout": "{\"n_records\": 25899296, \"n_ref\": 121, \"bam_size\": -1903662666, \"scan_ms\": 1393.799}",
+    "boundary_scan_ms": 1393.799,
+    "boundary_scan_wall_s": 1.465,
+    "gpu_parse_ms": 977.941,
+    "file_load_copy_s": 0.979,
+    "parse_wall_s": 3.457
+  },
+  "model": {
+    "n_transcripts": 196520,
+    "n_unique_exons": 562673,
+    "n_unique_introns": 344637,
+    "n_intron_transcript_memberships": 999773,
+    "n_exon_transcript_memberships": 1196293,
+    "bins_per_chrom": 16384,
+    "bin_bits": 14,
+    "transcript_universe_genes": 57820,
+    "multi_transcript_genes": 22207
+  },
+  "qc": {
+    "total_records": 25899296,
+    "primary_records": 24547398,
+    "primary_mapped": 18162400,
+    "primary_unmapped": 6384998,
+    "mapped_rate_of_primary": 0.739891,
+    "secondary_records": 1351898,
+    "supplementary_records": 0,
+    "duplicate_records": 0,
+    "qc_fail_records": 0,
+    "paired_primary_mapped": 18162400,
+    "read1_primary_mapped": 9081200,
+    "read2_primary_mapped": 9081200,
+    "properly_paired_primary_mapped": 18162400,
+    "properly_paired_rate_of_primary_mapped": 1.0,
+    "eligible_primary_mapped_after_exclusions": 18162400
+  },
+  "strandedness": {
+    "method": "For uniquely gene-assigned reads, compare read1 alignment strand (FLAG 0x10) with gene strand; unstranded expectation ~0.50",
+    "read1_assigned_with_gene_strand": 5959454,
+    "read1_same_as_gene_strand": 33596,
+    "read1_opposite_to_gene_strand": 5925858,
+    "read1_same_fraction": 0.005637,
+    "read2_assigned_with_gene_strand": 5950516,
+    "read2_same_as_gene_strand": 5915569,
+    "read2_same_fraction": 0.994127,
+    "inferred": "stranded_or_other",
+    "option_used": "unstranded (s=0 equivalent; both strands counted)"
+  },
+  "assignment": {
+    "count_unit": "read (each eligible primary mapped mate counted once; same read set as C3c gene counting)",
+    "primary_mapped_reads": 18162400,
+    "eligible_mapped_reads_after_exclusions": 18162400,
+    "aligned_blocks": 23467355,
+    "intron_events": 5210701,
+    "reads_with_gene_overlap": 12295655,
+    "reads_assigned_unique_gene": 11909970,
+    "reads_ambiguous_multi_gene_excluded": 385685,
+    "reads_unassigned_no_exon_overlap": 5866745,
+    "unknown_chrom_primary_mapped": 159192,
+    "detected_genes": 19784,
+    "assigned_fraction_of_total_reads": 0.459857,
+    "assigned_fraction_of_primary_mapped": 0.655749,
+    "rule": "primary mapped; secondary/supplementary/duplicate/QC-fail excluded; merged gene exon intervals; unique gene only; MAPQ not filtered; read-level; unstranded"
+  },
+  "transcript_assignment": {
+    "method": "GPU exact intron-chain match + flanking exon bounds for spliced reads; GPU 16kb bin -> unique exon containment -> exon->tx for unspliced reads; gene-consistent candidates only; sparse EM on ambiguous reads; fallback within gene preserves gene sum",
+    "reads_with_annotated_introns": 4292126,
+    "valid_spliced_reads_all_introns_matched": 4089867,
+    "gene_assigned_reads_with_unmatched_intron": 25848,
+    "unspliced_gene_assigned_reads": 7794255,
+    "spliced_raw_membership_edges": 17747271,
+    "spliced_gene_matched_edges": 17747271,
+    "spliced_chain_matched_edges": 15063535,
+    "unspliced_exon_overlap_edges": 13381900,
+    "unspliced_exon_tx_gene_span_ok_edges": 20001743,
+    "candidate_edges_unique": 34528488,
+    "reads_with_transcript_candidates": 11685965,
+    "reads_fallback_within_gene": 224005,
+    "fallback_fraction_of_assigned": 0.018808,
+    "ambiguous_reads_gt1_candidate": 7347673,
+    "ambiguous_edges": 30190196,
+    "em_iterations": 100,
+    "em_history": [
+      {
+        "iter": 1,
+        "total_expected": 7347673.000000073,
+        "max_theta": 0.0458690799114221,
+        "min_nonzero_theta": 2.062083547140073e-09
+      },
+      {
+        "iter": 2,
+        "total_expected": 7347672.988400489,
+        "max_theta": 0.04586907998383419,
+        "min_nonzero_theta": 7.836994770913232e-13
+      },
+      {
+        "iter": 5,
+        "total_expected": 7347672.984132862,
+        "max_theta": 0.04586908001047544,
+        "min_nonzero_theta": 4.951198583480577e-19
+      },
+      {
+        "iter": 10,
+        "total_expected": 7347673.006846765,
+        "max_theta": 0.04586907986868022,
+        "min_nonzero_theta": 1.2377996420437272e-19
+      },
+      {
+        "iter": 25,
+        "total_expected": 7347673.0157677345,
+        "max_theta": 0.04586907981298957,
+        "min_nonzero_theta": 1.5472495506761096e-20
+      },
+      {
+        "iter": 50,
+        "total_expected": 7347672.999933062,
+        "max_theta": 0.045869079911840166,
+        "min_nonzero_theta": 2.9010929137697334e-21
+      },
+      {
+        "iter": 75,
+        "total_expected": 7347673.0100770835,
+        "max_theta": 0.04586907984851454,
+        "min_nonzero_theta": 3.868123879686072e-21
+      },
+      {
+        "iter": 100,
+        "total_expected": 7347672.987622924,
+        "max_theta": 0.045869079988688395,
+        "min_nonzero_theta": 7.73624778301377e-21
+      }
+    ],
+    "direct_single_candidate_reads": 4338292,
+    "fallback_allocation": "within gene proportional to compatible transcript counts; if gene has zero compatible reads, proportional to GENCODE transcript length; integer counts use largest-remainder per gene"
+  },
+  "gene_consistency_internal": {
+    "assigned_gene_reads_total": 11909970,
+    "transcript_float_gene_sum_max_abs_diff": 0.0017908774316310883,
+    "integer_gene_sum_mismatch_genes": 0,
+    "transcript_detected_count_gt0": 53120,
+    "genes_with_detected_transcript": 19784,
+    "sum_integer_transcript_counts": 11909970
+  },
+  "outputs": {
+    "transcript_counts_tsv": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/star_extract/transcript_counts_star.tsv",
+    "transcript_counts_sha256": "cc5cfc9b35849d0375f3d08873ce527c7ab838e90f8c0f62a7d046184d4c25e2",
+    "isoform_usage_tsv": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/star_extract/isoform_usage_star.tsv",
+    "isoform_usage_sha256": "aa1a834f7ebd3b8c89b0ed229f542fad9ea5a573b3012f2069ed96e220cd7c3d",
+    "note": "count_float is EM/fallback expected count; count is largest-remainder integer preserving exact C3c gene sums; fraction_in_gene uses assigned_gene_total"
+  },
+  "performance": {
+    "total_wall_s": 21.544,
+    "gpu_ms": 7387.264,
+    "peak_vram_gb": 12.6118
+  }
+}

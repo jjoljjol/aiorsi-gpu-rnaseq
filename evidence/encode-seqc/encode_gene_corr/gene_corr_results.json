@@ -1,0 +1,84 @@
+{
+  "analysis": "ENCODE ENCSR000AFM rep1 gene-level count concordance (GPU vs STAR)",
+  "generated_at": "2026-12-23T08:28:11+0900",
+  "device": "AMD Radeon 8060S Graphics",
+  "torch_version": "2.15.0",
+  "torch_hip_version": "7.17.0",
+  "numeric_dtype": "float64",
+  "cpu_role": "file read/parse, gene_id matching, JSON/TSV write only",
+  "inputs": {
+    "gpu_counts": {
+      "path": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/quantify/gene_counts_c3c.tsv",
+      "sha256": "b8c0ec41e31ba08b21b437bc354fca2004f2b08cfe7d3f4ff597f6d083331274",
+      "rows": 57820
+    },
+    "star_counts": {
+      "path": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/star_extract/star_gene_counts.tsv",
+      "sha256": "9edf2d527f771e93810ff82318c4f486953ef23f6ea05bc49b4bb7ce452c9203",
+      "rows": 57820
+    }
+  },
+  "definition": {
+    "shared_gene_ids": 57820,
+    "log2_transform": "log2(count + 1)",
+    "threshold_rule": "both sides: gpu_count >= t AND star_count >= t (raw read-level counts)",
+    "pearson": "Pearson correlation of log2(count+1)",
+    "spearman": "Pearson correlation of 1-based average ranks of log2(count+1)",
+    "cpm": "not used"
+  },
+  "results": {
+    "all_shared": {
+      "n": 57820,
+      "pearson_log2": 0.9527907814400806,
+      "spearman": 0.9261102861606846,
+      "min_gpu_count": 0,
+      "min_star_count": 0
+    },
+    "both_ge10": {
+      "n": 15355,
+      "pearson_log2": 0.968395435616926,
+      "spearman": 0.9694020488063461,
+      "min_gpu_count": 10,
+      "min_star_count": 10
+    },
+    "both_ge50": {
+      "n": 11280,
+      "pearson_log2": 0.9739223423003873,
+      "spearman": 0.9755229499159886,
+      "min_gpu_count": 50,
+      "min_star_count": 50
+    }
+  },
+  "previous_record_values": {
+    "log2_raw_all": {
+      "n": 57820,
+      "pearson_log2": 0.952790781438526,
+      "spearman": 0.9261102861606846
+    },
+    "log2_raw_both_ge10": {
+      "n": 15355,
+      "pearson_log2": 0.9683954356169394,
+      "spearman": 0.9694020488063458
+    }
+  },
+  "checks": {
+    "tolerance": 1e-09,
+    "all_shared_delta_vs_previous": {
+      "n_equal": true,
+      "pearson_delta": 1.5545342790801442e-12,
+      "spearman_delta": 0.0
+    },
+    "both_ge10_delta_vs_previous": {
+      "n_equal": true,
+      "pearson_delta": -1.3433698597964394e-14,
+      "spearman_delta": 2.220446049250313e-16
+    },
+    "all_shared_match_within_tolerance": true,
+    "both_ge10_match_within_tolerance": true,
+    "note": "GPU float64 summation order differs at ~1e-12 from the earlier CPU/NumPy record; n is identical."
+  },
+  "runtime": {
+    "wall_s": 3.879,
+    "peak_vram_bytes": 5836288
+  }
+}

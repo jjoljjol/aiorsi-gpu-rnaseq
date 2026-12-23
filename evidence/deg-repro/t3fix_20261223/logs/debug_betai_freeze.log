@@ -1,0 +1,9 @@
+freeze vs old baseline 4096: n_diff 13695 maxdiff 1.0436096431476471e-14 bitwise_equal False
+FREEZE chunk=256: bitwise_equal_4096=True max_abs_diff=0.000e+00 n_diff=0
+FREEZE chunk=1024: bitwise_equal_4096=True max_abs_diff=0.000e+00 n_diff=0
+FREEZE chunk=4096: bitwise_equal_4096=True max_abs_diff=0.000e+00 n_diff=0
+FREEZE chunk=13783: bitwise_equal_4096=True max_abs_diff=0.000e+00 n_diff=0
+  freeze loop count chunk=256: front=300 back=108
+  freeze loop count chunk=1024: front=300 back=132
+  freeze loop count chunk=4096: front=300 back=169
+  freeze loop count chunk=13783: front=300 back=169

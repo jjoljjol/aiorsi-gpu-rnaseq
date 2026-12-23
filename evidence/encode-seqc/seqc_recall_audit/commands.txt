@@ -1,0 +1,14 @@
+SEQC recall audit (2026-12-23 KST)
+Reference files (read-only, existing): Bioconductor seqc 1.48.0 ILM_junction_<SITE>_<SAMPLE>.rda (24 files);
+MOESM15 41587_2014_BFnbt2957_MOESM15_ESM.zip; hg19.fa (mmap random access). No STAR/salmon/featureCounts/R/Rscript run; no packages installed.
+
+# Working dir: <DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_seqc_site_support_20261223
+# Run (final successful run, duty-cycled 2-core taskset with Tctl guard, stop at >=95C):
+AUDIT_SLEEP=4 bash analysis/run_duty_thermal.sh analysis/recall_audit_run.log python3 -u analysis/seqc_recall_audit.py
+# Inside run_duty_thermal.sh:
+#   OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 taskset -c 0,1 python3 -u analysis/seqc_recall_audit.py
+#   CPU duty cycle 1.2 s on / 3.0 s off (plus cooldown sleeps between phases) to keep Tctl below the 95 C stop threshold.
+# Final run result: RC=0, WALL=222 s (script wall_s 199.9 s), MAX_TCTL=93.0 C (<=95 C stop; briefly >90 C allowed)
+# Earlier direct runs without duty cycle hit 95.2-95.4 C and were stopped by the thermal guard (RC=143); no results from those runs.
+
+# Files copied to this evidence folder from the run analysis/ dir.

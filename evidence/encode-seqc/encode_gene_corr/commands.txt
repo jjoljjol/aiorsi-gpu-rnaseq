@@ -1,0 +1,12 @@
+# ENCODE ENCSR000AFM rep1 gene-count correlation recomputation (GPU, 2026-12-23 08:28 KST)
+# Start gate Tctl < 65 C; duty 1.2s on / 3.0s off; >90 C throttle; >=95 C hard stop.
+cd <DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_gene_corr_20261223
+bash analysis/run_gpu_duty_thermal.sh analysis/gene_corr_run.log \
+  python3 -u analysis/gene_corr_gpu.py \
+  --gpu-counts <DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/quantify/gene_counts_c3c.tsv \
+  --star-counts <DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/star_extract/star_gene_counts.tsv \
+  --out-json analysis/gene_corr_results.json \
+  --out-tsv analysis/gene_corr_summary.tsv \
+  --device rocm
+# Result: RC=0, max Tctl 61.8 C, wall 9 s (thermal wrapper), GPU wall 3.879 s, peak VRAM 5,836,288 B
+# Device: AMD Radeon 8060S Graphics, torch 2.15.0, HIP 7.17.0, float64

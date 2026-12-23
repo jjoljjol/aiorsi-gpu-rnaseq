@@ -1,0 +1,79 @@
+{
+  "sam": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/align/out.sam",
+  "repaired_sam": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/align/out.repaired.sam",
+  "header_lines": 95,
+  "sq_count": 93,
+  "header_hd": "@HD\tVN:1.6\tSO:unsorted",
+  "records": 24547398,
+  "read1": 12273699,
+  "read2": 12273699,
+  "mapped": 20623674,
+  "unmapped": 3923724,
+  "flag_counts": {
+    "paired": 24547398,
+    "proper_pair": 17915892,
+    "unmapped": 3923724
+  },
+  "spliced_reads": 4028437,
+  "multi_junction_reads": 761672,
+  "unique_junctions_cigar": 164213,
+  "junction_support_sum_cigar": 4810387,
+  "errors": {},
+  "cigar_qlen_mismatch_records": 5,
+  "fixed_cigar_records": 5,
+  "unresolved_cigar_records": 0,
+  "cigar_examples": [
+    {
+      "qname": "D74RYQN1:303:D21NKACXX:8:2107:1181:32710",
+      "flag": 147,
+      "rname": "chr3",
+      "pos": 65920439,
+      "orig_cigar": "34S2D66M",
+      "new_cigar": "35S2D66M",
+      "seq_len": 101,
+      "qlen": 100
+    },
+    {
+      "qname": "D74RYQN1:303:D21NKACXX:8:2308:21377:43087",
+      "flag": 153,
+      "rname": "chr11",
+      "pos": 5248017,
+      "orig_cigar": "14S6D5M1D1M22682N80M",
+      "new_cigar": "15S6D5M1D1M22682N80M",
+      "seq_len": 101,
+      "qlen": 100
+    },
+    {
+      "qname": "D74RYQN1:303:D21NKACXX:8:2309:1820:100749",
+      "flag": 83,
+      "rname": "chr10",
+      "pos": 98636093,
+      "orig_cigar": "5S3D1M3D9M1I84M",
+      "new_cigar": "6S3D1M3D9M1I84M",
+      "seq_len": 101,
+      "qlen": 100
+    },
+    {
+      "qname": "D74RYQN1:303:D21NKACXX:8:1105:5089:100705",
+      "flag": 147,
+      "rname": "chr1",
+      "pos": 25662865,
+      "orig_cigar": "5S2D95M",
+      "new_cigar": "6S2D95M",
+      "seq_len": 101,
+      "qlen": 100
+    },
+    {
+      "qname": "D74RYQN1:303:D21NKACXX:8:2114:17632:100744",
+      "flag": 147,
+      "rname": "chr1",
+      "pos": 214529266,
+      "orig_cigar": "6S2D2M3D3M4D6M1I16M2D65M1S",
+      "new_cigar": "7S2D2M3D3M4D6M1I16M2D65M1S",
+      "seq_len": 101,
+      "qlen": 100
+    }
+  ],
+  "valid": true,
+  "wall_s": 274.399
+}

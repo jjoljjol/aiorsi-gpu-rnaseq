@@ -1,0 +1,1154 @@
+{
+  "sample": "ENCODE ENCSR000AFM rep1 (biosample ENCBS081RNA, donor ENCDO068AAA)",
+  "reference": "hg19 + GENCODE v19 annotation; 2x101 bp paired-end; library reverse stranded",
+  "paths": {
+    "gpu_run_dir": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222",
+    "star_extract_dir": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/star_extract"
+  },
+  "inputs": {
+    "gpu_sam_sha256": "bd0d6a14c5b0430a04a7ddbc9dd5a613348c5d6feed165ffd41b91ce14e2ea6a",
+    "gpu_junctions_classified_sha256": "3126aa8c3b8fe83d07dc946f8a40ff42e4f690f11bafb704c65d3cc02d78bac2",
+    "gpu_gene_counts_sha256": "b8c0ec41e31ba08b21b437bc354fca2004f2b08cfe7d3f4ff597f6d083331274",
+    "gpu_gene_summary_sha256": "032e5c57ae38e5e752f9b980d234654c3a3af82021453e786f34c1d42c1956b9",
+    "gpu_junction_summary_sha256": "fb209dc588a48c71c3b58bc161885474dd68bb21a1aba789e1830e9e5ef3d4e8",
+    "star_junctions_classified_sha256": "c2b4c10b2efcbea3220908788628b6d918c6cfd314344a358bca6e01d128a7f3",
+    "star_gene_counts_sha256": "9edf2d527f771e93810ff82318c4f486953ef23f6ea05bc49b4bb7ce452c9203",
+    "star_gene_summary_sha256": "a85d005d122efd8ab7c44bd315e15ea0891cdce75b49e1f8751e752624564b22",
+    "gpu_bam": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.bam",
+    "star_bam": "<DATA_ROOT>/AIOS_DATA/portfolio/datasets/accuracy_public_20261222/encode_hg19/ENCFF796MMH.bam"
+  },
+  "mapped_proper": {
+    "gpu_flagstat": {
+      "total": 24547398,
+      "primary": 20623674,
+      "mapped": 20623674,
+      "mapped_pct": 84.02,
+      "paired_in_sequencing": 24547398,
+      "read1": 12273699,
+      "read2": 12273699,
+      "properly_paired": 17915892,
+      "properly_paired_pct": 72.98,
+      "both_mapped": 20285634,
+      "singletons": 338040,
+      "diff_chr": 1418271
+    },
+    "star_flagstat": {
+      "total": 25899296,
+      "primary": 18162400,
+      "mapped": 19514298,
+      "mapped_pct": 75.35,
+      "paired_in_sequencing": 24547398,
+      "read1": 12273699,
+      "read2": 12273699,
+      "properly_paired": 18162400,
+      "properly_paired_pct": 73.99,
+      "both_mapped": 18162400,
+      "singletons": 0,
+      "diff_chr": 0
+    },
+    "gpu_mapped_rate_pct": null,
+    "star_mapped_rate_pct": null,
+    "gpu_proper_pair_rate_of_primary_pct": 86.8705158935309,
+    "star_proper_pair_rate_of_primary_pct": 100.0,
+    "gpu_proper_pair_rate_of_mapped_pct": null,
+    "star_proper_pair_rate_of_mapped_pct": null
+  },
+  "strandedness": {
+    "gpu": {
+      "read1_same_fraction": 0.005854,
+      "read2_same_fraction": 0.993034,
+      "read1_assigned_with_gene_strand": 6002156,
+      "read2_assigned_with_gene_strand": 5911153,
+      "inferred": "reverse",
+      "metadata": "reverse",
+      "matches_metadata": true,
+      "note": "reverse-stranded expectation: R1 antisense (same ~0.0), R2 sense (same ~1.0)"
+    },
+    "star_bam_via_c3c": {
+      "read1_same_fraction": 0.005637,
+      "read2_same_fraction": 0.994127,
+      "read1_assigned_with_gene_strand": 5959454,
+      "read2_assigned_with_gene_strand": 5950516,
+      "inferred": "reverse",
+      "metadata": "reverse",
+      "matches_metadata": true,
+      "note": "reverse-stranded expectation: R1 antisense (same ~0.0), R2 sense (same ~1.0)"
+    },
+    "metadata": "ENCODE ENCSR000AFM library strategy: reverse stranded (metadata from ENCODE record)"
+  },
+  "junction": {
+    "thresholds": {
+      "support_ge1": {
+        "support_threshold": 1,
+        "gpu_n": 118713,
+        "star_n": 112473,
+        "tp": 101717,
+        "gpu_only_fp": 16996,
+        "star_only_fn": 10756,
+        "precision": 0.8568311810837903,
+        "recall": 0.9043681594693838,
+        "f1": 0.8799581289524453,
+        "coordinate_only": {
+          "gpu_unique_coords": 118712,
+          "star_unique_coords": 112305,
+          "tp": 101764,
+          "precision": 0.8572343149807938,
+          "recall": 0.9061395307421753,
+          "f1": 0.8810087569313082
+        },
+        "support_weighted": {
+          "gpu_support_total": 4810387,
+          "star_support_total": 5210701,
+          "tp_gpu_support": 4639978,
+          "tp_star_support": 5106041,
+          "gpu_support_precision": 0.9645747836920397,
+          "star_support_recall": 0.9799144107481892
+        },
+        "class_gpu": {
+          "counts": {
+            "annotated": 101987,
+            "known_but_unannotated": 5809,
+            "unannotated": 10917
+          },
+          "fractions": {
+            "annotated": 0.859105573947251,
+            "known_but_unannotated": 0.04893314127349153,
+            "unannotated": 0.09196128477925754
+          },
+          "support_sum": {
+            "annotated": 4639904,
+            "known_but_unannotated": 33700,
+            "unannotated": 136783
+          },
+          "support_fractions": {
+            "annotated": 0.9645594003143614,
+            "known_but_unannotated": 0.007005673348111077,
+            "unannotated": 0.028434926337527523
+          }
+        },
+        "class_star": {
+          "counts": {
+            "annotated": 106203,
+            "known_but_unannotated": 4978,
+            "unannotated": 1292
+          },
+          "fractions": {
+            "annotated": 0.9442532874556561,
+            "known_but_unannotated": 0.044259511171570065,
+            "unannotated": 0.01148720137277391
+          },
+          "support_sum": {
+            "annotated": 5172409,
+            "known_but_unannotated": 28989,
+            "unannotated": 9303
+          },
+          "support_fractions": {
+            "annotated": 0.9926512766708356,
+            "known_but_unannotated": 0.005563358941532051,
+            "unannotated": 0.0017853643876322974
+          }
+        },
+        "class_agreement_shared_strand": 1.0,
+        "class_agreement_shared_coord": 0.9987520144648402,
+        "stratified_by_class": {
+          "annotated": {
+            "gpu_n": 101987,
+            "star_n": 106203,
+            "tp": 99363,
+            "recall_vs_star_same_class": 0.9355950396881444,
+            "precision_from_gpu_same_class": 0.9742712306470432
+          },
+          "known_but_unannotated": {
+            "gpu_n": 5809,
+            "star_n": 4978,
+            "tp": 1927,
+            "recall_vs_star_same_class": 0.3871032543190036,
+            "precision_from_gpu_same_class": 0.3317266310896884
+          },
+          "unannotated": {
+            "gpu_n": 10917,
+            "star_n": 1292,
+            "tp": 427,
+            "recall_vs_star_same_class": 0.3304953560371517,
+            "precision_from_gpu_same_class": 0.039113309517266645
+          }
+        }
+      },
+      "support_ge3": {
+        "support_threshold": 3,
+        "gpu_n": 86006,
+        "star_n": 87848,
+        "tp": 79175,
+        "gpu_only_fp": 6831,
+        "star_only_fn": 8673,
+        "precision": 0.9205753086993931,
+        "recall": 0.9012726527638648,
+        "f1": 0.9108217239752895,
+        "coordinate_only": {
+          "gpu_unique_coords": 86005,
+          "star_unique_coords": 87768,
+          "tp": 79208,
+          "precision": 0.9209697110633103,
+          "recall": 0.9024701485735119,
+          "f1": 0.9116260869064814
+        },
+        "support_weighted": {
+          "gpu_support_total": 4766819,
+          "star_support_total": 5176371,
+          "tp_gpu_support": 4601919,
+          "tp_star_support": 5011494,
+          "gpu_support_precision": 0.9654066999397292,
+          "star_support_recall": 0.9681481485774494
+        },
+        "class_gpu": {
+          "counts": {
+            "annotated": 79949,
+            "known_but_unannotated": 2313,
+            "unannotated": 3744
+          },
+          "fractions": {
+            "annotated": 0.9295746808362207,
+            "known_but_unannotated": 0.026893472548426854,
+            "unannotated": 0.043531846615352414
+          },
+          "support_sum": {
+            "annotated": 4609100,
+            "known_but_unannotated": 29439,
+            "unannotated": 128280
+          },
+          "support_fractions": {
+            "annotated": 0.9669131552928694,
+            "known_but_unannotated": 0.00617581661900735,
+            "unannotated": 0.02691102808812334
+          }
+        },
+        "class_star": {
+          "counts": {
+            "annotated": 84337,
+            "known_but_unannotated": 2781,
+            "unannotated": 730
+          },
+          "fractions": {
+            "annotated": 0.9600332392313997,
+            "known_but_unannotated": 0.03165695291867772,
+            "unannotated": 0.008309807849922593
+          },
+          "support_sum": {
+            "annotated": 5141751,
+            "known_but_unannotated": 26045,
+            "unannotated": 8575
+          },
+          "support_fractions": {
+            "annotated": 0.9933119167849445,
+            "known_but_unannotated": 0.005031517254076263,
+            "unannotated": 0.0016565659609792266
+          }
+        },
+        "class_agreement_shared_strand": 1.0,
+        "class_agreement_shared_coord": 0.9992551257448743,
+        "stratified_by_class": {
+          "annotated": {
+            "gpu_n": 79949,
+            "star_n": 84337,
+            "tp": 77837,
+            "recall_vs_star_same_class": 0.9229282521313302,
+            "precision_from_gpu_same_class": 0.9735831592640308
+          },
+          "known_but_unannotated": {
+            "gpu_n": 2313,
+            "star_n": 2781,
+            "tp": 1088,
+            "recall_vs_star_same_class": 0.3912261776339446,
+            "precision_from_gpu_same_class": 0.47038478166882836
+          },
+          "unannotated": {
+            "gpu_n": 3744,
+            "star_n": 730,
+            "tp": 250,
+            "recall_vs_star_same_class": 0.3424657534246575,
+            "precision_from_gpu_same_class": 0.06677350427350427
+          }
+        }
+      },
+      "support_ge5": {
+        "support_threshold": 5,
+        "gpu_n": 71727,
+        "star_n": 74254,
+        "tp": 66548,
+        "gpu_only_fp": 5179,
+        "star_only_fn": 7706,
+        "precision": 0.9277956696920268,
+        "recall": 0.8962210789991112,
+        "f1": 0.9117350888129278,
+        "coordinate_only": {
+          "gpu_unique_coords": 71726,
+          "star_unique_coords": 74196,
+          "tp": 66577,
+          "precision": 0.92821292139531,
+          "recall": 0.8973125235861772,
+          "f1": 0.9125011992708434
+        },
+        "support_weighted": {
+          "gpu_support_total": 4717624,
+          "star_support_total": 5129519,
+          "tp_gpu_support": 4553387,
+          "tp_star_support": 4936260,
+          "gpu_support_precision": 0.9651865006621978,
+          "star_support_recall": 0.9623241477417278
+        },
+        "class_gpu": {
+          "counts": {
+            "annotated": 67566,
+            "known_but_unannotated": 1564,
+            "unannotated": 2597
+          },
+          "fractions": {
+            "annotated": 0.9419883725793634,
+            "known_but_unannotated": 0.02180489913142889,
+            "unannotated": 0.03620672828920769
+          },
+          "support_sum": {
+            "annotated": 4566361,
+            "known_but_unannotated": 26871,
+            "unannotated": 124392
+          },
+          "support_fractions": {
+            "annotated": 0.9679366138547709,
+            "known_but_unannotated": 0.005695875720489806,
+            "unannotated": 0.026367510424739234
+          }
+        },
+        "class_star": {
+          "counts": {
+            "annotated": 71923,
+            "known_but_unannotated": 1831,
+            "unannotated": 500
+          },
+          "fractions": {
+            "annotated": 0.9686077517709484,
+            "known_but_unannotated": 0.02465860425027608,
+            "unannotated": 0.006733643978775554
+          },
+          "support_sum": {
+            "annotated": 5098948,
+            "known_but_unannotated": 22794,
+            "unannotated": 7777
+          },
+          "support_fractions": {
+            "annotated": 0.9940401819351873,
+            "known_but_unannotated": 0.004443691504018213,
+            "unannotated": 0.0015161265607944916
+          }
+        },
+        "class_agreement_shared_strand": 1.0,
+        "class_agreement_shared_coord": 0.9993090707000917,
+        "stratified_by_class": {
+          "annotated": {
+            "gpu_n": 67566,
+            "star_n": 71923,
+            "tp": 65645,
+            "recall_vs_star_same_class": 0.9127122061093114,
+            "precision_from_gpu_same_class": 0.9715685403901371
+          },
+          "known_but_unannotated": {
+            "gpu_n": 1564,
+            "star_n": 1831,
+            "tp": 745,
+            "recall_vs_star_same_class": 0.4068814855270344,
+            "precision_from_gpu_same_class": 0.47634271099744246
+          },
+          "unannotated": {
+            "gpu_n": 2597,
+            "star_n": 500,
+            "tp": 158,
+            "recall_vs_star_same_class": 0.316,
+            "precision_from_gpu_same_class": 0.06083943011166731
+          }
+        }
+      },
+      "support_ge10": {
+        "support_threshold": 10,
+        "gpu_n": 51016,
+        "star_n": 53520,
+        "tp": 47523,
+        "gpu_only_fp": 3493,
+        "star_only_fn": 5997,
+        "precision": 0.9315312843029637,
+        "recall": 0.8879484304932735,
+        "f1": 0.909217877094972,
+        "coordinate_only": {
+          "gpu_unique_coords": 51015,
+          "star_unique_coords": 53498,
+          "tp": 47536,
+          "precision": 0.9318043712633539,
+          "recall": 0.8885565815544506,
+          "f1": 0.9096667400227721
+        },
+        "support_weighted": {
+          "gpu_support_total": 4577661,
+          "star_support_total": 4989329,
+          "tp_gpu_support": 4415935,
+          "tp_star_support": 4744565,
+          "gpu_support_precision": 0.9646706036117572,
+          "star_support_recall": 0.9509425014866728
+        },
+        "class_gpu": {
+          "counts": {
+            "annotated": 48682,
+            "known_but_unannotated": 855,
+            "unannotated": 1479
+          },
+          "fractions": {
+            "annotated": 0.9542496471695154,
+            "known_but_unannotated": 0.01675944801630861,
+            "unannotated": 0.028990904814175943
+          },
+          "support_sum": {
+            "annotated": 4438502,
+            "known_but_unannotated": 22158,
+            "unannotated": 117001
+          },
+          "support_fractions": {
+            "annotated": 0.9696004138357995,
+            "known_but_unannotated": 0.00484046328463379,
+            "unannotated": 0.02555912287956666
+          }
+        },
+        "class_star": {
+          "counts": {
+            "annotated": 52411,
+            "known_but_unannotated": 872,
+            "unannotated": 237
+          },
+          "fractions": {
+            "annotated": 0.979278774289985,
+            "known_but_unannotated": 0.016292974588938716,
+            "unannotated": 0.0044282511210762335
+          },
+          "support_sum": {
+            "annotated": 4966916,
+            "known_but_unannotated": 16394,
+            "unannotated": 6019
+          },
+          "support_fractions": {
+            "annotated": 0.9955078127740223,
+            "known_but_unannotated": 0.0032858125812108203,
+            "unannotated": 0.0012063746447668615
+          }
+        },
+        "class_agreement_shared_strand": 1.0,
+        "class_agreement_shared_coord": 0.9996213396162908,
+        "stratified_by_class": {
+          "annotated": {
+            "gpu_n": 48682,
+            "star_n": 52411,
+            "tp": 47056,
+            "recall_vs_star_same_class": 0.8978267920856309,
+            "precision_from_gpu_same_class": 0.9665995645207675
+          },
+          "known_but_unannotated": {
+            "gpu_n": 855,
+            "star_n": 872,
+            "tp": 383,
+            "recall_vs_star_same_class": 0.43922018348623854,
+            "precision_from_gpu_same_class": 0.447953216374269
+          },
+          "unannotated": {
+            "gpu_n": 1479,
+            "star_n": 237,
+            "tp": 84,
+            "recall_vs_star_same_class": 0.35443037974683544,
+            "precision_from_gpu_same_class": 0.056795131845841784
+          }
+        }
+      },
+      "support_ge20": {
+        "support_threshold": 20,
+        "gpu_n": 30247,
+        "star_n": 32377,
+        "tp": 28197,
+        "gpu_only_fp": 2050,
+        "star_only_fn": 4180,
+        "precision": 0.93222468343968,
+        "recall": 0.8708960064243135,
+        "f1": 0.9005173735309147,
+        "coordinate_only": {
+          "gpu_unique_coords": 30246,
+          "star_unique_coords": 32369,
+          "tp": 28203,
+          "precision": 0.9324538781987701,
+          "recall": 0.871296610954926,
+          "f1": 0.9008384572386808
+        },
+        "support_weighted": {
+          "gpu_support_total": 4289667,
+          "star_support_total": 4695764,
+          "tp_gpu_support": 4137260,
+          "tp_star_support": 4424683,
+          "gpu_support_precision": 0.9644711349389125,
+          "star_support_recall": 0.9422711618386274
+        },
+        "class_gpu": {
+          "counts": {
+            "annotated": 29219,
+            "known_but_unannotated": 300,
+            "unannotated": 728
+          },
+          "fractions": {
+            "annotated": 0.9660131583297518,
+            "known_but_unannotated": 0.009918339008827323,
+            "unannotated": 0.02406850266142097
+          },
+          "support_sum": {
+            "annotated": 4168323,
+            "known_but_unannotated": 14576,
+            "unannotated": 106768
+          },
+          "support_fractions": {
+            "annotated": 0.9717124895708688,
+            "known_but_unannotated": 0.0033979327532883087,
+            "unannotated": 0.024889577675842902
+          }
+        },
+        "class_star": {
+          "counts": {
+            "annotated": 32028,
+            "known_but_unannotated": 264,
+            "unannotated": 85
+          },
+          "fractions": {
+            "annotated": 0.9892207431201161,
+            "known_but_unannotated": 0.008153936436359144,
+            "unannotated": 0.0026253204435247243
+          },
+          "support_sum": {
+            "annotated": 4683560,
+            "known_but_unannotated": 8228,
+            "unannotated": 3976
+          },
+          "support_fractions": {
+            "annotated": 0.9974010618932297,
+            "known_but_unannotated": 0.0017522175305232546,
+            "unannotated": 0.0008467205762470176
+          }
+        },
+        "class_agreement_shared_strand": 1.0,
+        "class_agreement_shared_coord": 0.9997163422330958,
+        "stratified_by_class": {
+          "annotated": {
+            "gpu_n": 29219,
+            "star_n": 32028,
+            "tp": 28050,
+            "recall_vs_star_same_class": 0.8757961783439491,
+            "precision_from_gpu_same_class": 0.9599917861665355
+          },
+          "known_but_unannotated": {
+            "gpu_n": 300,
+            "star_n": 264,
+            "tp": 113,
+            "recall_vs_star_same_class": 0.42803030303030304,
+            "precision_from_gpu_same_class": 0.37666666666666665
+          },
+          "unannotated": {
+            "gpu_n": 728,
+            "star_n": 85,
+            "tp": 34,
+            "recall_vs_star_same_class": 0.4,
+            "precision_from_gpu_same_class": 0.046703296703296704
+          }
+        }
+      }
+    },
+    "gpu_class_counts_all": {
+      "counts": {
+        "annotated": 101987,
+        "known_but_unannotated": 5809,
+        "unannotated": 10917
+      },
+      "fractions": {
+        "annotated": 0.859105573947251,
+        "known_but_unannotated": 0.04893314127349153,
+        "unannotated": 0.09196128477925754
+      },
+      "support_sum": {
+        "annotated": 4639904,
+        "known_but_unannotated": 33700,
+        "unannotated": 136783
+      },
+      "support_fractions": {
+        "annotated": 0.9645594003143614,
+        "known_but_unannotated": 0.007005673348111077,
+        "unannotated": 0.028434926337527523
+      }
+    },
+    "star_class_counts_all": {
+      "counts": {
+        "annotated": 106203,
+        "known_but_unannotated": 4978,
+        "unannotated": 1292
+      },
+      "fractions": {
+        "annotated": 0.9442532874556561,
+        "known_but_unannotated": 0.044259511171570065,
+        "unannotated": 0.01148720137277391
+      },
+      "support_sum": {
+        "annotated": 5172409,
+        "known_but_unannotated": 28989,
+        "unannotated": 9303
+      },
+      "support_fractions": {
+        "annotated": 0.9926512766708356,
+        "known_but_unannotated": 0.005563358941532051,
+        "unannotated": 0.0017853643876322974
+      }
+    }
+  },
+  "gene_quant": {
+    "gpu_total_assigned_reads": 11913309,
+    "star_total_assigned_reads": 11909970,
+    "total_ratio_gpu_over_star": 1.000280353351016,
+    "gpu_detected_genes_gt0": 22695,
+    "star_detected_genes_gt0": 19784,
+    "shared_gene_ids": 57820,
+    "log2_raw_all": {
+      "n": 57820,
+      "pearson_log2": 0.952790781438526,
+      "spearman": 0.9261102861606846
+    },
+    "log2_raw_both_ge1": {
+      "n": 19586,
+      "pearson_log2": 0.9568635826760106,
+      "spearman": 0.9594668699450817
+    },
+    "n_both_ge1": 19586,
+    "log2_raw_both_ge10": {
+      "n": 15355,
+      "pearson_log2": 0.9683954356169394,
+      "spearman": 0.9694020488063458
+    },
+    "n_both_ge10": 15355,
+    "log2_cpm_all": {
+      "n": 57820,
+      "pearson_log2": 0.9635386621236041,
+      "spearman": 0.9261102861606846
+    },
+    "log2_cpm_both_ge10": {
+      "n": 15355,
+      "pearson_log2": 0.9695397373715292,
+      "spearman": 0.9694020488063458
+    },
+    "log2fc_raw_both_ge10": {
+      "mean": 0.022025196369820327,
+      "median": 0.0,
+      "sd": 0.5272674086064932,
+      "mad": 0.01803392283026284,
+      "frac_abs_gt_0.5": 0.0696841419732986,
+      "frac_abs_gt_1": 0.034646694887658744,
+      "frac_abs_gt_2": 0.015239335721263432,
+      "p05": -0.3612584137734206,
+      "p95": 0.27563444261342784
+    },
+    "log2fc_cpm_both_ge10": {
+      "mean": 0.016666668530607918,
+      "median": -0.0002947065216212241,
+      "sd": 0.46772691767243824,
+      "mad": 0.01703561139733023,
+      "frac_abs_gt_0.5": 0.06089221751872354,
+      "frac_abs_gt_1": 0.02937154021491371,
+      "frac_abs_gt_2": 0.012438944969065452,
+      "p05": -0.32062310655078,
+      "p95": 0.23329924566797744
+    },
+    "log2fc_cpm_both_ge50": {
+      "mean": -0.013032347112931733,
+      "median": -0.00035804948239048784,
+      "sd": 0.35258332085496547,
+      "mad": 0.01839708783304328,
+      "frac_abs_gt_0.5": 0.04663120567375886,
+      "frac_abs_gt_1": 0.01923758865248227,
+      "frac_abs_gt_2": 0.00673758865248227,
+      "p05": -0.31215104807501054,
+      "p95": 0.14212486516302028
+    }
+  },
+  "isoform_quant": {
+    "shared_transcripts": 196520,
+    "gpu_transcripts": 196520,
+    "star_transcripts": 196520,
+    "gpu_detected_gt0": 65249,
+    "star_detected_gt0": 61550,
+    "gpu_total_float": 11913308.99827,
+    "star_total_float": 11909969.987461999,
+    "total_ratio_gpu_over_star": 1.0002803542587861,
+    "log2_all": {
+      "n": 196520,
+      "pearson_log2": 0.9451830448659332,
+      "spearman": 0.9094290474617246
+    },
+    "log2_both_ge1": {
+      "n": 47857,
+      "pearson_log2": 0.9509007970262139,
+      "spearman": 0.9432279763958724
+    },
+    "n_both_ge1": 47857,
+    "log2_both_ge10": {
+      "n": 28657,
+      "pearson_log2": 0.9587065696454189,
+      "spearman": 0.9533443304575258
+    },
+    "n_both_ge10": 28657,
+    "log2fc_both_ge10": {
+      "median": 0.0,
+      "mean": 0.013763863169623709,
+      "sd": 0.5650234484034184,
+      "frac_abs_gt_1": 0.051750008723872004
+    }
+  },
+  "run_evidence": {
+    "align_run_stats": {
+      "pairs": 12273699,
+      "reads": 24547398,
+      "mapped_reads": 20623674,
+      "mapped_read_rate": 0.8402,
+      "mapped_pairs": 10480857,
+      "mapped_pair_rate": 0.8539,
+      "spliced_reads": 4028437,
+      "unique_junctions_observed": 118713,
+      "total_wall_s": 7988.446,
+      "align_tctl_max_c": 56.9,
+      "align_tctl_min_c": 45.8,
+      "max_rss_mib": 8560
+    },
+    "qc_stage_record": {
+      "stage": "qc",
+      "ok": true,
+      "wall_s": 7.798,
+      "log": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/logs/qc.log",
+      "hw_csv": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/logs/qc_hw.csv",
+      "hw": {
+        "peak_tctl_c": 60.6,
+        "peak_edge_c": 60.0,
+        "cpu_pct_max": 9.5,
+        "gpu_use_pct_max": 94.0,
+        "gpu_vram_used_gb_max": 4.98,
+        "gpu_sclk_mhz_max": 2019.0,
+        "gpu_power_w_max": 43.9,
+        "mem_used_gb_max": 16.07,
+        "flags": "{'ok': 12}",
+        "rows": 12
+      }
+    },
+    "align_stage_record": {
+      "stage": "align",
+      "ok": true,
+      "wall_s": 7989.79,
+      "log": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/logs/align.log",
+      "hw_csv": "<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/logs/align_hw.csv",
+      "hw": {
+        "peak_tctl_c": 59.0,
+        "peak_edge_c": 56.0,
+        "cpu_pct_max": 34.9,
+        "gpu_use_pct_max": 60.0,
+        "gpu_vram_used_gb_max": 6.47,
+        "gpu_sclk_mhz_max": 2392.0,
+        "gpu_power_w_max": 36.5,
+        "mem_used_gb_max": 17.75,
+        "flags": "{'ok': 13703}",
+        "rows": 13703
+      }
+    },
+    "recode_r1_hw": {
+      "tctl_c": {
+        "n": 570,
+        "max": 62.5,
+        "avg": 56.63070175438597
+      },
+      "gpu_use_pct": {
+        "n": 570,
+        "max": 100.0,
+        "avg": 41.85614035087719
+      },
+      "gpu_power_w": {
+        "n": 570,
+        "max": 45.0,
+        "avg": 27.449122807017545
+      },
+      "gpu_vram_used_gb": {
+        "n": 570,
+        "max": 5.18,
+        "avg": 4.937736842105264
+      },
+      "cpu_pct": {
+        "n": 570,
+        "max": 15.5,
+        "avg": 8.26859649122807
+      },
+      "rows": 570
+    },
+    "recode_r2_hw": {
+      "tctl_c": {
+        "n": 587,
+        "max": 60.2,
+        "avg": 55.495570698466786
+      },
+      "gpu_use_pct": {
+        "n": 587,
+        "max": 78.0,
+        "avg": 39.05962521294719
+      },
+      "gpu_power_w": {
+        "n": 587,
+        "max": 44.6,
+        "avg": 25.53901192504259
+      },
+      "gpu_vram_used_gb": {
+        "n": 587,
+        "max": 5.11,
+        "avg": 4.937291311754685
+      },
+      "cpu_pct": {
+        "n": 587,
+        "max": 14.1,
+        "avg": 6.901192504258944
+      },
+      "rows": 587
+    },
+    "align_hw": {
+      "tctl_c": {
+        "n": 13703,
+        "max": 59.0,
+        "avg": 50.68578413486098
+      },
+      "gpu_use_pct": {
+        "n": 13703,
+        "max": 60.0,
+        "avg": 11.027001386557687
+      },
+      "gpu_power_w": {
+        "n": 13703,
+        "max": 36.5,
+        "avg": 16.737283806465737
+      },
+      "gpu_vram_used_gb": {
+        "n": 13703,
+        "max": 6.47,
+        "avg": 4.949025760782311
+      },
+      "cpu_pct": {
+        "n": 13703,
+        "max": 34.9,
+        "avg": 5.045778296723346
+      },
+      "rows": 13703
+    },
+    "qc_hw": {
+      "tctl_c": {
+        "n": 12,
+        "max": 60.6,
+        "avg": 59.55833333333334
+      },
+      "gpu_use_pct": {
+        "n": 12,
+        "max": 94.0,
+        "avg": 56.25
+      },
+      "gpu_power_w": {
+        "n": 12,
+        "max": 43.9,
+        "avg": 33.041666666666664
+      },
+      "gpu_vram_used_gb": {
+        "n": 12,
+        "max": 4.98,
+        "avg": 4.925
+      },
+      "cpu_pct": {
+        "n": 12,
+        "max": 9.5,
+        "avg": 8.083333333333334
+      },
+      "rows": 12
+    },
+    "c2_hw": {
+      "tctl_c": {
+        "n": 12,
+        "max": 54.0,
+        "avg": 51.791666666666664
+      },
+      "gpu_use_pct": {
+        "n": 12,
+        "max": 60.0,
+        "avg": 20.0
+      },
+      "gpu_power_w": {
+        "n": 12,
+        "max": 29.1,
+        "avg": 21.541666666666668
+      },
+      "gpu_vram_used_gb": {
+        "n": 12,
+        "max": 4.98,
+        "avg": 4.9525
+      },
+      "cpu_pct": {
+        "n": 12,
+        "max": 8.8,
+        "avg": 7.658333333333334
+      },
+      "rows": 12
+    },
+    "c3c_hw": {
+      "tctl_c": {
+        "n": 12,
+        "max": 52.0,
+        "avg": 51.21666666666667
+      },
+      "gpu_use_pct": {
+        "n": 12,
+        "max": 90.0,
+        "avg": 27.416666666666668
+      },
+      "gpu_power_w": {
+        "n": 12,
+        "max": 43.1,
+        "avg": 24.825
+      },
+      "gpu_vram_used_gb": {
+        "n": 12,
+        "max": 4.91,
+        "avg": 4.91
+      },
+      "cpu_pct": {
+        "n": 12,
+        "max": 14.2,
+        "avg": 7.683333333333334
+      },
+      "rows": 12
+    },
+    "c4d_hw": {
+      "tctl_c": {
+        "n": 36,
+        "max": 57.5,
+        "avg": 54.21666666666667
+      },
+      "gpu_use_pct": {
+        "n": 36,
+        "max": 94.0,
+        "avg": 41.583333333333336
+      },
+      "gpu_power_w": {
+        "n": 36,
+        "max": 44.1,
+        "avg": 27.566666666666666
+      },
+      "gpu_vram_used_gb": {
+        "n": 36,
+        "max": 4.93,
+        "avg": 4.904166666666667
+      },
+      "cpu_pct": {
+        "n": 36,
+        "max": 18.4,
+        "avg": 8.627777777777778
+      },
+      "rows": 36
+    },
+    "star_extract_hw": {
+      "tctl_c": {
+        "n": 12,
+        "max": 54.0,
+        "avg": 52.34166666666667
+      },
+      "gpu_use_pct": {
+        "n": 12,
+        "max": 42.0,
+        "avg": 14.083333333333334
+      },
+      "gpu_power_w": {
+        "n": 12,
+        "max": 32.4,
+        "avg": 21.40833333333333
+      },
+      "gpu_vram_used_gb": {
+        "n": 12,
+        "max": 4.96,
+        "avg": 4.918333333333334
+      },
+      "cpu_pct": {
+        "n": 12,
+        "max": 10.7,
+        "avg": 7.766666666666667
+      },
+      "rows": 12
+    },
+    "star_c3c_hw": {
+      "tctl_c": {
+        "n": 167,
+        "max": 53.1,
+        "avg": 48.709580838323355
+      },
+      "gpu_use_pct": {
+        "n": 167,
+        "max": 78.0,
+        "avg": 5.317365269461078
+      },
+      "gpu_power_w": {
+        "n": 167,
+        "max": 40.1,
+        "avg": 15.77065868263473
+      },
+      "gpu_vram_used_gb": {
+        "n": 167,
+        "max": 4.93,
+        "avg": 4.910479041916168
+      },
+      "cpu_pct": {
+        "n": 167,
+        "max": 12.4,
+        "avg": 5.183233532934132
+      },
+      "rows": 167
+    },
+    "star_c4d_hw": {
+      "tctl_c": {
+        "n": 30,
+        "max": 58.5,
+        "avg": 55.733333333333334
+      },
+      "gpu_use_pct": {
+        "n": 30,
+        "max": 98.0,
+        "avg": 47.4
+      },
+      "gpu_power_w": {
+        "n": 30,
+        "max": 44.9,
+        "avg": 29.07
+      },
+      "gpu_vram_used_gb": {
+        "n": 30,
+        "max": 4.93,
+        "avg": 4.903333333333334
+      },
+      "cpu_pct": {
+        "n": 30,
+        "max": 12.4,
+        "avg": 8.16
+      },
+      "rows": 30
+    },
+    "bam_sort_hw": {
+      "tctl_c": {
+        "n": 276,
+        "max": 55.5,
+        "avg": 52.994202898550725
+      },
+      "gpu_use_pct": {
+        "n": 276,
+        "max": 5.0,
+        "avg": 3.380434782608696
+      },
+      "gpu_power_w": {
+        "n": 276,
+        "max": 20.2,
+        "avg": 17.952536231884057
+      },
+      "gpu_vram_used_gb": {
+        "n": 276,
+        "max": 4.93,
+        "avg": 4.91018115942029
+      },
+      "cpu_pct": {
+        "n": 276,
+        "max": 16.7,
+        "avg": 7.519565217391305
+      },
+      "rows": 276
+    },
+    "c3c_summary": {
+      "gpu": {
+        "device": "cuda:0",
+        "gpu_name": "AMD Radeon 8060S Graphics",
+        "total_vram_gb": 85.899,
+        "torch_version": "2.15.0",
+        "hip_version": "7.17.0",
+        "cuda_available": true,
+        "device_count": 1,
+        "peak_vram_gb": 2.5765,
+        "gpu_ms": 3896.318,
+        "gpu_s": 3.8963,
+        "wall_s": 7.833,
+        "gpu_inflate_ms": 2178.028,
+        "gpu_inflate_wall_s": 5.387
+      },
+      "performance": null,
+      "thermal": null,
+      "wall_s": null
+    },
+    "c2_summary": {
+      "gpu": {
+        "device": "cuda:0",
+        "gpu_name": "AMD Radeon 8060S Graphics",
+        "total_vram_gb": 85.899,
+        "torch_version": "2.15.0",
+        "hip_version": "7.17.0",
+        "cuda_available": true,
+        "device_count": 1,
+        "peak_vram_gb": 0.0287,
+        "gpu_ms": 1120.129,
+        "gpu_s": 1.1201,
+        "wall_s": 4.259,
+        "sort_coordinate_order_ok": true,
+        "sort_strand_order_ok": true,
+        "sort_rule": "SAM @SQ chromosome order, start asc, end asc, strand '+' before '-'",
+        "gpu_junction_fingerprint_mod": 2147483647,
+        "gpu_junction_fingerprint_sum_mod": 329075464,
+        "fingerprint_note": "GPU 31-bit polynomial hash of (chrom,start,end,strand); file SHA-256 is via GPU gpugzip"
+      },
+      "performance": null,
+      "thermal": null,
+      "wall_s": null
+    },
+    "c4d_summary": {
+      "gpu": null,
+      "performance": {
+        "total_wall_s": 26.21,
+        "gpu_ms": 7917.258,
+        "peak_vram_gb": 12.3956
+      },
+      "thermal": null,
+      "wall_s": null
+    },
+    "star_gene_summary": {
+      "gpu": {
+        "device": "cuda:0",
+        "gpu_name": "AMD Radeon 8060S Graphics",
+        "total_vram_gb": 85.899,
+        "torch_version": "2.15.0",
+        "hip_version": "7.17.0",
+        "cuda_available": true,
+        "device_count": 1,
+        "peak_vram_gb": 2.3335,
+        "gpu_ms": 3728.527,
+        "gpu_s": 3.7285,
+        "wall_s": 139.399,
+        "gpu_inflate_ms": 2735.769,
+        "gpu_inflate_wall_s": 4.123
+      },
+      "performance": null,
+      "thermal": null,
+      "wall_s": null
+    },
+    "star_isoform_summary": {
+      "gpu": null,
+      "performance": {
+        "total_wall_s": 21.544,
+        "gpu_ms": 7387.264,
+        "peak_vram_gb": 12.6118
+      },
+      "thermal": null,
+      "wall_s": null
+    }
+  }
+}

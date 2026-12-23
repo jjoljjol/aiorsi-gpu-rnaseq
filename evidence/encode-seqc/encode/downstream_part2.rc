@@ -1,0 +1,8 @@
+junction_c2 rc=0 2026-12-23 03:04:41
+star_extract rc=1 2026-12-23 03:04:49
+star_junction_c2 rc=0 2026-12-23 03:04:56
+isoform_c4d rc=0 2026-12-23 03:05:25
+star_c4d rc=0 2026-12-23 03:05:49
+compare2 rc=0 2026-12-23 03:06:02
+star_extract rc=1
+star_extract rc=0

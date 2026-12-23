@@ -1,8 +1,8 @@
 eedc7ba48e70c27ba10f71667267660ad3c845a0fd23fea551fa30ea19274154  ./.gitignore
-692569f91defff69f32d5197a2eb9bb94cfffca045da511bc9ac8519740fedb7  ./CITATION.cff
+5942daebe361c64371f28baf938a4eb30af1856536f1055bc29a05294623a45a  ./CITATION.cff
 c7b8209c4ca51d94b8f7246cbdca9b15a663ead64124a1a428b378b8b3f3b060  ./LICENSE
 d53a0dbdebbd88a0a19ae4282009e2c2d44d172f8100fec8595857806a9fc788  ./LICENSE-DOCS
-46c7e9a838ce1c6988313ec07b31f9f8516779de27cd36482904db2f1dcdccb8  ./README.md
+2b4a5ced753f82a418c5495d84614722fe0550e77b1cd0ec3c1753d7887ce67d  ./README.md
 101b252ffa074b4a35a90aec235673ee05d9b6862a361a7c1a04e1d8f211a8c7  ./evidence/deg-repro/README.md
 f2a2782faa955281e3a17863412c9580f006e34157efe82900a705f34765be47  ./evidence/deg-repro/commands.txt
 f14c652276d2996ba6ab97b3ec7e5217bf2c418c8c4ad453615a4d61d6d91ff2  ./evidence/deg-repro/report.json
@@ -93,9 +93,9 @@ b6709a1c262609375ca364827b3e4cafa85b4c1b1dc9633f7c24c08e5e33a5c0  ./evidence/enc
 3637863b0b6e41033f5929b291dfd39960600635e5eb154c6a56fa1cda441dee  ./evidence/encode-seqc/seqc_site_support/site_support_concordance.tsv
 ca25634dfb077545e02c8a3bc59d5a3b08c9b5530904c18fedf55cc2c4823461  ./preprint/figures/mapping-methods.png
 eb16af66e03961a13e96bf3fb851e6b94242fa894532732fe3a5f72b3eaab3d6  ./preprint/gpu-rnaseq-preprint-v2.md
-efd9d38bc454e98810e34d5a5912568e5e305c6a1b4459d29b4d6a6cbe484fe5  ./preprint/gpu-rnaseq-preprint-v3.md
-e369a125a0b9dc5051aa59fee2d29ff7c98ce8e22a2bc70fd9db4ddc65da08ff  ./preprint/references.md
-516fd14b271ca42e87f147f03c432549b5e3c74162c9a058b26632b39c7289fa  ./review/external-review-answers-20261223.md
+da16d71624f474a18ff4224c6ba0861e60b048bf890a60159327a3edf8326fd3  ./preprint/gpu-rnaseq-preprint-v3.md
+9233ed562c29205dcde439baf97e7ab00a104b69f7b7a88ca13f751bed51395f  ./preprint/references.md
+1ef96b7fa43714202718fb2076d6ff91d94a102620dcda2bac915aa14b693261  ./review/external-review-answers-20261223.md
 360a9fb01d69391e7cc8043096041c2a55f48111480496c52fe55f3f97071ea5  ./scripts/bam_parse_c3b.cpp
 ed067581e6d52c8e397fd08c4d4111b58497ec4804397020a01a5eecd238346d  ./scripts/bam_parse_tx.cpp
 5d3a2e66caf3d20ecb1f9c762d072018beace1c8435f7b83ea56222a3244ac53  ./scripts/bam_parse_tx_gpu.py

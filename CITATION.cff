@@ -4,8 +4,8 @@ title: "GPU-first RNA-seq on a single laptop iGPU: alignment, junction classific
 version: "3.0"
 type: article
 authors:
-  - name: "AI_DryResearchLab Operator"
-    affiliation: "AIorSI"
+  - name: "Jongbong Park"
+    affiliation: "DaNAgreen"
 license: "LicenseRef-AIorSI-Research-1.0"
 date-released: "2026-12-23"
 repository-code: "https://github.com/jjoljjol/aiorsi-gpu-rnaseq"

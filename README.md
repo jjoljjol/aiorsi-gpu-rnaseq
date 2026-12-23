@@ -38,14 +38,7 @@ This repository is the public release of the preprint and selected supporting ev
 
 ## What was changed in the public copy
 
-Local absolute paths and identity strings were replaced only in this public copy:
-
-- the external data-disk path prefix -> `<DATA_ROOT>/...`
-- the user home path prefix -> `<HOME>/...`
-- the project tree path prefix -> `<REPO_ROOT>/...`
-- other workspace mount paths -> `<AIOS_ROOT>/...`
-- the workstation hostname -> `workstation`
-- private/tailscale IP addresses -> `<PRIVATE_IP>` placeholders (if present)
+Local absolute paths and identity strings were not retained in this public copy. Internal project evidence identifiers are available on request; only public repository file paths and hashes are listed here.
 
 The per-folder `SHA256SUMS.txt` files inside `evidence/` are original evidence manifests and may not match the public copies where path substitution changed the text. Use the root `SHA256SUMS.txt` for the repository files. The source-of-truth hashes for numerical outputs are recorded in the JSON/TXT files and in the preprint's source file key.
 
@@ -76,9 +69,9 @@ Earlier scans used a Python regex scan because `gitleaks` was not installed; no 
 
 | Pattern | Result |
 |---|---:|
-| Absolute paths `/run/media`, `/home`, `/mnt` | 0 |
+| Absolute local filesystem paths | 0 |
 | Local username as a filesystem path | 0 |
-| Original workstation hostname pattern | 0 |
+| Local workstation hostname pattern | 0 |
 | Personal name strings (project lead name variants) | 0 |
 | Tailscale CGNAT range and private IPv4 addresses | 0 |
 | `localhost` or `127.0.0.1` with port | 0 |
@@ -91,5 +84,5 @@ Earlier scans used a Python regex scan because `gitleaks` was not installed; no 
 
 **Post-release rescan (2026-12-23):** the same Python patterns were rerun on the public repository files after the public-release edits. Results were unchanged: all listed identity/secret patterns 0 hits; only email hits were the public GENCODE contact `gencode@sanger.ac.uk`.
 
-**gitleaks post-release scan (2026-12-23):** gitleaks **v8.30.1** (official GitHub release, linux x64 tarball; tarball SHA-256 verified against the release `gitleaks_8.30.1_checksums.txt`; binary SHA-256 `88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509`) was downloaded to `/tmp` and run without sudo or apt. Command: `gitleaks detect --no-git --source <PUBLIC_REPO_DIR> --report-format json --report-path <REPORT> -v`. The scan covered the staging tree and a fresh clone of the public repository at commit `2069124` (about 1.02 MB scanned per tree). Result: **0 findings** (no leaks) on both scans. All earlier Python regex scan results are unchanged.
+**gitleaks post-release scan (2026-12-23):** gitleaks **v8.30.1** (official GitHub release, linux x64 tarball; tarball SHA-256 verified against the release `gitleaks_8.30.1_checksums.txt`; binary SHA-256 `88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509`) was downloaded temporarily and run without sudo or apt. Command: `gitleaks detect --no-git --source <public-repository-directory> --report-format json --report-path <report-file> -v`. The scan covered the staging tree and a fresh clone of the public repository at commit `2069124` (about 1.02 MB scanned per tree). Result: **0 findings** (no leaks) on both scans. All earlier Python regex scan results are unchanged.
 

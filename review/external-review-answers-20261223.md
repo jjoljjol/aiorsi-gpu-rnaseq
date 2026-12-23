@@ -1,7 +1,7 @@
 # 외부 3인 리뷰(SIM·Muse·Paperjury) 통합 답안 — 2026-12-23
 
-대상: `jjoljjol/aiorsi-gpu-rnaseq` `83f48c7`, ZBook AIOS_DATA runs, `40-evidence`.
-성격: 읽기 전용 조사 답안(당시 v2 원문 수정·커밋 없음; 새 정렬/STAR 실행 없음). 이 문서는 v3 개정 근거로 공개 저장소에 함께 수록했으며, 경로 표기는 공개용 상대경로/명령명으로 정리했다.
+대상: `jjoljjol/aiorsi-gpu-rnaseq` `83f48c7` 및 v3 개정 근거(project-internal evidence identifiers, available on request).
+성격: 읽기 전용 조사 답안(당시 v2 원문 수정·커밋 없음; 새 정렬/STAR 실행 없음). 이 문서는 v3 개정 근거로 공개 저장소에 함께 수록했으며, 경로 표기는 공개용 상대경로/명령명 또는 project-internal evidence identifiers로 정리했다.
 값이 기존 기록에 없으면 "기록 없음"으로 표시했다.
 
 ## A. SIM 검증 목록
@@ -125,7 +125,7 @@ ENCODE 우리 GPU vs 공개 STAR BAM, 일치 키는 `(chrom, 1-based intron_star
 | SEQC recall audit direct attempt 2 | rc 143, 산출물 없음 | — | 95.4 | 95°C guard 중단 |
 | SEQC recall audit code-error attempt | 실패, 산출물 없음 | 19 s | 93.6 | 코드 오류 |
 | SEQC recall audit final | rc 0 | 222 s | 93.0 | duty 1.2 on/3.0 off, stop 0회 |
-| SEQC STAR 시도 | exit 105, genome load 전 실패 | — | — | `/ref/star_index/genomeParameters.txt` 없음(열 문제 아님) |
+| SEQC STAR 시도 | exit 105, genome load 전 실패 | — | — | `genomeParameters.txt` 없음(STAR index 경로, 열 문제 아님) |
 | SEQC site support 직전 실행 | rc 0 | — | 83.6 | cap 90; 최종 실행 82.9 |
 | ENCODE alignment/isoform | rc 0 | 7,988.446 / 26.21 s | 59.0 / 57.5 | pause/kill 0; ENCODE는 pace waits 11 |
 

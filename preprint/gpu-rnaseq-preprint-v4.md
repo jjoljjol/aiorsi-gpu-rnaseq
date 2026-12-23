@@ -322,7 +322,7 @@ This case is not an argument that the GPU solves everything. The highest tempera
 
 ### Next steps
 
-Remaining validation items include resume after SIGKILL or thermal stop, which was not tested, and a completed STAR comparison on the same SEQC input. After that validation, the preprint will be posted to alphaXiv with only redistributable outputs (raw FASTQ and BAM files excluded). Further work will focus on the validation gaps identified here (adapter handling, multi-mapping, pairing, and independent truth sets), not on additional platform roadmaps.
+Remaining validation items include resume after SIGKILL or thermal stop, which was not tested, and a completed STAR comparison on the same SEQC input. After that validation, the preprint will be posted to bioRxiv with only redistributable outputs (raw FASTQ and BAM files excluded). Further work will focus on the validation gaps identified here (adapter handling, multi-mapping, pairing, and independent truth sets), not on additional platform roadmaps.
 
 ---
 

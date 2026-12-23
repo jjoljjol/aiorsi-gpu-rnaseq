@@ -10,7 +10,7 @@ This repository is the public release of the preprint and selected supporting ev
 - `preprint/references.md` — reference list (v4 adds edgeR [14]).
 - `review/external-review-answers-20261223.md` — consolidated external-review answers (Korean) supporting the v3 revisions; paths use public placeholders.
 - `evidence/encode-seqc/` — ENCODE ENCSR000AFM rep1 comparison against the published STAR BAM, SEQC site-level junction support comparison, SEQC recall audit, int64 BAM offset patch records, and number-check records.
-- `evidence/v4-stranded-recount/` — ENCODE reverse-stranded recount before/after metrics (pending approval; not applied to main-text v4 numbers), README, CSV and JSON.
+- `evidence/v4-stranded-recount/` — ENCODE reverse-stranded recount metrics now used in the v4 main text; unstranded baseline retained in Supplementary Table S1 for comparison. README, CSV and JSON.
 - `evidence/v4-residuals/` — SEQC top residual classification TSV and README supporting v4 Table 11.
 - `evidence/deg-repro/` — exploratory multi-sample DEG reproducibility run on public counts (complete with 12/12 PASS after the `t3fix_20261223/` fix). This is not an end-to-end DEG run on our GPU alignment/quantification counts.
 - `NOTICE-GASAL2.md` — GASAL2 attribution, Apache-2.0 license statement, and prebuilt-binary provenance (`commit not recorded`).
@@ -31,7 +31,7 @@ This repository is the public release of the preprint and selected supporting ev
 - **Throughput notation.** SEQC wall time 3,644.133 s included 1,910 burst rests totaling 2,872.720 s (78.8%, about 79%); ENCODE wall time 7,988.446 s included 3,116 burst rests totaling 4,689.241 s (58.7%) and 11 pace waits (110.864 s). Both pairs/s figures include pacing and rest.
 - **Authorship/disclosure placeholders.** Author Jongbong Park and affiliation DaNAgreen remain; corresponding author, CRediT contributions, and competing interests (AMD/HP support status) are explicit placeholders and were not filled in. The existing generative-AI statement is retained unchanged.
 - **GASAL2 license/provenance.** `NOTICE-GASAL2.md` records Apache License 2.0 (official repository and BMC Bioinformatics paper Availability statement), attribution, a gfx1150 prebuilt library, and that the exact version/commit is not recorded (`commit not recorded`).
-- **Reverse-stranded recount reported pending approval.** Existing GPU and STAR BAMs were recounted with a reverse-stranded filter under the existing guard. Before/after metrics and peak Tctl are in `evidence/v4-stranded-recount/` and v4 Table S1; main-text numbers are unchanged pending approval.
+- **Reverse-stranded recount adopted as canonical.** Existing GPU and STAR BAMs were recounted with a reverse-stranded filter under the existing guard. Approved reverse-stranded values now replace the main-text ENCODE assigned, detected, and correlation rows and the relevant rows in Tables 2, 4, 5, and 8 (Table 8 assigned row only; footnote notes the decomposition was not re-derived). The unstranded baseline remains in Supplementary Table S1 for comparison. Peak Tctl and metrics are in `evidence/v4-stranded-recount/`.
 
 ## v3 changes retained
 

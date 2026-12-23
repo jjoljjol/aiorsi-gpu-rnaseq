@@ -1,6 +1,6 @@
-# Reverse-stranded recount evidence (v4; pending approval)
+# Reverse-stranded recount evidence (v4; canonical in main text)
 
-This directory holds the before/after metrics for the ENCODE ENCSR000AFM rep1 reverse-stranded recount. The numbers are **not applied to main-text v4 numbers pending approval**; they are reported in the v4 Supplementary note and Table S1.
+This directory holds the before/after metrics for the ENCODE ENCSR000AFM rep1 reverse-stranded recount. The reverse-stranded numbers are used in the v4 main text and Tables 2, 4, 5, and 8; the unstranded baseline is retained in Supplementary Table S1 for comparison.
 
 ## Files
 

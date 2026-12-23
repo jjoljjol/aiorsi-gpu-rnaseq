@@ -1,9 +1,9 @@
 eedc7ba48e70c27ba10f71667267660ad3c845a0fd23fea551fa30ea19274154  ./.gitignore
-68627ff9ec6af30c68f7cc44b35515ae13ef692814cc852e013b6661b6490384  ./CITATION.cff
+88a8a54fdace4d820141655de9b02c6e38eabc9507f29fc7aed361af43914e10  ./CITATION.cff
 c7b8209c4ca51d94b8f7246cbdca9b15a663ead64124a1a428b378b8b3f3b060  ./LICENSE
 d53a0dbdebbd88a0a19ae4282009e2c2d44d172f8100fec8595857806a9fc788  ./LICENSE-DOCS
 0971cbe79834065b1e608450de77763d4be567b0ed5d5ce13ba0cfeb21c339a4  ./NOTICE-GASAL2.md
-d6c57e307d60b1307bc1628922f492ca3693c84602810598845db5e42616b6f9  ./README.md
+af0f51e60eb386f38661899371afb525468c75a00deb88f24c197e73be078e71  ./README.md
 101b252ffa074b4a35a90aec235673ee05d9b6862a361a7c1a04e1d8f211a8c7  ./evidence/deg-repro/README.md
 f2a2782faa955281e3a17863412c9580f006e34157efe82900a705f34765be47  ./evidence/deg-repro/commands.txt
 f14c652276d2996ba6ab97b3ec7e5217bf2c418c8c4ad453615a4d61d6d91ff2  ./evidence/deg-repro/report.json
@@ -94,7 +94,7 @@ b6709a1c262609375ca364827b3e4cafa85b4c1b1dc9633f7c24c08e5e33a5c0  ./evidence/enc
 3637863b0b6e41033f5929b291dfd39960600635e5eb154c6a56fa1cda441dee  ./evidence/encode-seqc/seqc_site_support/site_support_concordance.tsv
 31e799c785a65e428009afef1228aabc33b693e7a15d9aa31000ea42c820fc0c  ./evidence/v4-residuals/README.md
 0732c5ff49b836989714c137a5fe52ce57ac133197cebd4ad395a4a1d625be6f  ./evidence/v4-residuals/seqc_big_residual_classification.tsv
-5f8d3a3c8abaab09a15632bb23a3139191fae9089e9d8e05b12c1a9ca97d7834  ./evidence/v4-stranded-recount/README.md
+45801ce0806c074c792bbd063a162a8054c813984de9b26ef6cb68de264a242b  ./evidence/v4-stranded-recount/README.md
 2c0ffe60a308922ff5b6f306877ae11fd988fcb9350444c70285701bfe02cbb5  ./evidence/v4-stranded-recount/stranded_recount_before_after.csv
 0109a6ab3d6c216ca862a04292cb3acfa0032d914bccd4b2996118ea9abdc5f0  ./evidence/v4-stranded-recount/stranded_recount_metrics.json
 750b698035cbf0b9f1a20a39b939711cb8bc82a217832f4afd0e7e64d158136e  ./preprint/figures/mapping-methods-v4.png
@@ -105,7 +105,7 @@ ec6952dd389ff9dfedbd0aabf66af07cf5f46f7149f81ef06aa339a20122147c  ./preprint/fig
 e6dac167b14834bba3f5501d8bd5f5278c47a5ee8294d5ce1152fef9d8d45c4b  ./preprint/figures/source-data/thermal_gpu_timeseries.csv
 eb16af66e03961a13e96bf3fb851e6b94242fa894532732fe3a5f72b3eaab3d6  ./preprint/gpu-rnaseq-preprint-v2.md
 da16d71624f474a18ff4224c6ba0861e60b048bf890a60159327a3edf8326fd3  ./preprint/gpu-rnaseq-preprint-v3.md
-4e1c8dc37e713de93de2c173486f9f0759e606ef69b849d387298805aeaada99  ./preprint/gpu-rnaseq-preprint-v4.md
+ec66bafb2df2661d508cabf14530a2301b583e64f55ea8710d61cc22cc1ff77a  ./preprint/gpu-rnaseq-preprint-v4.md
 0321253567b010725a2d589465225111fb2f4921db1cb369ecd60c0bc182a270  ./preprint/references.md
 1ef96b7fa43714202718fb2076d6ff91d94a102620dcda2bac915aa14b693261  ./review/external-review-answers-20261223.md
 360a9fb01d69391e7cc8043096041c2a55f48111480496c52fe55f3f97071ea5  ./scripts/bam_parse_c3b.cpp

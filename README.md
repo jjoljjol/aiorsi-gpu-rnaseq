@@ -61,7 +61,7 @@ See `CITATION.cff`. The public repository is `https://github.com/jjoljjol/aiorsi
 
 ## Identity and secret scan
 
-`gitleaks` was not installed on the ZBook; no package was installed. I ran a Python regex scan over all text files in this public copy (the PNG is checked by hash). Pattern list and results (initial scan and **post-release rescan, 2026-12-23**):
+Earlier scans used a Python regex scan because `gitleaks` was not installed; no package manager was used. Pattern list and results (initial scan and **post-release rescan, 2026-12-23**):
 
 | Pattern | Result |
 |---|---:|
@@ -76,6 +76,9 @@ See `CITATION.cff`. The public repository is `https://github.com/jjoljjol/aiorsi
 | Password assignment (`password`/`passwd`/`pwd` = value) | 0 |
 | Secret/token assignment (`secret`/`api_key`/`access_token`/`auth_token` = value) | 0 |
 | Emails | 7 hits in public copy (5 in GENCODE metadata, 2 in this README), all public GENCODE contact `gencode@sanger.ac.uk` |
+| gitleaks v8.30.1 `--no-git` full-tree scan (staging tree and fresh public clone, 2026-12-23) | 0 findings |
 
-**Post-release rescan (2026-12-23):** the same patterns were rerun on the public repository files after the public-release edits. Results were unchanged: all listed identity/secret patterns 0 hits; only email hits were the public GENCODE contact `gencode@sanger.ac.uk`. `gitleaks` was still not installed, and no package was installed.
+**Post-release rescan (2026-12-23):** the same Python patterns were rerun on the public repository files after the public-release edits. Results were unchanged: all listed identity/secret patterns 0 hits; only email hits were the public GENCODE contact `gencode@sanger.ac.uk`.
+
+**gitleaks post-release scan (2026-12-23):** gitleaks **v8.30.1** (official GitHub release, linux x64 tarball; tarball SHA-256 verified against the release `gitleaks_8.30.1_checksums.txt`; binary SHA-256 `88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509`) was downloaded to `/tmp` and run without sudo or apt. Command: `gitleaks detect --no-git --source <PUBLIC_REPO_DIR> --report-format json --report-path <REPORT> -v`. The scan covered the staging tree and a fresh clone of the public repository at commit `2069124` (about 1.02 MB scanned per tree). Result: **0 findings** (no leaks) on both scans. All earlier Python regex scan results are unchanged.
 

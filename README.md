@@ -4,13 +4,15 @@ This repository is the public release of the preprint and selected supporting ev
 
 ## Contents
 
-- `preprint/gpu-rnaseq-preprint-v2.md` — active preprint draft (v2, 2026-12-23). v1 is not included.
+- `preprint/gpu-rnaseq-preprint-v2.md` — active public preprint (v2, 2026-12-23). v1 is not included.
 - `preprint/references.md` — reference list.
 - `preprint/figures/mapping-methods.png` — Figure 1 (adapter-handling read orders).
 - `evidence/encode-seqc/` — ENCODE ENCSR000AFM rep1 comparison against the published STAR BAM, SEQC site-level junction support comparison, SEQC recall audit, int64 BAM offset patch records, and number-check records. Included: README, SHA256SUMS, JSON summaries, `commands.txt`, small summary/top-100 TSVs, selected logs and review summaries.
-- `evidence/deg-repro/` — exploratory multi-sample DEG reproducibility run (option 0 public counts) and the `t3fix_20261223/` re-run that fixed the T3 chunking mismatch (12/12 harness checks pass on both datasets). Included: README, `report.json`, `commands.txt`, summaries, repro metrics, thermal logs. Large score tables (`deg_results.tsv`) are excluded.
-- `scripts/` — path-independent public scripts: `deg_bulk_gpu.py` (NB GLM, Cox-Reid dispersion, QL F test, BH, diagnostics, reproducibility harness; SHA-256 `aa9026ad254ec6a80efc889b8dd4c17dfcf7da3be8671a2ef825d97a7236a993`), `run_gpu_duty_thermal.sh` (start gate, duty cycle, 90 °C throttle, 95 °C stop), `rise_guard.py`, `test_rise_guard.py`, `bam_parse_tx_gpu.py`, `build_transcript_model_gpu.py`, `export_h5ad.py`, `compare_isoform_switching.py`, and C++ helper sources (`bam_parse_c3b.cpp`, `bam_parse_tx.cpp`, `bam_scan_boundaries.cpp`). Build binaries are not included.
+- `evidence/deg-repro/` — exploratory multi-sample DEG reproducibility run (option 0 public counts; complete with 12/12 PASS after the `t3fix_20261223/` fix). This is not an end-to-end DEG run on our GPU alignment/quantification counts; end-to-end DEG is the next gate. Included: README, `report.json`, `commands.txt`, summaries, repro metrics, thermal logs. Large score tables (`deg_results.tsv`) are excluded.
+- `scripts/` — **selected scripts** (path-independent subset, not the full pipeline implementation): `deg_bulk_gpu.py` (NB GLM, Cox-Reid dispersion, QL F test, BH, diagnostics, reproducibility harness; SHA-256 `aa9026ad254ec6a80efc889b8dd4c17dfcf7da3be8671a2ef825d97a7236a993`), `run_gpu_duty_thermal.sh` (start gate, duty cycle, 90 °C throttle, 95 °C stop), `rise_guard.py`, `test_rise_guard.py`, `bam_parse_tx_gpu.py`, `build_transcript_model_gpu.py`, `export_h5ad.py`, `compare_isoform_switching.py`, and C++ helper sources (`bam_parse_c3b.cpp`, `bam_parse_tx.cpp`, `bam_scan_boundaries.cpp`). Build binaries are not included.
 - `CITATION.cff`, `.gitignore`, root `SHA256SUMS.txt` (checksums of the public repository files).
+
+**Partial code release.** This repository exposes only selected scripts needed for inspection, verification, and reproducibility of the reported checks. The core aligner, index builder, and the full set of GPU kernels are not included. This repository is not a complete source release of the pipeline.
 
 ## Exclusions from this public copy
 
@@ -44,13 +46,14 @@ Public input data used by the experiments:
 - **SEQC/MAQC-III**: UHRR sample A replicate 1, run `SRR897408` (paired-end 2×101 bp); site-level junction support tables are from Bioconductor `seqc` 1.48.0 (ILM 6 sites × samples A–D).
 - **Public DEG count matrices**: GSE37704 (Figshare featureCounts matrix, Trapnell et al. 2013) and SEQC GSE47774 MAY counts (GEO). The DEG run used option 0 (public counts only; no new downloads, no FASTQ, no CPU statistical libraries).
 
-To inspect or reproduce results: use the commands recorded in the `commands.txt` and README files under `evidence/`. They are historical commands with local paths replaced by placeholders. The scripts expect an AMD ROCm GPU and PyTorch (the recorded runs used ROCm 10.2.0, PyTorch 2.15.0, GPU float64 for DEG). Raw inputs and reference indexes are not included and must be obtained from their public sources. The DEG validation is exploratory (n=3 vs 3; SEQC A/B are different RNA mixtures and technical lanes; no LFC shrinkage; SIGKILL/thermal-stop resume was not tested), and option 0 does not test end-to-end GPU alignment/quantification.
+To inspect or reproduce results: use the commands recorded in the `commands.txt` and README files under `evidence/`. They are historical commands with local paths replaced by placeholders. The scripts expect an AMD ROCm GPU and PyTorch (the recorded runs used ROCm 10.2.0, PyTorch 2.15.0, GPU float64 for DEG). Raw inputs and reference indexes are not included and must be obtained from their public sources. The exploratory multi-sample DEG reproducibility run is complete (12/12 harness checks pass on both datasets; n=3 vs 3; SEQC A/B are different RNA mixtures and technical lanes; no LFC shrinkage; SIGKILL/thermal-stop resume was not tested). It uses option 0 public counts and is not an end-to-end DEG run on our GPU alignment/quantification counts; end-to-end DEG using our GPU alignment and quantification counts is the next gate.
 
 ## License
 
 - **Code and scripts:** AIorSI Research License 1.0 (see `LICENSE`). Non-commercial research, academic, and educational use is allowed. Commercial use requires prior written consultation with the copyright holder, AIorSI. Keep the copyright and license notices; derivative works stay under the same terms; no warranty (as-is).
 - **Preprint and evidence documents/figures:** CC BY-NC 4.0 (see `LICENSE-DOCS`), https://creativecommons.org/licenses/by-nc/4.0/
 - **Commercial use inquiries:** open an issue at `https://github.com/jjoljjol/aiorsi-gpu-rnaseq` or contact AIorSI through the repository profile.
+- The non-commercial research license on code is a software use condition; paid analysis service provision is a separate contract/consultation matter.
 
 ## Citation
 
@@ -58,7 +61,7 @@ See `CITATION.cff`. The public repository is `https://github.com/jjoljjol/aiorsi
 
 ## Identity and secret scan
 
-`gitleaks` was not installed on the ZBook; no package was installed. I ran a Python regex scan over all text files in this public copy (the PNG is checked by hash). Pattern list and results:
+`gitleaks` was not installed on the ZBook; no package was installed. I ran a Python regex scan over all text files in this public copy (the PNG is checked by hash). Pattern list and results (initial scan and **post-release rescan, 2026-12-23**):
 
 | Pattern | Result |
 |---|---:|
@@ -72,5 +75,7 @@ See `CITATION.cff`. The public repository is `https://github.com/jjoljjol/aiorsi
 | Private key block (`-----BEGIN ... PRIVATE KEY-----`) | 0 |
 | Password assignment (`password`/`passwd`/`pwd` = value) | 0 |
 | Secret/token assignment (`secret`/`api_key`/`access_token`/`auth_token` = value) | 0 |
-| Emails | 5 hits, all public GENCODE contact `gencode@sanger.ac.uk` in GENCODE metadata |
+| Emails | 7 hits in public copy (5 in GENCODE metadata, 2 in this README), all public GENCODE contact `gencode@sanger.ac.uk` |
+
+**Post-release rescan (2026-12-23):** the same patterns were rerun on the public repository files after the public-release edits. Results were unchanged: all listed identity/secret patterns 0 hits; only email hits were the public GENCODE contact `gencode@sanger.ac.uk`. `gitleaks` was still not installed, and no package was installed.
 

@@ -20,7 +20,7 @@ All references below are real, published works or official documentation. DOIs a
    - Used for: pairwise sequence-alignment GPU library basis of the in-house aligner's extension step. The in-house pipeline used a local HIP port of GASAL2 (not the upstream CUDA build); no separate peer-reviewed publication for that HIP port was identified, so no citation is claimed for it.
 
 5. **Dobin, A. et al.** STAR: ultrafast universal RNA-seq aligner. *Bioinformatics* **29**, 15–21 (2013). doi:10.1093/bioinformatics/bts635. PMID: 23104886.
-   - Used for: standard CPU splice-aware aligner. For the SEQC run the STAR comparison was not completed (container run failed with exit 105, missing `/ref/star_index/genomeParameters.txt`). For ENCODE ENCSR000AFM rep1, the published STAR BAM (`ENCFF796MMH.bam`) was used read-only as a reference; STAR was not newly run.
+   - Used for: standard CPU splice-aware aligner. For the SEQC validation run of 2026-12-22 to 2026-12-23, the STAR comparison was not completed (container run failed with exit 105, missing `/ref/star_index/genomeParameters.txt`). For ENCODE ENCSR000AFM rep1 in the same period, the published STAR BAM (`ENCFF796MMH.bam`) was used read-only as a reference; STAR was not newly run.
 
 6. **Liao, Y., Smyth, G. K. & Shi, W.** featureCounts: an efficient general purpose program for assigning sequence reads to genomic features. *Bioinformatics* **30**, 923–930 (2014). doi:10.1093/bioinformatics/btt656. PMID: 24227677.
    - Used for: description of the public GSE47774 count matrix recorded in the analysis JSON as a Subread/featureCounts transcript-level matrix. The GPU pipeline does not call featureCounts.

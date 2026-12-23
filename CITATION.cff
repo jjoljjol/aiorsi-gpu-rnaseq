@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this preprint or evidence, please cite it as below. Code and scripts use the AIorSI Research License 1.0 (LICENSE); preprint and evidence documents/figures use CC BY-NC 4.0 (LICENSE-DOCS)."
 title: "GPU-first RNA-seq on a single laptop iGPU: alignment, junction classification, quantification, and thermal control"
-version: "3.0"
+version: "4.0"
 type: article
 authors:
   - name: "Jongbong Park"
@@ -9,8 +9,8 @@ authors:
 license: "LicenseRef-AIorSI-Research-1.0"
 date-released: "2026-12-23"
 repository-code: "https://github.com/jjoljjol/aiorsi-gpu-rnaseq"
-url: "https://github.com/jjoljjol/aiorsi-gpu-rnaseq/blob/main/preprint/gpu-rnaseq-preprint-v3.md"
-abstract: "Public preprint (not peer-reviewed) and selected validation evidence for a paired-end RNA-seq path on one laptop integrated GPU, including ENCODE ENCSR000AFM and SEQC site-support comparisons, exploratory multi-sample DEG reproducibility, thermal records, and reproducibility scripts."
+url: "https://github.com/jjoljjol/aiorsi-gpu-rnaseq/blob/main/preprint/gpu-rnaseq-preprint-v4.md"
+abstract: "Public preprint (not peer-reviewed) v4 and selected validation evidence for a GPU-first paired-end short-read RNA-seq path on one laptop integrated GPU, framed for on-premise analysis and data-export-restricted settings. Includes ENCODE ENCSR000AFM and SEQC comparisons, reverse-stranded recount metrics pending approval, residual classification, source-data CSVs, thermal records, and reproducibility scripts."
 keywords:
   - RNA-seq
   - GPU
@@ -18,6 +18,8 @@ keywords:
   - ROCm
   - junction classification
   - quantification
+  - single-laptop configuration
+  - on-premise analysis
   - DEG reproducibility
   - SEQC
   - ENCODE

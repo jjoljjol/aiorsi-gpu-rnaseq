@@ -1,8 +1,8 @@
-# References — gpu-rnaseq-preprint-v3
+# References — gpu-rnaseq-preprint-v4
 
-Preprint: `gpu-rnaseq-preprint-v3.md` (Jongbong Park, DaNAgreen; 2026-12-23). `gpu-rnaseq-preprint-v2.md` is retained as a historical version; v1 is not included in the public repository.
+Preprint: `gpu-rnaseq-preprint-v4.md` (Jongbong Park, DaNAgreen; 2026-12-23). `gpu-rnaseq-preprint-v3.md` and `gpu-rnaseq-preprint-v2.md` are retained as historical versions; v1 is not included in the public repository.
 
-All references below are real, published works or official documentation. DOIs and bibliographic details were checked on 2026-12-22; references 9–13 were checked via Crossref on 2026-12-23. No generated or hypothetical citations are used.
+All references below are real, published works or official documentation. DOIs and bibliographic details were checked on 2026-12-22; references 9–13 were checked via Crossref on 2026-12-23; reference 14 (edgeR) was added in v4. No generated or hypothetical citations are used.
 
 ---
 
@@ -18,6 +18,7 @@ All references below are real, published works or official documentation. DOIs a
 4. **Ahmed, N., Lévy, J., Ren, S., Mushtaq, H., Bertels, K. & Al-Ars, Z.** GASAL2: a GPU accelerated sequence alignment library for high-throughput NGS data. *BMC Bioinformatics* **20**, 520 (2019). doi:10.1186/s12859-019-3086-9. PMID: 31653208.
    - Correction: **Correction to: GASAL2: a GPU accelerated sequence alignment library for high-throughput NGS data.** *BMC Bioinformatics* **20**, 597 (2019). doi:10.1186/s12859-019-3185-7.
    - Used for: pairwise sequence-alignment GPU library basis of the in-house aligner's extension step. The in-house pipeline used a local HIP port of GASAL2 (not the upstream CUDA build); no separate peer-reviewed publication for that HIP port was identified, so no citation is claimed for it.
+   - License/provenance: Apache License 2.0 (upstream repository https://github.com/nahmedraja/GASAL2 and paper Availability statement); attribution and prebuilt-binary record are in `NOTICE-GASAL2.md`.
 
 5. **Dobin, A. et al.** STAR: ultrafast universal RNA-seq aligner. *Bioinformatics* **29**, 15–21 (2013). doi:10.1093/bioinformatics/bts635. PMID: 23104886.
    - Used for: standard CPU splice-aware aligner. For the SEQC validation run of 2026-12-22 to 2026-12-23, the STAR comparison was not completed (container run failed with exit 105, missing `genomeParameters.txt` (STAR index directory)). For ENCODE ENCSR000AFM rep1 in the same period, the published STAR BAM (`ENCFF796MMH.bam`) was used read-only as a reference; STAR was not newly run.
@@ -46,6 +47,9 @@ All references below are real, published works or official documentation. DOIs a
 13. **Perešíni, P., Boža, V., Brejová, B. & Vinař, T.** Nanopore base calling on the edge. *Bioinformatics* **37**(24), 4661–4667 (2021). doi:10.1093/bioinformatics/btab528.
    - Used for: background context on real-time base calling moved to edge accelerators. The present work addresses alignment and quantification, not base calling.
 
+14. **Robinson, M. D., McCarthy, D. J. & Smyth, G. K.** edgeR: a Bioconductor package for differential expression analysis of digital gene expression data. *Bioinformatics* **26**, 139–140 (2010). doi:10.1093/bioinformatics/btp616.
+   - Used for: NB GLM with Cox–Reid dispersion adjustment, quasi-likelihood F test, and BH correction in the exploratory multi-sample DEG reproducibility check (Supplementary note item 7; public counts only, not end-to-end GPU counts).
+
 ---
 
 ## Notes on uncited or unverified items
@@ -53,5 +57,5 @@ All references below are real, published works or official documentation. DOIs a
 - No citation is given for the in-house `hybrid_align` aligner, the GPU junction classifier, the GPU gene counter, or the `gpugzip` implementation. These are internal components without a peer-reviewed publication identified in the source material; they are described from their logs and JSON records.
 - GEO accessions GSE47774 (public count matrix) and GSE56457 (RT-PCR) are data resources; their analyses are covered by reference 1. No separate citation is invented for them.
 - No citation is given for the local hg19 reference build beyond the GENCODE annotation reference [3].
-- The manuscript's numeric claims are tied to source files listed in the "Source file key" section of `gpu-rnaseq-preprint-v3.md`.
+- The manuscript's numeric claims are tied to public evidence files and to the project-internal source key retained outside the v4 main text (see `gpu-rnaseq-preprint-v4.md` Supplementary note and `SHA256SUMS.txt`).
 - ENCODE (ENCSR000AFM) and the ENCODE BAM `ENCFF796MMH.bam` are data resources; no separate citation is invented for them.

@@ -1,0 +1,12 @@
+gene_symbol	gpu_count	public_count	classification	evidence_or_reason
+EDARADD	59	12050	Unresolved; candidates overlapping-gene ambiguous exclusion and annotation/count-unit difference	refFlat 2 transcripts (public sum 2 x 6,025); GENCODE overlaps ENO1P1 pseudogene 1,304 bp; no duplicate refFlat accession; per-gene ambiguous-excluded reads not recorded
+VEGFA	1791	23886	Annotation/count-unit difference	refFlat 18 transcripts (public sum over 18 rows, about 1,327 each); 188 bp antisense overlap RP1-261G23.7; no duplicate refFlat accession
+ATXN3	116	3086	Annotation/count-unit difference	refFlat 31 transcripts (public sum over 31 rows, about 100 each); 982 bp overlap RP11-529H20.5; no duplicate refFlat accession
+RPL13AP5	7662	364	Other/unresolved	Pseudogene; no GENCODE gene-span overlap; one refFlat transcript NR_026712; multi-mapping not diagnosed; no per-gene ambiguous count
+RPS18	4439	470	Reference/symbol mapping duplicate (alt haplotypes); residual direction unresolved	NM_022551 appears 6 times in refFlat (chr6 plus alt haplotypes), all RPS18; does not change public sum; 38 bp overlap VPS52 opposite strand
+CLEC2D	58	3252	Unresolved; candidates overlapping-gene ambiguous exclusion and annotation/count-unit difference	refFlat 6 transcripts; 434 bp overlap RP11-75L1.2 pseudogene; per-gene ambiguous-excluded reads not recorded
+NME1-NME2	75	2010	Overlapping-gene ambiguous-exclusion candidate	Readthrough locus overlaps NME1 and NME2 same strand in GENCODE v19; per-gene ambiguous-excluded reads not recorded
+EIF4A1	153	3915	Overlapping-gene ambiguous-exclusion candidate	Overlaps SNORA67, SENP3-EIF4A1 and SNORD10; refFlat 2 transcripts; per-gene ambiguous-excluded reads not recorded
+NBL1	93	2381	Overlapping-gene ambiguous-exclusion candidate	Overlaps MINOS1-NBL1 readthrough gene 17,502 bp; per-gene ambiguous-excluded reads not recorded
+CTNND1	1524	26699	Overlapping-gene ambiguous-exclusion candidate	Overlaps RP11-691N7.6 and TMX2-CTNND1; refFlat 22 transcripts; per-gene ambiguous-excluded reads not recorded
+STRADA	65	1234	Overlapping-gene ambiguous-exclusion candidate	Overlaps RP11-51F16.8 39,126 bp; refFlat 13 transcripts; per-gene ambiguous-excluded reads not recorded

@@ -11,7 +11,7 @@ g++ -O3 -std=c++17 -o scripts/rnaseq_full_gpu/bam_scan_boundaries scripts/rnaseq
 # 5) test on >2GiB plain BAM (2 cores)
 taskset -c 0,1 scripts/rnaseq_full_gpu/bam_scan_boundaries \
   --bam runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/bam/out.sorted.plain.bam \
-  --offsets /tmp/b64test/off.bin --meta /tmp/b64test/meta.txt
+  --offsets <TMP>/b64test/off.bin --meta <TMP>/b64test/meta.txt
 # stdout: {"n_records": 24547398, "n_ref": 93, "bam_size": 5864835033, "scan_ms": 1401.613}
 # meta line: 24547398 93 5864835033 1401.613
 # offsets bytes = 196379184 = 8 * 24547398 (int64, <i8); last offset 5864834806 < 5864835033

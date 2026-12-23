@@ -1,0 +1,78 @@
+{
+  "old": {
+    "gene": {
+      "gpu_assigned": 11913309,
+      "star_assigned": 11909970,
+      "ratio_assigned": 1.000280353351016,
+      "gpu_detected": 22695,
+      "star_detected": 19784,
+      "corr": {
+        "n_shared": 57820,
+        "pearson_log2_all": 0.9527907814393458,
+        "spearman_log2_all": 0.9261102861606846,
+        "n_both_ge10": 15355,
+        "pearson_log2_ge10": 0.9683954356169391,
+        "spearman_log2_ge10": 0.9694020488063458,
+        "n_both_ge50": 11280,
+        "pearson_log2_ge50": 0.9739223423003871,
+        "spearman_log2_ge50": 0.9755229499159886
+      }
+    },
+    "isoform": {
+      "gpu_detected": 65249,
+      "star_detected": 61550,
+      "gpu_sum": 11913308.99827,
+      "star_sum": 11909969.987461999,
+      "detected_definition": "count_float > 0",
+      "corr": {
+        "n_shared": 196520,
+        "pearson_log2_all": 0.9451830448637399,
+        "spearman_log2_all": 0.9094290474617246,
+        "n_both_ge10": 28657,
+        "pearson_log2_ge10": 0.9587065696454296,
+        "spearman_log2_ge10": 0.9533443304575258,
+        "n_both_ge50": 14984,
+        "pearson_log2_ge50": 0.9626846190753544,
+        "spearman_log2_ge50": 0.9589953379625705
+      }
+    }
+  },
+  "new": {
+    "gene": {
+      "gpu_assigned": 12044619,
+      "star_assigned": 12057714,
+      "ratio_assigned": 0.9989139732456749,
+      "gpu_detected": 20893,
+      "star_detected": 17936,
+      "corr": {
+        "n_shared": 57820,
+        "pearson_log2_all": 0.9520466407870786,
+        "spearman_log2_all": 0.9233375874161558,
+        "n_both_ge10": 14727,
+        "pearson_log2_ge10": 0.9681737030515607,
+        "spearman_log2_ge10": 0.9696737634716256,
+        "n_both_ge50": 11233,
+        "pearson_log2_ge50": 0.9740323938709906,
+        "spearman_log2_ge50": 0.9756649143863159
+      }
+    },
+    "isoform": {
+      "gpu_detected": 62239,
+      "star_detected": 58723,
+      "gpu_sum": 12044618.992155,
+      "star_sum": 12057714.007188998,
+      "detected_definition": "count_float > 0",
+      "corr": {
+        "n_shared": 196520,
+        "pearson_log2_all": 0.9445004986327503,
+        "spearman_log2_all": 0.9081321296467535,
+        "n_both_ge10": 27892,
+        "pearson_log2_ge10": 0.9596810776177137,
+        "spearman_log2_ge10": 0.955199910018513,
+        "n_both_ge50": 15005,
+        "pearson_log2_ge50": 0.9621242268469776,
+        "spearman_log2_ge50": 0.957852644204063
+      }
+    }
+  }
+}

@@ -1,16 +1,26 @@
-# GPU-only RNA-seq on a single laptop iGPU — preprint and validation evidence (public release)
+# GPU-first RNA-seq on a single laptop iGPU — preprint and validation evidence (public release)
 
-This repository is the public release of the preprint and selected supporting evidence for GPU-only RNA-seq on one laptop integrated GPU (iGPU): https://github.com/jjoljjol/aiorsi-gpu-rnaseq . The preprint is publicly available here and has not yet been peer-reviewed. First public commit: `b7dea13`. The repository is public.
+This repository is the public release of the preprint and selected supporting evidence for GPU-first RNA-seq on one laptop integrated GPU (iGPU): https://github.com/jjoljjol/aiorsi-gpu-rnaseq . The preprint is publicly available here and has not yet been peer-reviewed. First public commit: `b7dea13`. The repository is public.
 
 ## Contents
 
-- `preprint/gpu-rnaseq-preprint-v2.md` — active public preprint (v2, 2026-12-23). v1 is not included.
+- `preprint/gpu-rnaseq-preprint-v3.md` — active public preprint (v3, 2026-12-23). `preprint/gpu-rnaseq-preprint-v2.md` is retained as a historical version; v1 is not included.
+- `review/external-review-answers-20261223.md` — consolidated external-review answers (Korean) supporting the v3 revisions; paths use public placeholders.
 - `preprint/references.md` — reference list.
 - `preprint/figures/mapping-methods.png` — Figure 1 (adapter-handling read orders).
 - `evidence/encode-seqc/` — ENCODE ENCSR000AFM rep1 comparison against the published STAR BAM, SEQC site-level junction support comparison, SEQC recall audit, int64 BAM offset patch records, and number-check records. Included: README, SHA256SUMS, JSON summaries, `commands.txt`, small summary/top-100 TSVs, selected logs and review summaries.
 - `evidence/deg-repro/` — exploratory multi-sample DEG reproducibility run (option 0 public counts; complete with 12/12 PASS after the `t3fix_20261223/` fix). This is not an end-to-end DEG run on our GPU alignment/quantification counts; end-to-end DEG is the next gate. Included: README, `report.json`, `commands.txt`, summaries, repro metrics, thermal logs. Large score tables (`deg_results.tsv`) are excluded.
 - `scripts/` — **selected scripts** (path-independent subset, not the full pipeline implementation): `deg_bulk_gpu.py` (NB GLM, Cox-Reid dispersion, QL F test, BH, diagnostics, reproducibility harness; SHA-256 `aa9026ad254ec6a80efc889b8dd4c17dfcf7da3be8671a2ef825d97a7236a993`), `run_gpu_duty_thermal.sh` (start gate, duty cycle, 90 °C throttle, 95 °C stop), `rise_guard.py`, `test_rise_guard.py`, `bam_parse_tx_gpu.py`, `build_transcript_model_gpu.py`, `export_h5ad.py`, `compare_isoform_switching.py`, and C++ helper sources (`bam_parse_c3b.cpp`, `bam_parse_tx.cpp`, `bam_scan_boundaries.cpp`). Build binaries are not included.
 - `CITATION.cff`, `.gitignore`, root `SHA256SUMS.txt` (checksums of the public repository files).
+
+## v3 changes from review
+
+- Title and abstract now use **GPU-first**; abstract contribution (b) lists GPU kernels for alignment, junction classification, and quantification, with CPU retained for file I/O, BAM sort/index, and orchestration.
+- ENCODE mapped-rate wording no longer implies higher sensitivity: both 84.02% and 73.99% are primary mapped over 24,547,398 primary reads. Added the read-category decomposition and C3 wording (+2,469,262 no-exon-overlap, +3,339 assigned, −11,327 ambiguous; assigned ratio 1.00028).
+- Added alignment throughput (1,232 SEQC pairs/s; 1,536 ENCODE pairs/s), `rocm-smi` sampling detail (0.25 s configured; about 0.58 s effective), mean GPU use (11.20% / 11.03%) as a host-bound signal, and the un-itemized ~2,742 s ENCODE alignment residual as a limitation.
+- Added junction TP/FP/FN/precision/recall/F1 table (≥1/3/5/10/20; exact coordinate+strand; F1 is agreement against STAR), SEQC MAY_A t=1/5/10 table, depth-matched procedure (f=0.008049, threshold 125, thinning 1−exp(−fS), no CI/test recorded), isoform EM/fallback definition (3.0842% GPU, 1.8808% STAR; 2.44%/97.56% is not recorded), DEG 12-check definitions and own-baseline limit, and no 95 °C resume verification.
+- Corrected guard wording: `thermal_pause_count=0` means the internal pause threshold was not reached; pacing waits/rests occurred (ENCODE 11 waits; SEQC 18 waits + 1,910 burst rests). Power-profile files read `balanced`; actual in-run power-saver use is not recorded.
+- Added hardware/method/performance/Rust tables, parameter details (k=15/w=10, go_capture, GASAL2 scores, MAPQ rule, unstranded counting, GASAL2 license not recorded), and an Appendix pseudocode reconstructed from `main.cpp`/config. Go/Weiqi-style is marked as a high-level description.
 
 **Partial code release.** This repository exposes only selected scripts needed for inspection, verification, and reproducibility of the reported checks. The core aligner, index builder, and the full set of GPU kernels are not included. This repository is not a complete source release of the pipeline.
 

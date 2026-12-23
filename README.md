@@ -10,7 +10,7 @@ This repository is the public release of the preprint and selected supporting ev
 - `preprint/references.md` — reference list (v4 adds edgeR [14]).
 - `review/external-review-answers-20261223.md` — consolidated external-review answers (Korean) supporting the v3 revisions; paths use public placeholders.
 - `evidence/encode-seqc/` — ENCODE ENCSR000AFM rep1 comparison against the published STAR BAM, SEQC site-level junction support comparison, SEQC recall audit, int64 BAM offset patch records, and number-check records.
-- `evidence/v4-stranded-recount/` — ENCODE reverse-stranded recount metrics now used in the v4 main text; unstranded baseline retained in Supplementary Table S1 for comparison. README, CSV and JSON.
+- `evidence/v4-stranded-recount/` — ENCODE reverse-stranded recount metrics now used in the v4 main text; unstranded baseline retained in Supplementary Table S1 for comparison. README, CSV, JSON, and two gene-level reverse-stranded count TSVs (GPU and STAR).
 - `evidence/v4-residuals/` — SEQC top residual classification TSV and README supporting v4 Table 11.
 - `evidence/deg-repro/` — exploratory multi-sample DEG reproducibility run on public counts (complete with 12/12 PASS after the `t3fix_20261223/` fix). This is not an end-to-end DEG run on our GPU alignment/quantification counts.
 - `NOTICE-GASAL2.md` — GASAL2 attribution, Apache-2.0 license statement, and prebuilt-binary provenance (`commit not recorded`).

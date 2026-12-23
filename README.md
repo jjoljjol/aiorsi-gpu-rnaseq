@@ -1,6 +1,6 @@
-# GPU-only RNA-seq on a single laptop iGPU — preprint and validation evidence (public staging copy)
+# GPU-only RNA-seq on a single laptop iGPU — preprint and validation evidence (public release)
 
-This folder is a **public-release staging copy** of the preprint and selected supporting evidence for GPU-only RNA-seq on one laptop integrated GPU (iGPU). It is not yet published and no GitHub repository has been created. The public repository name is confirmed as `jjoljjol/aiorsi-gpu-rnaseq` (the repository will be created in a later step).
+This repository is the public release of the preprint and selected supporting evidence for GPU-only RNA-seq on one laptop integrated GPU (iGPU): https://github.com/jjoljjol/aiorsi-gpu-rnaseq . The preprint is publicly available here and has not yet been peer-reviewed. First public commit: `b7dea13`. The repository is public.
 
 ## Contents
 
@@ -10,9 +10,9 @@ This folder is a **public-release staging copy** of the preprint and selected su
 - `evidence/encode-seqc/` — ENCODE ENCSR000AFM rep1 comparison against the published STAR BAM, SEQC site-level junction support comparison, SEQC recall audit, int64 BAM offset patch records, and number-check records. Included: README, SHA256SUMS, JSON summaries, `commands.txt`, small summary/top-100 TSVs, selected logs and review summaries.
 - `evidence/deg-repro/` — exploratory multi-sample DEG reproducibility run (option 0 public counts) and the `t3fix_20261223/` re-run that fixed the T3 chunking mismatch (12/12 harness checks pass on both datasets). Included: README, `report.json`, `commands.txt`, summaries, repro metrics, thermal logs. Large score tables (`deg_results.tsv`) are excluded.
 - `scripts/` — path-independent public scripts: `deg_bulk_gpu.py` (NB GLM, Cox-Reid dispersion, QL F test, BH, diagnostics, reproducibility harness; SHA-256 `aa9026ad254ec6a80efc889b8dd4c17dfcf7da3be8671a2ef825d97a7236a993`), `run_gpu_duty_thermal.sh` (start gate, duty cycle, 90 °C throttle, 95 °C stop), `rise_guard.py`, `test_rise_guard.py`, `bam_parse_tx_gpu.py`, `build_transcript_model_gpu.py`, `export_h5ad.py`, `compare_isoform_switching.py`, and C++ helper sources (`bam_parse_c3b.cpp`, `bam_parse_tx.cpp`, `bam_scan_boundaries.cpp`). Build binaries are not included.
-- `CITATION.cff`, `.gitignore`, root `SHA256SUMS.txt` (checksums of the staged public copy).
+- `CITATION.cff`, `.gitignore`, root `SHA256SUMS.txt` (checksums of the public repository files).
 
-## Exclusions from this staging copy
+## Exclusions from this public copy
 
 - `seqc_site_support/junction_classification.tsv` (~13.0 MB) and `seqc_site_support/junctions.tsv` (~5.1 MB): full per-junction coordinate tables were excluded as bulky raw coordinate dumps. The summary JSON and summary TSVs are included.
 - `seqc_recall_audit/recall_audit_missing_top200.tsv`: excluded as specified (recall missing top-200 table). The main recall audit JSON and other summary TSVs are included.
@@ -25,7 +25,7 @@ This folder is a **public-release staging copy** of the preprint and selected su
 
 ## What was changed in the public copy
 
-Local absolute paths and identity strings were replaced only in this staging copy:
+Local absolute paths and identity strings were replaced only in this public copy:
 
 - the external data-disk path prefix -> `<DATA_ROOT>/...`
 - the user home path prefix -> `<HOME>/...`
@@ -34,7 +34,7 @@ Local absolute paths and identity strings were replaced only in this staging cop
 - the workstation hostname -> `workstation`
 - private/tailscale IP addresses -> `<PRIVATE_IP>` placeholders (if present)
 
-The per-folder `SHA256SUMS.txt` files inside `evidence/` are original evidence manifests and may not match the staged copies where path substitution changed the text. Use the root `SHA256SUMS.txt` for the staged files. The source-of-truth hashes for numerical outputs are recorded in the JSON/TXT files and in the preprint's source file key.
+The per-folder `SHA256SUMS.txt` files inside `evidence/` are original evidence manifests and may not match the public copies where path substitution changed the text. Use the root `SHA256SUMS.txt` for the repository files. The source-of-truth hashes for numerical outputs are recorded in the JSON/TXT files and in the preprint's source file key.
 
 ## Data sources and reproducibility
 
@@ -54,11 +54,11 @@ To inspect or reproduce results: use the commands recorded in the `commands.txt`
 
 ## Citation
 
-See `CITATION.cff`. Citation metadata is provisional until the public repository and preprint DOI exist. Repository: `https://github.com/jjoljjol/aiorsi-gpu-rnaseq`.
+See `CITATION.cff`. The public repository is `https://github.com/jjoljjol/aiorsi-gpu-rnaseq` (first public commit `b7dea13`). No external preprint DOI has been assigned yet; citation metadata will be updated when a DOI is available.
 
-## Pre-release identity and secret scan
+## Identity and secret scan
 
-`gitleaks` was not installed on the ZBook; no package was installed. I ran a Python regex scan over all text files in this staging copy (the PNG is checked by hash). Pattern list and results:
+`gitleaks` was not installed on the ZBook; no package was installed. I ran a Python regex scan over all text files in this public copy (the PNG is checked by hash). Pattern list and results:
 
 | Pattern | Result |
 |---|---:|

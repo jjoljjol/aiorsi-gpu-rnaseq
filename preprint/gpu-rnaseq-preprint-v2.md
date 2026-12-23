@@ -2,8 +2,8 @@
 
 **Author:** AI_DryResearchLab Operator  
 **Affiliation:** AIorSI  
-**Version:** v2 preprint draft (2026-12-23)  
-**Status:** Not peer reviewed. No PDF prepared.
+**Version:** v2 public preprint (2026-12-23)  
+**Status:** Public preprint, not peer-reviewed. No PDF prepared.
 
 ---
 
@@ -238,9 +238,9 @@ This case is not an argument that the GPU solves everything. The highest tempera
 
 - **Read data:** NCBI SRA accession SRR897408 (SEQC/MAQC-III UHRR sample A replicate 1); ENCODE ENCSR000AFM replicate 1 (`ENCFF001SBH.fastq.gz`, `ENCFF001SBI.fastq.gz`); published STAR alignment `ENCFF796MMH.bam`. SEQC public comparison data: GEO GSE47774 (count matrix) and GSE56457 (RT-PCR); Bioconductor `seqc` 1.48.0 junction support tables and Nature Biotechnology 2014 Supplementary Data 3 (MOESM15).
 - **Reference:** hg19 genome and GENCODE v19 (Ensembl 74) annotation, as described in the Methods and the source files listed below.
-- **Code:** The pipeline scripts are in `<DATA_ROOT>/AIOS_DATA/portfolio/scripts/rnaseq_full_gpu/`. Public code repositories are planned at `jjoljjol/aiorsi-gpu-rnaseq` and `danagreen-digital-twin` (not verified as public at the time of writing; no commit or push was performed for this draft).
+- **Code:** The pipeline scripts are in `<DATA_ROOT>/AIOS_DATA/portfolio/scripts/rnaseq_full_gpu/`. The public code repository for this work is `https://github.com/jjoljjol/aiorsi-gpu-rnaseq` (first public commit `b7dea13`); `danagreen-digital-twin` is a separate planned repository and is not part of this release.
 - **Run artefacts:** `<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_real_seqc_srr897408_gpugzip_align_bam4_resume/`, `<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_rust_port_20261222/`, `<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_seqc_accuracy_20261222/`, `<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_encode_ENCSR000AFM_20261222/`, `<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_seqc_site_support_20261223/`, `<DATA_ROOT>/AIOS_DATA/portfolio/runs/rnaseq_full_gpu_isoform_c4d_gpu_20261222/`, and the evidence folder `<REPO_ROOT>/40-evidence/RNA-SEQ-GPU-ENCODE-SEQC-20261223/`.
-- **This draft:** `<REPO_ROOT>/70-docs/preprint/gpu-rnaseq-preprint-v2.md`; figure in `figures/mapping-methods.png`; references in `references.md`. No PDF was produced. No commit or push was performed.
+- **This preprint:** `<REPO_ROOT>/70-docs/preprint/gpu-rnaseq-preprint-v2.md`; figure in `figures/mapping-methods.png`; references in `references.md`. Public repository: `https://github.com/jjoljjol/aiorsi-gpu-rnaseq` (first public commit `b7dea13`), not peer-reviewed. No PDF was produced.
 
 ---
 

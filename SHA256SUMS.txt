@@ -93,8 +93,8 @@ b6709a1c262609375ca364827b3e4cafa85b4c1b1dc9633f7c24c08e5e33a5c0  ./evidence/enc
 3637863b0b6e41033f5929b291dfd39960600635e5eb154c6a56fa1cda441dee  ./evidence/encode-seqc/seqc_site_support/site_support_concordance.tsv
 ca25634dfb077545e02c8a3bc59d5a3b08c9b5530904c18fedf55cc2c4823461  ./preprint/figures/mapping-methods.png
 eb16af66e03961a13e96bf3fb851e6b94242fa894532732fe3a5f72b3eaab3d6  ./preprint/gpu-rnaseq-preprint-v2.md
-61ff877adaf61b1d31e747e6938d466b4b88c411f887ec8f762d6e6263a9e69f  ./preprint/gpu-rnaseq-preprint-v3.md
-d40420ce2938c41f9acaae7af33502859051485c44babfc546d0b82f4d36885c  ./preprint/references.md
+efd9d38bc454e98810e34d5a5912568e5e305c6a1b4459d29b4d6a6cbe484fe5  ./preprint/gpu-rnaseq-preprint-v3.md
+e369a125a0b9dc5051aa59fee2d29ff7c98ce8e22a2bc70fd9db4ddc65da08ff  ./preprint/references.md
 516fd14b271ca42e87f147f03c432549b5e3c74162c9a058b26632b39c7289fa  ./review/external-review-answers-20261223.md
 360a9fb01d69391e7cc8043096041c2a55f48111480496c52fe55f3f97071ea5  ./scripts/bam_parse_c3b.cpp
 ed067581e6d52c8e397fd08c4d4111b58497ec4804397020a01a5eecd238346d  ./scripts/bam_parse_tx.cpp

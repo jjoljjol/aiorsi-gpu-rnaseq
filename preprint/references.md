@@ -2,7 +2,7 @@
 
 Preprint: `gpu-rnaseq-preprint-v3.md` (AI_DryResearchLab Operator, AIorSI; 2026-12-23). `gpu-rnaseq-preprint-v2.md` is retained as a historical version; v1 is not included in the public repository.
 
-All references below are real, published works or official documentation. DOIs and bibliographic details were checked on 2026-12-22. No generated or hypothetical citations are used.
+All references below are real, published works or official documentation. DOIs and bibliographic details were checked on 2026-12-22; references 9–13 were checked via Crossref on 2026-12-23. No generated or hypothetical citations are used.
 
 ---
 
@@ -33,6 +33,18 @@ All references below are real, published works or official documentation. DOIs a
 
 9. **Quick, J. et al.** Real-time, portable genome sequencing for Ebola surveillance. *Nature* **530**, 228–232 (2016). doi:10.1038/nature16996.
    - Used for: background context on portable (MinION) sequencing in field settings. This reference supports the portable-sequencing context only; the present work did not run MinION data.
+
+10. **Hoenen, T., Groseth, A., Rosenke, K. et al.** Nanopore sequencing as a rapidly deployable Ebola outbreak tool. *Emerging Infectious Diseases* **22**(2), 331–334 (2016). doi:10.3201/eid2202.151796.
+   - Used for: background context on nanopore sequencing as a rapidly deployable field/outbreak tool. This reference is cited as a general precedent only.
+
+11. **Zorz, J., Li, C., Chakraborty, A. et al.** SituSeq: an offline protocol for rapid and remote Nanopore 16S rRNA amplicon sequence analysis. *ISME Communications* **3**, 33 (2023). doi:10.1038/s43705-023-00239-3.
+   - Used for: background context on offline and portable amplicon analysis. The present work addresses a different full RNA-seq path and does not use the SituSeq protocol.
+
+12. **Samarakoon, H., Punchihewa, S., Senanayake, A., Hammond, J. M., Stevanovski, I., Ferguson, J. M., Ragel, R., Gamaarachchi, H. & Deveson, I. W.** Genopo: a nanopore sequencing analysis toolkit for portable Android devices. *Communications Biology* **3**, 538 (2020). doi:10.1038/s42003-020-01270-z.
+   - Used for: background context on portable-device/smartphone-class analysis. The present work runs on a laptop iGPU, not Android.
+
+13. **Perešíni, P., Boža, V., Brejová, B. & Vinař, T.** Nanopore base calling on the edge. *Bioinformatics* **37**(24), 4661–4667 (2021). doi:10.1093/bioinformatics/btab528.
+   - Used for: background context on real-time base calling moved to edge accelerators. The present work addresses alignment and quantification, not base calling.
 
 ---
 

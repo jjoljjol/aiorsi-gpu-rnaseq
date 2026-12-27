@@ -1,16 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this preprint or evidence, please cite it as below. Code and scripts use the AIorSI Research License 1.0 (LICENSE); preprint and evidence documents/figures use CC BY-NC 4.0 (LICENSE-DOCS)."
-title: "GPU-first RNA-seq on a single laptop iGPU: alignment, junction classification, quantification, and thermal control"
-version: "4.0"
+title: "From GPU completion to analysis kernels: restructuring a single-laptop RNA-seq pipeline around an alignment kernel"
+version: "v2"
 type: article
 authors:
   - name: "Jongbong Park"
     affiliation: "DaNAgreen"
 license: "LicenseRef-AIorSI-Research-1.0"
-date-released: "2026-12-23"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25677830"
 repository-code: "https://github.com/jjoljjol/aiorsi-gpu-rnaseq"
-url: "https://github.com/jjoljjol/aiorsi-gpu-rnaseq/blob/main/preprint/gpu-rnaseq-preprint-v4.md"
-abstract: "Public preprint (not peer-reviewed) v4 and selected validation evidence for a GPU-first paired-end short-read RNA-seq path on one laptop integrated GPU, framed for on-premise analysis and data-export-restricted settings. Includes ENCODE ENCSR000AFM and SEQC comparisons, reverse-stranded recount metrics and unstranded comparison, residual classification, source-data CSVs, thermal records, and reproducibility scripts."
+url: "https://doi.org/10.5281/zenodo.25677830"
+abstract: "Complete preprint (not peer-reviewed, 2026-12-27) on restructuring a single-laptop RNA-seq pipeline around registered analysis kernels, with the earlier monolithic GPU line as baseline. Zenodo DOI 10.5281/zenodo.25677830 (Version v2); Research Square DOI 10.21203/rs.3.rs-12232924/v1. Selected validation evidence and historical manuscript versions are retained in this repository."
 keywords:
   - RNA-seq
   - GPU

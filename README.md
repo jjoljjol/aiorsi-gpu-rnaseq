@@ -1,10 +1,19 @@
+# From GPU completion to analysis kernels: restructuring a single-laptop RNA-seq pipeline around an alignment kernel
+
+**Current preprint (complete paper, 2026-12-27):** `preprint/manuscript.md`, with figures in `preprint/figures/` (SVG). Published on Zenodo as Version v2, DOI [10.5281/zenodo.25677830](https://doi.org/10.5281/zenodo.25677830) (2026-12-27); also on Research Square, DOI [10.21203/rs.3.rs-12232924/v1](https://doi.org/10.21203/rs.3.rs-12232924/v1). The manuscript reports the monolithic GPU analysis line and its restructuring around registered analysis kernels, with measured results and stated limits. Earlier manuscript versions (v2–v4) and the supporting evidence below are retained as the historical record.
+
+**현재 프리프린트 (완문, 2026-12-27):** `preprint/manuscript.md`, 피규어는 `preprint/figures/` (SVG). Zenodo Version v2, DOI [10.5281/zenodo.25677830](https://doi.org/10.5281/zenodo.25677830) (2026-12-27) 공개; Research Square DOI [10.21203/rs.3.rs-12232924/v1](https://doi.org/10.21203/rs.3.rs-12232924/v1)에도 공개되어 있다. 모놀리식 GPU 분석 라인과 이를 등록된 분석 커널 중심으로 재구성한 과정, 실측 결과와 한계를 담았다. 아래 이전 원고 버전(v2–v4)과 근거 자료는 역사 기록으로 유지한다.
+
+---
+
 # GPU-first RNA-seq on a single laptop iGPU — preprint and validation evidence (public release)
 
 This repository is the public release of the preprint and selected supporting evidence for GPU-first RNA-seq on one laptop integrated GPU (iGPU): https://github.com/jjoljjol/aiorsi-gpu-rnaseq . The active work is framed for **on-premise analysis of benchtop short-read RNA-seq** in data-export-restricted settings and resource-limited laboratories. "Portable" is retained only in the narrow sense of a **single-laptop configuration**: mains or USB-C PD power is assumed, battery runtime was not measured, and network isolation was not measured. The preprint is publicly available here and has not yet been peer-reviewed. First public commit: `b7dea13`. The repository is public.
 
 ## Contents
 
-- `preprint/gpu-rnaseq-preprint-v4.md` — active public preprint (v4, 2026-12-23). `preprint/gpu-rnaseq-preprint-v3.md` and `preprint/gpu-rnaseq-preprint-v2.md` are retained as historical versions; v1 is not included.
+- `preprint/manuscript.md` — current complete preprint (2026-12-27), Zenodo DOI 10.5281/zenodo.25677830. Figures: `preprint/figures/fig1.svg`–`fig5.svg`, `figS1.svg` (the two monolithic-pipeline figures are PNG in the published PDF and are not in this snapshot).
+- `preprint/gpu-rnaseq-preprint-v4.md` — previous public preprint (v4, 2026-12-23). `preprint/gpu-rnaseq-preprint-v3.md` and `preprint/gpu-rnaseq-preprint-v2.md` are retained as historical versions; v1 is not included.
 - `preprint/figures/mapping-methods-v4.png` — Figure 1 v4 (full-read seed/candidate stage vs STAR default local alignment; adapter mechanism not validated on these data). `preprint/figures/mapping-methods.png` is the historical v3 figure.
 - `preprint/figures/source-data/` — raw CSV data for future figures (gene count scatter + MA, junction support histogram, thermal/GPU-utilization time series) and `README.md`. No new figure was generated from these CSVs in v4; production is deferred to SIM coordination.
 - `preprint/references.md` — reference list (v4 adds edgeR [14]).
